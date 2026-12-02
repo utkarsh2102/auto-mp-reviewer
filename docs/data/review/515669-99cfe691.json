@@ -1,0 +1,23 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~hectorcao/ubuntu/+source/qemu-hwe/+git/qemu-hwe/+merge/515669",
+ "id": "515669",
+ "title": "lp2176161-tenacious → ubuntu/devel",
+ "source_branch": "lp2176161-tenacious",
+ "target_branch": "ubuntu/devel",
+ "revision": "5a9aa4f19a7f1ed374a5b67bb20ecc3a3aec39bb",
+ "base_revision": "3f67fc4f9fe3d66020cfa621e512e9cc7149d2cf",
+ "description": null,
+ "commit_message": null,
+ "diffstat": {
+  "debian/hwe-helper/99-ubuntu-virt.conf": [
+   5,
+   2
+  ]
+ },
+ "files": 1,
+ "added_lines": 5,
+ "removed_lines": 2,
+ "diff": "diff --git a/debian/hwe-helper/99-ubuntu-virt.conf b/debian/hwe-helper/99-ubuntu-virt.conf\nindex 8a61373..c98ae37 100644\n--- a/debian/hwe-helper/99-ubuntu-virt.conf\n+++ b/debian/hwe-helper/99-ubuntu-virt.conf\n@@ -1,6 +1,9 @@\n DPkg::Pre-Install-Pkgs {\n-  \"/usr/bin/apt_hook_ubuntu_virt || true\";\n+  \"ubuntu_virt_hook=1 test -x /usr/bin/apt_hook_ubuntu_virt && /usr/bin/apt_hook_ubuntu_virt || true\";\n };\n // apt keys DPkg::Tools::options::<key>::Version is the first word\n // (up to the first space),so we can skip the \"|| true\" part\n-DPkg::Tools::options::/usr/bin/apt_hook_ubuntu_virt::Version \"2\";\n+// Use a unique shell variable assignment as the key to preserve\n+// protocol version 2 while checking if the hook executable exists,\n+// without affecting other hooks starting with \"test\".\n+DPkg::Tools::options::ubuntu_virt_hook=1::Version \"2\";\n",
+ "diff_truncated": false
+}

@@ -1,0 +1,23 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~simpoir/autopkgtest-cloud/+git/autopkgtest-package-configs/+merge/515653",
+ "id": "515653",
+ "title": "vm_cpuaffinity-perl → main",
+ "source_branch": "vm_cpuaffinity-perl",
+ "target_branch": "main",
+ "revision": "f3f3ca84c9b9ea60c0bd99069e5db84303267e74",
+ "base_revision": "24df065628d0e11c784b09d03985b48c79199f86",
+ "description": null,
+ "commit_message": null,
+ "diffstat": {
+  "vm_packages": [
+   1,
+   0
+  ]
+ },
+ "files": 1,
+ "added_lines": 1,
+ "removed_lines": 0,
+ "diff": "diff --git a/vm_packages b/vm_packages\nindex 61256d9..b6dca7b 100644\n--- a/vm_packages\n+++ b/vm_packages\n@@ -112,6 +112,7 @@ libnfs\n libpam-mount\n libreswan\n libseccomp\n+libsys-cpuaffinity-perl\n libtracefs\n libvirt\n lime-forensics\n",
+ "diff_truncated": false
+}

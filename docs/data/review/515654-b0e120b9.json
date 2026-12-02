@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~bamf0/ubuntu/+source/rust-sudo-rs/+git/rust-sudo-rs/+merge/515654",
+ "id": "515654",
+ "title": "Make the `sudo-rs` binary package provide `sudo`, such that `sudo-rs` can satisfy \"Depends: sudo\".",
+ "source_branch": "tenacious-lp2153145-provides-sudo",
+ "target_branch": "ubuntu/devel",
+ "revision": "42857edf2b2e966cb35ad79c25992243fe9f6bbf",
+ "base_revision": "01ac811e106d4d60babdacc6b5fbe1816ae92796",
+ "description": "Make the `sudo-rs` binary package provide `sudo`, such that `sudo-rs` can satisfy \"Depends: sudo\".\n\nPPA: https://launchpad.net/~bamf0/+archive/ubuntu/tenacious-sudo-transition",
+ "commit_message": null,
+ "diffstat": {
+  "debian/changelog": [
+   7,
+   0
+  ],
+  "debian/control": [
+   2,
+   1
+  ]
+ },
+ "files": 2,
+ "added_lines": 9,
+ "removed_lines": 1,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex 8049cf2..5ecc328 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,10 @@\n+rust-sudo-rs (0.2.14-1ubuntu5) tenacious; urgency=medium\n+\n+  * debian/control: Add \"Provides: sudo\" to prepare for sudo transition\n+    (LP: #2153145)\n+\n+ -- Simon Johnsson <simon.johnsson@canonical.com>  Tue, 01 Dec 2026 17:20:26 +0100\n+\n rust-sudo-rs (0.2.14-1ubuntu4.1) stonking-security; urgency=medium\n \n   * SECURITY UPDATE: Privilege Escalation via sudoedit (LP: #2165142)\ndiff --git a/debian/control b/debian/control\nindex ff6091a..c4762ff 100644\n--- a/debian/control\n+++ b/debian/control\n@@ -34,7 +34,8 @@ Recommends:\n Suggests:\n  ${cargo:Suggests}\n Provides:\n- ${cargo:Provides}\n+ ${cargo:Provides},\n+ sudo\n Built-Using: ${cargo:Built-Using}\n Static-Built-Using: ${cargo:Static-Built-Using}\n Description: Rust-based sudo and su implementations\n",
+ "diff_truncated": false
+}

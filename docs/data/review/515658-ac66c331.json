@@ -1,0 +1,31 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~codyshepherd/livecd-rootfs/+git/livecd-rootfs/+merge/515658",
+ "id": "515658",
+ "title": "feat: build buildd images from -updates and do a dist-upgrade",
+ "source_branch": "feat/buildd-dist-upgrade",
+ "target_branch": "ubuntu/master",
+ "revision": "7a9c0fa934260a602f21bfb6e5cbedd8774231a7",
+ "base_revision": "fc26b7f821e1d897a322240d57a34ef01c2749f2",
+ "description": null,
+ "commit_message": "feat: build buildd images from -updates and do a dist-upgrade",
+ "diffstat": {
+  "debian/changelog": [
+   6,
+   0
+  ],
+  "live-build/auto/config": [
+   10,
+   6
+  ],
+  "live-build/buildd/hooks/03-dist-upgrade.chroot": [
+   12,
+   0
+  ]
+ },
+ "files": 3,
+ "added_lines": 28,
+ "removed_lines": 6,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex 26d7bad..d503972 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,9 @@\n+livecd-rootfs (27.04.2ubuntu1) UNRELEASED; urgency=medium\n+\n+  * feat: build buildd images from -updates and do a dist-upgrade\n+\n+ -- Cody Shepherd <cody.shepherd@canonical.com>  Tue, 01 Dec 2026 09:05:49 -0800\n+\n livecd-rootfs (27.04.2) tenacious; urgency=medium\n \n   [ Allen Abraham ]\ndiff --git a/live-build/auto/config b/live-build/auto/config\nindex 782d3b1..8021704 100755\n--- a/live-build/auto/config\n+++ b/live-build/auto/config\n@@ -1309,12 +1309,6 @@ case $SUBPROJECT in\n \t\tOPTS=\"${OPTS:+$OPTS }--apt-recommends false\"\n \t\tOPTS=\"${OPTS:+$OPTS }--apt-secure false\"\n \t\tOPTS=\"${OPTS:+$OPTS }--parent-mirror-binary ${MIRROR}\"\n-\t\t# XXX cjwatson 2018-04-27: We need to work out how to make\n-\t\t# this conditional so that we can do things like building\n-\t\t# buildd chroots with -updates.  This probably involves\n-\t\t# either extending the PROPOSED hack or fixing the strange\n-\t\t# way that SUITE is in fact a series; in either case it's\n-\t\t# likely to involve work both here and in launchpad-buildd.\n \t\tOPTS=\"${OPTS:+$OPTS }--security false --volatile false\"\n \n \t\tadd_package install adduser\n@@ -1549,6 +1543,16 @@ boot/initrd.img-*\n EOF\n fi\n \n+if [ \"$SUBPROJECT\" = buildd ]; then\n+\t. config/bootstrap\n+\n+\tcat > config/archives/updates.list.chroot << EOF\n+deb $LB_PARENT_MIRROR_BINARY $SUITE-updates $LB_PARENT_ARCHIVE_AREAS\n+EOF\n+\tcp -a config/archives/updates.list.chroot \\\n+\t      config/archives/updates.list.binary\n+fi\n+\n if [ \"$PROPOSED\" ]; then\n \t. config/bootstrap\n \ndiff --git a/live-build/buildd/hooks/03-dist-upgrade.chroot b/live-build/buildd/hooks/03-dist-upgrade.chroot\nnew file mode 100755\nindex 0000000..230f7c9\n--- /dev/null\n+++ b/live-build/buildd/hooks/03-dist-upgrade.chroot\n@@ -0,0 +1,12 @@\n+#! /bin/sh\n+set -e\n+\n+# The base system is bootstrapped from the release pocket; pull in the\n+# latest packages from -updates (enabled via config/archives).\n+# We do this because buildd images are used primarily by Launchpad and\n+# Ubuntu-related tooling (such as Snapcraft and Multipass), and building\n+# from -updates with a dist-upgrade saves those environments from having\n+# to do the same for each fresh environment, which they otherwise must.\n+export DEBIAN_FRONTEND=noninteractive\n+apt-get update --assume-yes\n+apt-get dist-upgrade --assume-yes\n",
+ "diff_truncated": false
+}
