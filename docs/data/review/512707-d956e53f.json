@@ -5,7 +5,7 @@
  "title": "Update resolute to 2.7.7",
  "source_branch": "backport-2.7.7-resolute",
  "target_branch": "ubuntu/resolute-devel",
- "revision": "b3ae593fb48a7697c931b5a2d643b89f0b5f3e0d",
+ "revision": "4fd75d113a337a829c18c323ab5f62da557e1896",
  "base_revision": "3ab6dba3996fda0840f111194dd22f88cc612ad6",
  "description": "Update resolute to 2.7.7\n\nPPA: https://launchpad.net/~lvoytek/+archive/ubuntu/openvpn-mres\n\nTests: pending (resolute autopkgtest giving bad testbed currently)",
  "commit_message": null,
