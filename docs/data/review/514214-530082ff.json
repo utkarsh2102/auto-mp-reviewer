@@ -2,12 +2,12 @@
  "schema_version": 1,
  "url": "https://code.launchpad.net/~graysonwolf/ubuntu/+source/sssd/+git/sssd/+merge/514214",
  "id": "514214",
- "title": "Leaving this in progress since it needs the sudo merge to enter proposed first before it builds (the new debian version has a lower bound on the sudo version as part of its libnss sudo fix)",
+ "title": "PPA: https://launchpad.net/~graysonwolf/+archive/ubuntu/sssd-tenacious-bfa1597f",
  "source_branch": "merge-tenacious",
  "target_branch": "debian/sid",
- "revision": "ef721dc30b057113b68b2929673d453f77ffb211",
+ "revision": "d55eff6157efcbfcd563a563da98122fe630c0ee",
  "base_revision": "1c88b6bebc5dfec7b332b3cdd4aa74ed7ef4ce74",
- "description": "Leaving this in progress since it needs the sudo merge to enter proposed first before it builds (the new debian version has a lower bound on the sudo version as part of its libnss sudo fix)",
+ "description": "PPA: https://launchpad.net/~graysonwolf/+archive/ubuntu/sssd-tenacious-bfa1597f\nDEP8: local green",
  "commit_message": null,
  "diffstat": {
   "debian/changelog": [
