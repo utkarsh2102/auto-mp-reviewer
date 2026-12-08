@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~beruashvili/ubuntu/+source/ubuntu-release-upgrader/+git/ubuntu-release-upgrader/+merge/515999",
+ "id": "515999",
+ "title": "deb2snap.json: switch to core26 desktop snaps",
+ "source_branch": "tenacious-core26-snaps",
+ "target_branch": "ubuntu/tenacious-devel",
+ "revision": "34ded44e101d4294c9fefb2fb4bd9a00c66f996f",
+ "base_revision": "575c84c11e95c18d2c3b3f09cbc9048e749f4f9b",
+ "description": "Update deb2snap.json to match the desktop-minimal seed change for tenacious (27.04): core26 replaces core24, gnome-core26 replaces gnome-46-2404, and mesa-2604 replaces mesa-2404.\n\nThis follows the same pattern as the 24.10 transition, where the upgrader moved from core22 to core24 together with the gnome-46-2404/mesa-2404 switch.\n\nUpdated test_prepare_snap_replacement_data and test_parse_deb2snap_json_minimal_desktop. pytest -k deb2snap passes.\n\nRelated https://code.launchpad.net/~beruashvili/ubuntu-seeds/+git/ubuntu/+merge/515995",
+ "commit_message": "deb2snap.json: switch to core26 desktop snaps\n\nReplace core24 with core26, and gnome-46-2404/mesa-2404 with\ngnome-core26/mesa-2604, matching the tenacious desktop-minimal seed.\nUpdate the quirks tests accordingly.",
+ "diffstat": {
+  "DistUpgrade/deb2snap.json": [
+   3,
+   3
+  ],
+  "tests/test_quirks.py": [
+   1,
+   1
+  ]
+ },
+ "files": 2,
+ "added_lines": 4,
+ "removed_lines": 4,
+ "diff": "diff --git a/DistUpgrade/deb2snap.json b/DistUpgrade/deb2snap.json\nindex 88012b8..036a9e2 100644\n--- a/DistUpgrade/deb2snap.json\n+++ b/DistUpgrade/deb2snap.json\n@@ -1,6 +1,6 @@\n {\n     \"seeded\": {\n-        \"core24\": {\n+        \"core26\": {\n             \"from_channel\": \"stable\",\n             \"to_channel\": \"stable\",\n             \"metapkg\": \"ubuntu-desktop\",\n@@ -12,11 +12,11 @@\n             \"from_channel\": \"1/stable/ubuntu-{FROM_VERSION}\",\n             \"to_channel\": \"1/stable/ubuntu-{TO_VERSION}\"\n         },\n-        \"gnome-46-2404\": {\n+        \"gnome-core26\": {\n             \"metapkg\": \"ubuntu-desktop-minimal\",\n             \"force_switch\": true\n         },\n-        \"mesa-2404\": {\n+        \"mesa-2604\": {\n             \"metapkg\": \"ubuntu-desktop-minimal\",\n             \"force_switch\": true\n         },\ndiff --git a/tests/test_quirks.py b/tests/test_quirks.py\nindex ba32708..16c3b13 100644\n--- a/tests/test_quirks.py\n+++ b/tests/test_quirks.py\n@@ -1291,7 +1291,7 @@ class TestSnapQuirks(unittest.TestCase):\n         # Read the real configuration with no ubuntu-desktop installed.\n         seeded, _ = quirks._parse_deb2snap_json()\n \n-        for snap in ('gnome-46-2404', 'mesa-2404', 'gtk-common-themes',\n+        for snap in ('gnome-core26', 'mesa-2604', 'gtk-common-themes',\n                      'snap-store'):\n             with self.subTest(snap=snap):\n                 self.assertIn(snap, seeded)\n",
+ "diff_truncated": false
+}

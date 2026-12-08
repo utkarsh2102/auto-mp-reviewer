@@ -1,0 +1,31 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~varranvar/ubuntu/+source/open-vm-tools/+git/open-vm-tools/+merge/515987",
+ "id": "515987",
+ "title": "Changelog:",
+ "source_branch": "fix2164929-devel",
+ "target_branch": "ubuntu/devel",
+ "revision": "a3d9e66fea20c5ff6be0eeada6b38be24f4caad6",
+ "base_revision": "3bd4a1c344f0451dd8387b915c4e49e1e537ada5",
+ "description": "Changelog:\n\n* d/p/vmhgfs-fuse-invalidate-attr-cache-on-o_trunc.patch: invalidate the\n    vmhgfs-fuse attribute cache when a file is opened with O_TRUNC, so that a\n    following append is not positioned at the pre-truncate size. Fixes git pull\n    failing with \"no such ref was fetched\" on VMware shared folders.\n    (LP: #2164929)\n\nPPA: https://launchpad.net/~varranvar/+archive/ubuntu/fix2164929-devel\n\nAutopkgtest Results:\n\nThe failures in the merge PPA are skips, so they are ok. \n\n  - open-vm-tools: tenacious/open-vm-tools/2:13.0.10-1ubuntu8 [amd64]\n    + ✅ open-vm-tools on tenacious for amd64   @ 03.12.26 14:41:18\n      • Log: https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious-varranvar-fix2164929-devel/tenacious/amd64/o/open-vm-tools/20261203_144118_93e76@/log.gz\n  - open-vm-tools: tenacious/open-vm-tools/2:13.0.10-1ubuntu8 [amd64v3]\n    + ✅ open-vm-tools on tenacious for amd64v3 @ 03.12.26 14:37:48\n      • Log: https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious-varranvar-fix2164929-devel/tenacious/amd64v3/o/open-vm-tools/20261203_143748_6242e@/log.gz\n  - open-vm-tools: tenacious/open-vm-tools/2:13.0.10-1ubuntu8 [arm64]\n    + ✅ open-vm-tools on tenacious for arm64   @ 03.12.26 14:37:40\n      • Log: https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious-varranvar-fix2164929-devel/tenacious/arm64/o/open-vm-tools/20261203_143740_b44e0@/log.gz\n  - open-vm-tools: tenacious/open-vm-tools/2:13.0.10-1ubuntu8 [i386]\n    + ✅ open-vm-tools on tenacious for i386    @ 03.12.26 15:48:32\n      • Log: https://autopkgtest.ubuntu.com/results/autopkgtest-tenacious-varranvar-fix2164929-devel/tenacious/i386/o/open-vm-tools/20261203_154832_072d5@/log.gz",
+ "commit_message": null,
+ "diffstat": {
+  "debian/changelog": [
+   11,
+   0
+  ],
+  "debian/patches/series": [
+   1,
+   0
+  ],
+  "debian/patches/vmhgfs-fuse-invalidate-attr-cache-on-o_trunc.patch": [
+   39,
+   0
+  ]
+ },
+ "files": 3,
+ "added_lines": 51,
+ "removed_lines": 0,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex 36e37ab..5827e73 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,14 @@\n+open-vm-tools (2:13.0.10-1ubuntu8) tenacious; urgency=medium\n+\n+  [ Alexander V. Zinin ]\n+  * d/p/vmhgfs-fuse-invalidate-attr-cache-on-o_trunc.patch: invalidate the\n+    vmhgfs-fuse attribute cache when a file is opened with O_TRUNC, so that a\n+    following append is not positioned at the pre-truncate size. Fixes git pull\n+    failing with \"no such ref was fetched\" on VMware shared folders.\n+    (LP: #2164929)\n+\n+ -- Varun Varma <varun.varma@canonical.com>  Wed, 02 Dec 2026 16:37:30 -0500\n+\n open-vm-tools (2:13.0.10-1ubuntu7) tenacious; urgency=medium\n \n   * No-change rebuild for abseil soname.\ndiff --git a/debian/patches/series b/debian/patches/series\nindex 7bb317f..19a3ecb 100644\n--- a/debian/patches/series\n+++ b/debian/patches/series\n@@ -3,3 +3,4 @@ debian/scsi-udev-rule\n c23-const.patch\n glib_stubs-undef-g_free.patch\n fix-openssl4.patch\n+vmhgfs-fuse-invalidate-attr-cache-on-o_trunc.patch\ndiff --git a/debian/patches/vmhgfs-fuse-invalidate-attr-cache-on-o_trunc.patch b/debian/patches/vmhgfs-fuse-invalidate-attr-cache-on-o_trunc.patch\nnew file mode 100644\nindex 0000000..be77c16\n--- /dev/null\n+++ b/debian/patches/vmhgfs-fuse-invalidate-attr-cache-on-o_trunc.patch\n@@ -0,0 +1,39 @@\n+Description: vmhgfs-fuse: invalidate attribute cache on open(O_TRUNC)\n+ hgfs_open() lets the HGFS server truncate the file as part of the open request,\n+ but leaves the client-side attribute cache untouched, so the cached size keeps\n+ its pre-truncate value for up to HGFS_DEFAULT_TTL (one second).\n+ .\n+ A process that reopens the file with O_APPEND inside that window gets the stale\n+ size back from lseek(SEEK_END) and writes past the end of the already truncated\n+ file, leaving a hole of NUL bytes at the start. git fetch hits this on every\n+ run: it truncates FETCH_HEAD and appends to it from a child process about 1.5 s\n+ later, so git pull fails with \"no such ref was fetched\".\n+ .\n+ Invalidate the cached attributes when the open carried O_TRUNC, the same way\n+ hgfs_unlink(), hgfs_rmdir(), hgfs_rename() and hgfs_write() already do.\n+Author: Alexander V. Zinin <mail@zinin.ru>\n+Origin: upstream, https://github.com/vmware/open-vm-tools/pull/801\n+Bug: https://github.com/vmware/open-vm-tools/issues/90\n+Bug-Ubuntu: https://bugs.launchpad.net/bugs/2164929\n+Forwarded: https://github.com/vmware/open-vm-tools/pull/801\n+Last-Update: 2026-08-24\n+---\n+--- a/open-vm-tools/vmhgfs-fuse/main.c\n++++ b/open-vm-tools/vmhgfs-fuse/main.c\n+@@ -1038,6 +1038,16 @@ hgfs_open(const char *path,          //IN: path to a file\n+ \n+    res = HgfsOpen(abspath, fi);\n+ \n++   /*\n++    * When the open carried O_TRUNC the server truncated the file, but the\n++    * cached attributes still carry the pre-truncate size. Drop them, or a\n++    * subsequent append is positioned at the stale offset and leaves a hole\n++    * of NUL bytes at the start of the file.\n++    */\n++   if (res == 0 && (fi->flags & O_TRUNC) != 0) {\n++      HgfsInvalidateAttrCache(abspath);\n++   }\n++\n+ exit:\n+    LOG(4, (\"Exit(%d)\\n\", res));\n+    freeAbsPath(abspath);\n",
+ "diff_truncated": false
+}

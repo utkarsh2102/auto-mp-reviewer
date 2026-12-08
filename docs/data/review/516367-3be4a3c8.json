@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~jorge-merlino/ubuntu/+source/edk2/+git/edk2/+merge/516367",
+ "id": "516367",
+ "title": "fix-lp2190856 → ubuntu/devel",
+ "source_branch": "fix-lp2190856",
+ "target_branch": "ubuntu/devel",
+ "revision": "61c7a96a17d0dbfc7b658fad048becfd147db9a4",
+ "base_revision": "cf27995b2f6683e8c931611fecc5e048ec9f66c0",
+ "description": null,
+ "commit_message": null,
+ "diffstat": {
+  "debian/changelog": [
+   9,
+   0
+  ],
+  "debian/descriptors/62-edk2-x86_64-inteltdx-nosecboot.json": [
+   24,
+   0
+  ],
+  "debian/ovmf-inteltdx.install": [
+   2,
+   0
+  ],
+  "debian/rules": [
+   3,
+   0
+  ]
+ },
+ "files": 4,
+ "added_lines": 38,
+ "removed_lines": 0,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex 24dc493..f3162b0 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,12 @@\n+edk2 (2026.05-2ubuntu4) stonking; urgency=medium\n+\n+  * Add support for non secure boot inteltdx firmware (LP: #2190856):\n+    - d/rules: create new image by removing secure boot from tdx image\n+    - d/ovmf-inteltdx.install: add OVMF.inteltdx.fd\n+    - d/descriptors/62-edk2-x86_64-inteltdx-nosecboot.json: for the new image\n+\n+ -- Jorge Merlino <jorge.merlino@canonical.com>  Fri, 04 Dec 2026 17:46:52 -0300\n+\n edk2 (2026.05-2ubuntu3) stonking; urgency=medium\n \n   * Prefer generic firmware for regular guests instead\ndiff --git a/debian/descriptors/62-edk2-x86_64-inteltdx-nosecboot.json b/debian/descriptors/62-edk2-x86_64-inteltdx-nosecboot.json\nnew file mode 100644\nindex 0000000..3c9aa05\n--- /dev/null\n+++ b/debian/descriptors/62-edk2-x86_64-inteltdx-nosecboot.json\n@@ -0,0 +1,24 @@\n+{\n+    \"description\": \"OVMF with Intel TDX support and secure boot disabled\",\n+    \"interface-types\": [\n+        \"uefi\"\n+    ],\n+    \"mapping\": {\n+        \"device\": \"memory\",\n+        \"filename\": \"/usr/share/ovmf/OVMF.inteltdx.fd\"\n+    },\n+    \"targets\": [\n+        {\n+            \"architecture\": \"x86_64\",\n+            \"machines\": [\n+                \"pc-q35-*\"\n+            ]\n+        }\n+    ],\n+    \"features\": [\n+        \"intel-tdx\",\n+        \"verbose-dynamic\"\n+    ],\n+    \"tags\": [\n+    ]\n+}\ndiff --git a/debian/ovmf-inteltdx.install b/debian/ovmf-inteltdx.install\nindex afb09ef..47151b9 100644\n--- a/debian/ovmf-inteltdx.install\n+++ b/debian/ovmf-inteltdx.install\n@@ -1,2 +1,4 @@\n /usr/share/ovmf/OVMF.inteltdx.ms.fd\n+/usr/share/ovmf/OVMF.inteltdx.fd\n /usr/share/qemu/firmware/61-edk2-x86_64-inteltdx.json\n+/usr/share/qemu/firmware/62-edk2-x86_64-inteltdx-nosecboot.json\ndiff --git a/debian/rules b/debian/rules\nindex f1b60f0..67dc769 100755\n--- a/debian/rules\n+++ b/debian/rules\n@@ -247,6 +247,9 @@ install-ovmf-inteltdx-ms: build-ovmf-inteltdx-ms\n \tmkdir -p $(ovmf_INSTALL_DIR)\n \tcp $(OVMF64_INTELTDX_MS_BUILD_DIR)/FV/OVMF.ms.fd \\\n \t\t$(ovmf_INSTALL_DIR)/OVMF.inteltdx.ms.fd\n+\tvirt-fw-vars --input $(ovmf_INSTALL_DIR)/OVMF.inteltdx.ms.fd \\\n+\t\t--output $(ovmf_INSTALL_DIR)/OVMF.inteltdx.fd \\\n+\t\t--set-false SecureBootEnable\n \t$(call install_descriptors,*-edk2-x86_64-inteltdx*.json)\n \n build-ovmf-inteltdx-ms: $(OVMF64_INTELTDX_MS_BUILD_DIR)/FV/OVMF.ms.fd\n",
+ "diff_truncated": false
+}
