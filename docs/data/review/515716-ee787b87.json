@@ -1,0 +1,1619 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~skran/ubuntu/+source/upki/+git/upki/+merge/515716",
+ "id": "515716",
+ "title": "* New upstream release",
+ "source_branch": "upki-update",
+ "target_branch": "ubuntu/devel",
+ "revision": "0b98e5a4637408556d4f93bfd42b539a1e7e05a1",
+ "base_revision": "11dcc6679de861f658fc637d98f5ed57bfb23988",
+ "description": "  * New upstream release\n  * rust-vendor: Refresh vendored Rust dependencies\n  * d/control: Add systemd to Build-Depends, as upki-cli tests depend on it\n  * d/copyright: Refresh copyright information\n  * d/patches: Drop 32-bit overflow and empty OpenSSL store patches as\n    they are now upstream.\n  * d/patches: Disable backtraces for errors while retaining them for panics\n    to prevent upki-cli tests from failing.\n  * d/patches: Ignore s390x backchain warnings in CLI tests.\n  * debian/*.install: Use upstream provided systemd service, timer, and sysusers files.\n    This also implies that upki fetches will now run every two hours as\n    recommended by upstream instead of the earlier six hours.\n  * d/tests: Use valid test fixtures, because upki now requires these\n    files to be valid.\n\n\nPPA: https://launchpad.net/~skran/+archive/ubuntu/upki/\n\nsbuild and autopkgtest passed locally.",
+ "commit_message": null,
+ "diffstat": {
+  ".github/workflows/bench.yml": [
+   10,
+   1
+  ],
+  ".github/workflows/build.yml": [
+   35,
+   4
+  ],
+  ".github/workflows/lints.yml": [
+   16,
+   1
+  ],
+  ".github/workflows/mirror.yml": [
+   7,
+   4
+  ],
+  ".github/workflows/release.yml": [
+   1,
+   1
+  ],
+  "Cargo.lock": [
+   453,
+   471
+  ],
+  "Cargo.toml": [
+   3,
+   4
+  ],
+  "FAQ.md": [
+   174,
+   0
+  ],
+  "PACKAGING.md": [
+   7,
+   1
+  ],
+  "README.md": [
+   21,
+   6
+  ],
+  "SECURITY.md": [
+   14,
+   0
+  ],
+  "admin/systemd/upki-fetch.service": [
+   24,
+   31
+  ],
+  "admin/systemd/upki-fetch.timer": [
+   4,
+   2
+  ],
+  "admin/systemd/upki.sysusers": [
+   0,
+   2
+  ],
+  "debian/changelog": [
+   19,
+   0
+  ],
+  "debian/control": [
+   3,
+   2
+  ],
+  "debian/copyright": [
+   44,
+   40
+  ],
+  "debian/copyright.in.d/base64-0.22.1": [
+   3,
+   3
+  ],
+  "debian/copyright.in.d/jiff": [
+   51,
+   0
+  ],
+  "debian/copyright.in.d/jiff-core": [
+   51,
+   0
+  ],
+  "debian/copyright.in.d/num-bigint-0.4.8": [
+   68,
+   0
+  ],
+  "debian/copyright.in.d/rand-0.8.8": [
+   9,
+   26
+  ],
+  "dev/null": [
+   0,
+   427
+  ],
+  "debian/copyright.in.d/syn-2.0.119": [
+   1,
+   1
+  ],
+  "debian/copyright.in.d/synstructure-0.13.2": [
+   25,
+   0
+  ],
+  "debian/copyright.in.d/utf_types": [
+   8,
+   10
+  ],
+  "debian/libupki-openssl1.install": [
+   1,
+   1
+  ],
+  "debian/libupki1.install": [
+   1,
+   1
+  ],
+  "debian/patches/aws-lc.patch": [
+   2,
+   4
+  ],
+  "debian/patches/cli-tests-disable-backtraces.patch": [
+   24,
+   0
+  ],
+  "debian/patches/refuse-fetch-as-root.patch": [
+   16,
+   28
+  ],
+  "debian/patches/release-lto.patch": [
+   1,
+   3
+  ],
+  "debian/patches/s390x-ignore-backchain-warnings.patch": [
+   32,
+   0
+  ],
+  "debian/patches/series": [
+   2,
+   2
+  ],
+  "debian/source/include-binaries": [
+   1,
+   0
+  ],
+  "debian/tests/data/manifest.json": [
+   2,
+   2
+  ],
+  "debian/upki.install": [
+   2,
+   2
+  ],
+  "debian/upki.sysusers": [
+   1,
+   0
+  ],
+  "dist-packages/libupki/dist.toml": [
+   1,
+   1
+  ],
+  "dist-packages/libupki_openssl/dist.toml": [
+   1,
+   1
+  ],
+  "dist-workspace.toml": [
+   4,
+   1
+  ],
+  "revoke-test/Cargo.toml": [
+   1,
+   1
+  ],
+  "revoke-test/benches/bench.rs": [
+   3,
+   14
+  ],
+  "revoke-test/self-signed.json": [
+   13,
+   0
+  ],
+  "revoke-test/src/bin/fetch.rs": [
+   7,
+   0
+  ],
+  "revoke-test/test-sites.json": [
+   861,
+   1192
+  ],
+  "revoke-test/tests/api/openssl.rs": [
+   20,
+   11
+  ],
+  "revoke-test/tests/system_tests.rs": [
+   102,
+   5
+  ],
+  "rust-vendor/aho-corasick/.cargo-checksum.json": [
+   1,
+   1
+  ],
+  "rust-vendor/aho-corasick/.cargo_vcs_info.json": [
+   1,
+   1
+  ],
+  "rust-vendor/aho-corasick/.github/dependabot.yml": [
+   14,
+   0
+  ],
+  "rust-vendor/aho-corasick/.github/workflows/ci.yml": [
+   11,
+   5
+  ],
+  "rust-vendor/aho-corasick/Cargo.lock": [
+   7,
+   16
+  ],
+  "rust-vendor/aho-corasick/Cargo.toml": [
+   1,
+   1
+  ],
+  "rust-vendor/aho-corasick/Cargo.toml.orig": [
+   1,
+   1
+  ],
+  "rust-vendor/aho-corasick/src/packed/api.rs": [
+   4,
+   0
+  ],
+  "rust-vendor/aho-corasick/src/util/search.rs": [
+   18,
+   8
+  ],
+  "rust-vendor/anstyle-wincon/Cargo.toml": [
+   1,
+   0
+  ],
+  "rust-vendor/anyhow/.cargo-checksum.json": [
+   1,
+   1
+  ],
+  "rust-vendor/anyhow/.cargo_vcs_info.json": [
+   1,
+   1
+  ],
+  "rust-vendor/anyhow/.github/workflows/ci.yml": [
+   1,
+   1
+  ],
+  "rust-vendor/anyhow/Cargo.lock": [
+   69,
+   69
+  ],
+  "rust-vendor/anyhow/Cargo.toml": [
+   3,
+   3
+  ],
+  "rust-vendor/anyhow/Cargo.toml.orig": [
+   3,
+   3
+  ],
+  "rust-vendor/anyhow/src/ensure.rs": [
+   1,
+   1
+  ],
+  "rust-vendor/anyhow/src/error.rs": [
+   10,
+   1
+  ],
+  "rust-vendor/anyhow/src/lib.rs": [
+   1,
+   1
+  ],
+  "rust-vendor/anyhow/src/ptr.rs": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-rs/.cargo-checksum.json": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-rs/.cargo_vcs_info.json": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-rs/Cargo.lock": [
+   65,
+   103
+  ],
+  "rust-vendor/aws-lc-rs/Cargo.toml": [
+   5,
+   5
+  ],
+  "rust-vendor/aws-lc-rs/Cargo.toml.orig": [
+   5,
+   5
+  ],
+  "rust-vendor/aws-lc-rs/README.md": [
+   3,
+   2
+  ],
+  "rust-vendor/aws-lc-rs/scripts/run-rustls-integration.sh": [
+   123,
+   112
+  ],
+  "rust-vendor/aws-lc-rs/src/aead.rs": [
+   50,
+   2
+  ],
+  "rust-vendor/aws-lc-rs/src/aead/nonce.rs": [
+   10,
+   1
+  ],
+  "rust-vendor/aws-lc-rs/src/aead/rand_nonce.rs": [
+   8,
+   6
+  ],
+  "rust-vendor/aws-lc-rs/src/aead/tls.rs": [
+   43,
+   0
+  ],
+  "rust-vendor/aws-lc-rs/src/aead/unbound_key.rs": [
+   268,
+   6
+  ],
+  "rust-vendor/aws-lc-rs/src/cipher.rs": [
+   472,
+   183
+  ],
+  "rust-vendor/aws-lc-rs/src/cipher/aes.rs": [
+   186,
+   12
+  ],
+  "rust-vendor/aws-lc-rs/src/cipher/des.rs": [
+   13,
+   11
+  ],
+  "rust-vendor/aws-lc-rs/src/cipher/key.rs": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-rs/src/cipher/streaming.rs": [
+   577,
+   462
+  ],
+  "rust-vendor/aws-lc-rs/src/cipher/tests/fips.rs": [
+   164,
+   0
+  ],
+  "rust-vendor/aws-lc-rs/src/cmac.rs": [
+   1,
+   0
+  ],
+  "rust-vendor/aws-lc-rs/src/digest.rs": [
+   26,
+   4
+  ],
+  "rust-vendor/aws-lc-rs/src/digest/sha.rs": [
+   49,
+   0
+  ],
+  "rust-vendor/aws-lc-rs/src/ec/key_pair.rs": [
+   1,
+   0
+  ],
+  "rust-vendor/aws-lc-rs/src/ed25519.rs": [
+   2,
+   1
+  ],
+  "rust-vendor/aws-lc-rs/src/evp_pkey.rs": [
+   45,
+   12
+  ],
+  "rust-vendor/aws-lc-rs/src/hkdf.rs": [
+   2,
+   2
+  ],
+  "rust-vendor/aws-lc-rs/src/hmac.rs": [
+   7,
+   4
+  ],
+  "rust-vendor/aws-lc-rs/src/key_wrap.rs": [
+   21,
+   14
+  ],
+  "rust-vendor/aws-lc-rs/src/key_wrap/tests.rs": [
+   6,
+   1
+  ],
+  "rust-vendor/aws-lc-rs/src/lib.rs": [
+   90,
+   14
+  ],
+  "rust-vendor/aws-lc-rs/src/pqdsa/key_pair.rs": [
+   188,
+   15
+  ],
+  "rust-vendor/aws-lc-rs/src/pqdsa/signature.rs": [
+   35,
+   9
+  ],
+  "rust-vendor/aws-lc-rs/src/rsa.rs": [
+   19,
+   2
+  ],
+  "rust-vendor/aws-lc-rs/src/rsa/encryption.rs": [
+   5,
+   2
+  ],
+  "rust-vendor/aws-lc-rs/src/rsa/key.rs": [
+   185,
+   25
+  ],
+  "rust-vendor/aws-lc-rs/src/rsa/signature.rs": [
+   203,
+   31
+  ],
+  "rust-vendor/aws-lc-rs/src/rsa/tests/fips.rs": [
+   3,
+   64
+  ],
+  "rust-vendor/aws-lc-rs/src/signature.rs": [
+   104,
+   22
+  ],
+  "rust-vendor/aws-lc-rs/src/signature/parsed_public_key_tests.rs": [
+   1,
+   10
+  ],
+  "rust-vendor/aws-lc-rs/src/signature/tests/fips.rs": [
+   46,
+   0
+  ],
+  "rust-vendor/aws-lc-rs/src/test.rs": [
+   2,
+   0
+  ],
+  "rust-vendor/aws-lc-rs/src/unstable.rs": [
+   4,
+   0
+  ],
+  "rust-vendor/aws-lc-rs/src/unstable/digest.rs": [
+   10,
+   0
+  ],
+  "rust-vendor/aws-lc-rs/src/unstable/signature.rs": [
+   70,
+   78
+  ],
+  "rust-vendor/aws-lc-sys/.cargo-checksum.json": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/.cargo_vcs_info.json": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/CMakeLists.txt": [
+   4,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/Cargo.lock": [
+   49,
+   87
+  ],
+  "rust-vendor/aws-lc-sys/Cargo.toml": [
+   6,
+   5
+  ],
+  "rust-vendor/aws-lc-sys/Cargo.toml.orig": [
+   7,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/README.md": [
+   103,
+   6
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/CMakeLists.txt": [
+   262,
+   48
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/cmake/GenerateVersionScript.cmake": [
+   164,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/CMakeLists.txt": [
+   21,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/asn1/asn1_par.c": [
+   5,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/asn1/asn1_test.cc": [
+   38,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/bio/bio.c": [
+   35,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/bio/bio_socket_test.cc": [
+   142,
+   17
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/bio/bio_test.cc": [
+   159,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/bio/connect.c": [
+   31,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/bio/dgram.c": [
+   8,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/bio/errno.c": [
+   10,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/bio/internal.h": [
+   9,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/bio/socket_helper.c": [
+   18,
+   4
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/chacha/asm/chacha-x86_64.pl": [
+   1,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/chacha/chacha.c": [
+   4,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/chacha/chacha_test.cc": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/aead_test.cc": [
+   437,
+   16
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/asm/aes128gcmsiv-x86_64.pl": [
+   7,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/cipher_extra.c": [
+   2,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/cipher_test.cc": [
+   406,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/cts.c": [
+   113,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/cts_test.cc": [
+   344,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/e_aesctrhmac.c": [
+   2,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/e_aesgcmsiv.c": [
+   22,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/e_chacha20poly1305.c": [
+   15,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/e_rc2.c": [
+   5,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/cipher_extra/e_tls.c": [
+   15,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/console/console.c": [
+   6,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/console/console_test.cc": [
+   16,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/decrepit/bio/base64_bio.c": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/dh_extra/dh_test.cc": [
+   215,
+   16
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/dh_extra/params.c": [
+   8,
+   216
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/digest_extra/digest_extra.c": [
+   41,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/digest_extra/digest_test.cc": [
+   57,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/ec_extra/ec_asn1.c": [
+   7,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/ec_extra/ec_brainpool.c": [
+   254,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/ec_extra/internal.h": [
+   6,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/err/err.c": [
+   38,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/err/err_test.cc": [
+   157,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/err/evp.errordata": [
+   5,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/err/internal.h": [
+   53,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/err/ocsp.errordata": [
+   1,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/err/ssl.errordata": [
+   1,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/evp_extra/evp_asn1.c": [
+   24,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/evp_extra/evp_extra_test.cc": [
+   426,
+   6
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/evp_extra/evp_test.cc": [
+   93,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/evp_extra/p_ec_asn1.c": [
+   7,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/evp_extra/print.c": [
+   23,
+   8
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fips_callback_test.cc": [
+   4,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/CMakeLists.txt": [
+   136,
+   41
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/aes/asm/aesni-xts-avx512.pl": [
+   7,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/bn/asm/rsaz-2k-avx512.pl": [
+   13,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/bn/asm/rsaz-3k-avx512.pl": [
+   13,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/bn/asm/rsaz-4k-avx512.pl": [
+   13,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/bn/asm/x86_64-mont.pl": [
+   6,
+   6
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/bn/asm/x86_64-mont5.pl": [
+   7,
+   7
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/bn/bn_test.cc": [
+   4,
+   4
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/bn/internal.h": [
+   2,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/bn/montgomery.c": [
+   2,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/cipher/aead.c": [
+   54,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/cipher/cipher.c": [
+   26,
+   8
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/cipher/e_aes.c": [
+   42,
+   11
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/cipher/e_aesccm.c": [
+   10,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/cipher/internal.h": [
+   20,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/cpucap/cpu_aarch64_linux.c": [
+   5,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/cpucap/cpu_getauxval_linux.h": [
+   31,
+   18
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/cpucap/cpucap.c": [
+   3,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/cpucap/internal.h": [
+   9,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/curve25519/curve25519.c": [
+   10,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/curve25519/curve25519_nohw.c": [
+   15,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/curve25519/ed25519_test.cc": [
+   62,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/curve25519/internal.h": [
+   5,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/dh/check.c": [
+   28,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/dh/dh.c": [
+   543,
+   135
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/dh/internal.h": [
+   12,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/digest/digest.c": [
+   11,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ec/asm/p256-x86_64-asm.pl": [
+   25,
+   25
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ec/asm/p256_beeu-armv8-asm.pl": [
+   5,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ec/asm/p256_beeu-x86_64-asm.pl": [
+   6,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ec/builtin_curves.h": [
+   358,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ec/ec.c": [
+   15,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ec/ec_nistp.h": [
+   4,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ec/ec_test.cc": [
+   357,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ec/internal.h": [
+   0,
+   14
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ec/p256-nistz_test.cc": [
+   63,
+   51
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/evp/evp.c": [
+   11,
+   5
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/evp/internal.h": [
+   6,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/evp/p_kem.c": [
+   13,
+   49
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/evp/p_rsa.c": [
+   18,
+   23
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/kem/internal.h": [
+   16,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/kem/kem.c": [
+   169,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/ml_dsa.c": [
+   187,
+   102
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/ml_dsa.h": [
+   14,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/cbmc.h": [
+   49,
+   4
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/common.h": [
+   49,
+   81
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/context.h": [
+   152,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/ct.h": [
+   25,
+   12
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/debug.c": [
+   2,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/debug.h": [
+   2,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/mldsa_native.h": [
+   292,
+   348
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/mldsa_native_bcm.c": [
+   44,
+   38
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/meta.h": [
+   62,
+   4
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/arith_native_aarch64.h": [
+   50,
+   41
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_intt_aarch64_asm.S": [
+   39,
+   6
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_ntt_aarch64_asm.S": [
+   39,
+   6
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_pointwise_montgomery_aarch64_asm.S": [
+   25,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_poly_caddq_aarch64_asm.S": [
+   19,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_poly_chknorm_aarch64_asm.S": [
+   24,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_poly_decompose_32_aarch64_asm.S": [
+   25,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_poly_decompose_88_aarch64_asm.S": [
+   25,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_poly_use_hint_32_aarch64_asm.S": [
+   25,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_poly_use_hint_88_aarch64_asm.S": [
+   25,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_polyvecl_pointwise_acc_montgomery_l4_aarch64_asm.S": [
+   31,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_polyvecl_pointwise_acc_montgomery_l5_aarch64_asm.S": [
+   31,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_polyvecl_pointwise_acc_montgomery_l7_aarch64_asm.S": [
+   31,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_polyz_unpack_17_aarch64_asm.S": [
+   31,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_polyz_unpack_19_aarch64_asm.S": [
+   31,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_rej_uniform_aarch64_asm.S": [
+   48,
+   15
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_rej_uniform_eta2_aarch64_asm.S": [
+   42,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/aarch64/src/mldsa_rej_uniform_eta4_aarch64_asm.S": [
+   42,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/meta.h": [
+   323,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/arith_native_x86_64.h": [
+   158,
+   36
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_intt_avx2_asm.S": [
+   23,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_ntt_avx2_asm.S": [
+   23,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_nttunpack_avx2_asm.S": [
+   17,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_pointwise_acc_l4_avx2_asm.S": [
+   37,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_pointwise_acc_l5_avx2_asm.S": [
+   41,
+   39
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_pointwise_acc_l7_avx2_asm.S": [
+   73,
+   7
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_pointwise_avx2_asm.S": [
+   31,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_poly_caddq_avx2_asm.S": [
+   18,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_poly_chknorm_avx2_asm.S": [
+   173,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_poly_decompose_32_avx2_asm.S": [
+   482,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_poly_decompose_88_avx2_asm.S": [
+   481,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_poly_use_hint_32_avx2_asm.S": [
+   115,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_poly_use_hint_88_avx2_asm.S": [
+   117,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_polyz_unpack_17_avx2_asm.S": [
+   346,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_polyz_unpack_19_avx2_asm.S": [
+   346,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_rej_uniform_avx2_asm.S": [
+   129,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_rej_uniform_eta2_avx2_asm.S": [
+   203,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/mldsa_rej_uniform_eta4_avx2_asm.S": [
+   174,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/native/x86_64/src/rej_uniform_table.c": [
+   161,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/packing.c": [
+   12,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/packing.h": [
+   38,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/params.h": [
+   9,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/poly.c": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/poly.h": [
+   45,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/poly_kl.c": [
+   7,
+   6
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/poly_kl.h": [
+   35,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/polyvec.c": [
+   14,
+   15
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/polyvec.h": [
+   21,
+   4
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/polyvec_lazy.c": [
+   3,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/polyvec_lazy.h": [
+   18,
+   19
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/reduce.h": [
+   15,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/rounding.h": [
+   28,
+   6
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/sign.c": [
+   300,
+   228
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/sign.h": [
+   245,
+   240
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa/sys.h": [
+   64,
+   5
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa_native_backend.h": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_dsa/mldsa_native_config.h": [
+   8,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/ml_kem.c": [
+   61,
+   30
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/ml_kem.h": [
+   11,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/cbmc.h": [
+   68,
+   20
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/common.h": [
+   64,
+   42
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/compress.c": [
+   82,
+   36
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/compress.h": [
+   274,
+   349
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/context.h": [
+   51,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/debug.h": [
+   17,
+   24
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/indcpa.c": [
+   189,
+   136
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/indcpa.h": [
+   91,
+   75
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/kem.c": [
+   39,
+   11
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/kem.h": [
+   192,
+   165
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/mlkem_native.h": [
+   207,
+   281
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/mlkem_native_bcm.c": [
+   51,
+   53
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/meta.h": [
+   59,
+   15
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/aarch64_zetas.c": [
+   145,
+   135
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/arith_native_aarch64.h": [
+   53,
+   46
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_intt_aarch64_asm.S": [
+   20,
+   17
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_ntt_aarch64_asm.S": [
+   20,
+   17
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_poly_mulcache_compute_aarch64_asm.S": [
+   16,
+   13
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_poly_reduce_aarch64_asm.S": [
+   16,
+   13
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_poly_tobytes_aarch64_asm.S": [
+   16,
+   13
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_poly_tomont_aarch64_asm.S": [
+   16,
+   15
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_aarch64_asm.S": [
+   16,
+   13
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_aarch64_asm.S": [
+   16,
+   13
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_aarch64_asm.S": [
+   16,
+   13
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/mlkem_rej_uniform_aarch64_asm.S": [
+   29,
+   29
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/aarch64/src/rej_uniform_table.c": [
+   514,
+   513
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/api.h": [
+   275,
+   261
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/meta.h": [
+   65,
+   45
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/arith_native_x86_64.h": [
+   106,
+   88
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/compress_consts.c": [
+   59,
+   38
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/compress_consts.h": [
+   16,
+   8
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/consts.c": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/consts.h": [
+   1,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_intt_avx2_asm.S": [
+   31,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_ntt_avx2_asm.S": [
+   31,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_nttfrombytes_avx2_asm.S": [
+   31,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_ntttobytes_avx2_asm.S": [
+   31,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_nttunpack_avx2_asm.S": [
+   25,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_poly_compress_d10_avx2_asm.S": [
+   38,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_poly_compress_d11_avx2_asm.S": [
+   38,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_poly_compress_d4_avx2_asm.S": [
+   38,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_poly_compress_d5_avx2_asm.S": [
+   38,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_poly_decompress_d10_avx2_asm.S": [
+   38,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_poly_decompress_d11_avx2_asm.S": [
+   38,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_poly_decompress_d4_avx2_asm.S": [
+   38,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_poly_decompress_d5_avx2_asm.S": [
+   38,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_poly_mulcache_compute_avx2_asm.S": [
+   37,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_avx2_asm.S": [
+   43,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_avx2_asm.S": [
+   43,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_avx2_asm.S": [
+   43,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_reduce_avx2_asm.S": [
+   25,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_rej_uniform_avx2_asm.S": [
+   49,
+   16
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/mlkem_tomont_avx2_asm.S": [
+   25,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/native/x86_64/src/rej_uniform_table.c": [
+   514,
+   513
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/poly.c": [
+   68,
+   59
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/poly.h": [
+   95,
+   116
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/poly_k.c": [
+   57,
+   37
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/poly_k.h": [
+   259,
+   305
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/randombytes.h": [
+   21,
+   29
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/sampling.c": [
+   72,
+   63
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/sampling.h": [
+   41,
+   48
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/sys.h": [
+   65,
+   5
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem/verify.h": [
+   152,
+   169
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/ml_kem/mlkem_native_config.h": [
+   9,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/modes/asm/aesni-gcm-avx512.pl": [
+   5,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/modes/internal.h": [
+   5,
+   8
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/pqdsa/pqdsa.c": [
+   3,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rand/asm/rndr-armv8.pl": [
+   6,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rand/entropy/entropy_source_test.cc": [
+   125,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rand/entropy/entropy_sources.c": [
+   43,
+   26
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rand/entropy/internal.h": [
+   34,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rand/entropy/tree_drbg_jitter_entropy.c": [
+   30,
+   11
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rand/rand.c": [
+   34,
+   16
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rand/rand_isolated_test.cc": [
+   75,
+   12
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rsa/internal.h": [
+   22,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rsa/padding.c": [
+   47,
+   15
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/rsa/rsa.c": [
+   11,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/self_check/fips.c": [
+   2,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/self_check/self_check.c": [
+   84,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/service_indicator/service_indicator_test.cc": [
+   16,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/sha/asm/keccak1600-armv8.pl": [
+   12,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/sha/internal.h": [
+   51,
+   14
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/sha/keccak1600.c": [
+   9,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/sha/sha3.c": [
+   32,
+   28
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/fipsmodule/sha/sha3_test.cc": [
+   57,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/hpke/hpke.c": [
+   736,
+   59
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/hpke/hpke_test.cc": [
+   1197,
+   95
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/impl_dispatch_test.cc": [
+   12,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/keccak/internal.h": [
+   65,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/keccak/keccak.c": [
+   91,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/keccak/keccak256_test.cc": [
+   152,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/obj/obj_dat.h": [
+   24,
+   8
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/obj/obj_test.cc": [
+   62,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/ocsp/ocsp_http.c": [
+   16,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/ocsp/ocsp_test.cc": [
+   213,
+   20
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/ocsp/ocsp_verify.c": [
+   59,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/pem/pem_all.c": [
+   0,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/pem/pem_info.c": [
+   8,
+   4
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/pkcs7/pkcs7.c": [
+   48,
+   8
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/pkcs7/pkcs7_test.cc": [
+   170,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/rsa_extra/rsa_test.cc": [
+   76,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/rsa_extra/rsassa_pss_asn1.c": [
+   2,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/test/test_util.cc": [
+   42,
+   2
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/test/test_util.h": [
+   4,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/test/x509_util.cc": [
+   5,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/test/x509_util.h": [
+   5,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/thread_win.c": [
+   19,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/ube/fork_ube_detect.c": [
+   18,
+   14
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/by_dir.c": [
+   8,
+   1
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/internal.h": [
+   10,
+   3
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/name_print.c": [
+   5,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/rsa_pss.c": [
+   17,
+   9
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/v3_conf.c": [
+   1,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/v3_cpols.c": [
+   0,
+   5
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/v3_crld.c": [
+   0,
+   29
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/v3_purp.c": [
+   0,
+   24
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/x509_test.cc": [
+   807,
+   0
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/x509_vfy.c": [
+   115,
+   47
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/x_crl.c": [
+   18,
+   10
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/crypto/x509/x_x509.c": [
+   32,
+   16
+  ],
+  "rust-vendor/aws-lc-sys/aws-lc/generated-src/err_data.c": [
+   557,
+   545
+  ]
+ },
+ "files": 3631,
+ "added_lines": 426359,
+ "removed_lines": 147597,
+ "diff": "diff --git a/.github/workflows/bench.yml b/.github/workflows/bench.yml\nindex 2b68afb..c7b91c0 100644\n--- a/.github/workflows/bench.yml\n+++ b/.github/workflows/bench.yml\n@@ -6,6 +6,11 @@ on:\n       - main\n   pull_request:\n \n+concurrency:\n+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}\n+  # keep a baseline for every commit on main\n+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n+\n env:\n   CARGO_TERM_COLOR: always\n \n@@ -27,6 +32,10 @@ jobs:\n         with:\n           toolchain: stable\n \n+      - uses: Swatinem/rust-cache@v2\n+        with:\n+          save-if: ${{ github.ref == 'refs/heads/main' }}\n+\n       - name: Install cargo-binstall\n         uses: cargo-bins/cargo-binstall@main\n \n@@ -46,7 +55,7 @@ jobs:\n         run: cargo codspeed build -p revoke-test --features __bench_codspeed\n \n       - name: Run benchmarks\n-        uses: CodSpeedHQ/action@v4.18.5\n+        uses: CodSpeedHQ/action@v5.6.3\n         with:\n           run: cargo codspeed run\n           mode: simulation\ndiff --git a/.github/workflows/build.yml b/.github/workflows/build.yml\nindex 5ea8244..d7a29b8 100644\n--- a/.github/workflows/build.yml\n+++ b/.github/workflows/build.yml\n@@ -11,7 +11,8 @@ on:\n   pull_request:\n   merge_group:\n   schedule:\n-    - cron: \"0 18 * * *\"\n+    # Offset from mirror.yml's deploys, which make upki.rustls.dev return 503s\n+    - cron: \"54 21 * * *\"\n   workflow_dispatch:\n \n concurrency:\n@@ -51,6 +52,10 @@ jobs:\n         with:\n           toolchain: ${{ matrix.rustc }}\n \n+      - uses: Swatinem/rust-cache@v2\n+        with:\n+          save-if: ${{ github.ref == 'refs/heads/main' }}\n+\n       - name: Install cargo-c\n         uses: taiki-e/cache-cargo-install-action@v3\n         with:\n@@ -67,7 +72,7 @@ jobs:\n         run: cargo test --locked -p upki -p rustls-upki -p upki-cli -p upki-mirror -p revoke-test\n       - name: Run tests (debug, Windows) # Skip upki-openssl on Windows because it requires OpenSSL to be installed\n         if: matrix.os == 'windows-latest'\n-        run: cargo test -p revoke-test -p rustls-upki -p upki\n+        run: cargo test --locked -p revoke-test -p rustls-upki -p upki\n       - name: Without features\n         run: cargo check --locked -p upki --no-default-features\n       - name: CLI without features\n@@ -81,8 +86,12 @@ jobs:\n         if: runner.os != 'Windows'\n         run: cargo cbuild --locked -p upki-openssl\n \n-      - name: Run system tests (release)\n-        run: cargo test --locked --release --test system_tests -- --ignored --nocapture\n+      - name: Run system tests # Select the same packages as the debug tests, so their build is reused\n+        if: matrix.os != 'windows-latest'\n+        run: cargo test --locked -p upki -p rustls-upki -p upki-cli -p upki-mirror -p revoke-test --test system_tests -- --ignored --nocapture\n+      - name: Run system tests (Windows)\n+        if: matrix.os == 'windows-latest'\n+        run: cargo test --locked -p revoke-test -p rustls-upki -p upki --test system_tests -- --ignored --nocapture\n \n   ffi-example:\n     runs-on: ubuntu-latest\n@@ -129,3 +138,25 @@ jobs:\n \n       - name: Check MSRV\n         run: cargo check --locked --all-features -p upki -p rustls-upki -p upki-openssl -p upki-cli\n+\n+  test-32-bit: # check for overflow issues\n+    runs-on: ubuntu-latest\n+    steps:\n+      - uses: actions/checkout@v7\n+        with:\n+          submodules: true\n+          persist-credentials: false\n+\n+      - name: Install stable toolchain\n+        uses: dtolnay/rust-toolchain@master\n+        with:\n+          toolchain: stable\n+          targets: i686-unknown-linux-gnu\n+\n+      - name: Install i686 cross toolchain\n+        uses: taiki-e/setup-cross-toolchain-action@v1\n+        with:\n+          target: i686-unknown-linux-gnu\n+\n+      - name: Run tests (32-bit)\n+        run: cargo test --locked -p upki\ndiff --git a/.github/workflows/lints.yml b/.github/workflows/lints.yml\nindex e0c8642..b5405a4 100644\n--- a/.github/workflows/lints.yml\n+++ b/.github/workflows/lints.yml\n@@ -42,6 +42,10 @@ jobs:\n           toolchain: nightly\n           components: rustfmt, clippy\n \n+      - uses: Swatinem/rust-cache@v2\n+        with:\n+          save-if: ${{ github.ref == 'refs/heads/main' }}\n+\n       - name: clippy\n         run: cargo +stable clippy --all-features --all-targets -- --deny warnings\n \n@@ -68,4 +72,15 @@ jobs:\n     runs-on: ubuntu-latest\n     steps:\n       - uses: actions/checkout@v7\n-      - uses: EmbarkStudios/cargo-deny-action@v2.1.1\n+      - uses: EmbarkStudios/cargo-deny-action@v2.1.2\n+\n+  semver:\n+    runs-on: ubuntu-latest\n+    steps:\n+      - uses: actions/checkout@v7\n+        with:\n+          persist-credentials: false\n+      - uses: obi1kenobi/cargo-semver-checks-action@v2\n+        with:\n+          # Not published to crates.io, so there is no baseline to compare against\n+          exclude: upki-openssl\ndiff --git a/.github/workflows/mirror.yml b/.github/workflows/mirror.yml\nindex c78d2bd..6e483aa 100644\n--- a/.github/workflows/mirror.yml\n+++ b/.github/workflows/mirror.yml\n@@ -9,7 +9,7 @@ on:\n     branches:\n       - main\n   schedule:\n-    - cron: \"0 0,6,12,18 * * *\"\n+    - cron: \"53 0,6,12,18 * * *\"\n \n jobs:\n   generate:\n@@ -24,16 +24,19 @@ jobs:\n       - name: Install rust toolchain\n         uses: dtolnay/rust-toolchain@stable\n \n+      - uses: Swatinem/rust-cache@v2\n+\n       - name: Generate backend files\n         run: |\n           mkdir -p tmp/revocation/ tmp/intermediates\n-          cargo run --locked --release --bin mozilla-crlite -- tmp/revocation/ production --manifest-comment=\"$GITHUB_REPOSITORY run $GITHUB_RUN_ID\"\n-          # backwards compatible location & manifest\n-          cp tmp/revocation/* tmp/\n+          cargo run --locked --release --bin mozilla-crlite -- tmp/revocation/ production --encoding=v4 --manifest-comment=\"$GITHUB_REPOSITORY run $GITHUB_RUN_ID\"\n+          # backwards compatible location, v3 filters, and manifest\n+          cargo run --locked --release --bin mozilla-crlite -- tmp/ production --encoding=v3 --manifest-comment=\"$GITHUB_REPOSITORY run $GITHUB_RUN_ID\"\n           jq '. + {filters: .files} | del(.files)' tmp/manifest.json > tmp/manifest.json.new\n           mv tmp/manifest.json.new tmp/manifest.json\n \n           cargo run --locked --release --bin intermediates -- tmp/intermediates/ --manifest-comment=\"$GITHUB_REPOSITORY run $GITHUB_RUN_ID\"\n+          cp site/* tmp/\n \n       - name: Package and upload artifact\n         uses: actions/upload-pages-artifact@v5\ndiff --git a/.github/workflows/release.yml b/.github/workflows/release.yml\nindex 296128f..21679f9 100644\n--- a/.github/workflows/release.yml\n+++ b/.github/workflows/release.yml\n@@ -64,7 +64,7 @@ jobs:\n         # we specify bash to get pipefail; it guards against the `curl` command\n         # failing. otherwise `sh` won't catch that `curl` returned non-0\n         shell: bash\n-        run: \"curl --proto '=https' --tlsv1.2 -LsSf https://github.com/axodotdev/cargo-dist/releases/download/v0.32.0/cargo-dist-installer.sh | sh\"\n+        run: \"curl --proto '=https' --tlsv1.2 -LsSf https://github.com/axodotdev/cargo-dist/releases/download/v0.34.0/cargo-dist-installer.sh | sh\"\n       - name: Cache dist\n         uses: actions/upload-artifact@v7\n         with:\ndiff --git a/Cargo.lock b/Cargo.lock\nindex 4d04e8b..64e471b 100644\n--- a/Cargo.lock\n+++ b/Cargo.lock\n@@ -4,9 +4,9 @@ version = 4\n \n [[package]]\n name = \"aho-corasick\"\n-version = \"1.1.4\"\n+version = \"1.1.5\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301\"\n+checksum = \"c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba\"\n dependencies = [\n  \"memchr\",\n ]\n@@ -21,15 +21,6 @@ dependencies = [\n ]\n \n [[package]]\n-name = \"android_system_properties\"\n-version = \"0.1.5\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311\"\n-dependencies = [\n- \"libc\",\n-]\n-\n-[[package]]\n name = \"anes\"\n version = \"0.1.6\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n@@ -87,9 +78,9 @@ dependencies = [\n \n [[package]]\n name = \"anyhow\"\n-version = \"1.0.103\"\n+version = \"1.0.105\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3\"\n+checksum = \"2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902\"\n \n [[package]]\n name = \"approx\"\n@@ -118,7 +109,7 @@ dependencies = [\n  \"nom\",\n  \"num-traits\",\n  \"rusticata-macros\",\n- \"thiserror 2.0.18\",\n+ \"thiserror 2.0.21\",\n  \"time\",\n ]\n \n@@ -130,8 +121,8 @@ checksum = \"3109e49b1e4909e9db6515a30c633684d68cdeaa252f215214cb4fa1a5bfee2c\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n- \"synstructure\",\n+ \"syn 2.0.119\",\n+ \"synstructure 0.13.2\",\n ]\n \n [[package]]\n@@ -142,7 +133,7 @@ checksum = \"7b18050c2cd6fe86c3a76584ef5e0baf286d038cda203eb6223df2cc413565f7\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 2.0.119\",\n ]\n \n [[package]]\n@@ -159,9 +150,9 @@ checksum = \"f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53\"\n \n [[package]]\n name = \"aws-lc-rs\"\n-version = \"1.17.1\"\n+version = \"1.19.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"4342d8937fc7e5dd9b1c60292261c0670c882a2cd1719cfc11b1af41731e32ad\"\n+checksum = \"048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53\"\n dependencies = [\n  \"aws-lc-sys\",\n  \"untrusted 0.7.1\",\n@@ -170,9 +161,9 @@ dependencies = [\n \n [[package]]\n name = \"aws-lc-sys\"\n-version = \"0.42.0\"\n+version = \"0.47.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"6d9ceb1da931507a12f4fccea479dccd00da1943e1b4ae72d8e502d707361444\"\n+checksum = \"8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52\"\n dependencies = [\n  \"cc\",\n  \"cmake\",\n@@ -188,6 +179,12 @@ source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6\"\n \n [[package]]\n+name = \"base64\"\n+version = \"0.23.1\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5\"\n+\n+[[package]]\n name = \"bincode\"\n version = \"1.3.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n@@ -198,9 +195,9 @@ dependencies = [\n \n [[package]]\n name = \"bitflags\"\n-version = \"2.13.0\"\n+version = \"2.13.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"b4388bee8683e3d04af747c73422af53102d2bd24d9eadb6cbc100baef4b43f8\"\n+checksum = \"3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06\"\n \n [[package]]\n name = \"block-buffer\"\n@@ -213,9 +210,9 @@ dependencies = [\n \n [[package]]\n name = \"bstr\"\n-version = \"1.12.3\"\n+version = \"1.14.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"5cee35f73844aa3014bb606320a6c1f010249dbdf43342fe54b5a4f6a8ed4b79\"\n+checksum = \"a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214\"\n dependencies = [\n  \"memchr\",\n  \"regex-automata\",\n@@ -224,15 +221,15 @@ dependencies = [\n \n [[package]]\n name = \"bumpalo\"\n-version = \"3.20.3\"\n+version = \"3.20.4\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649\"\n+checksum = \"87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db\"\n \n [[package]]\n name = \"bytes\"\n-version = \"1.12.1\"\n+version = \"1.12.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04\"\n+checksum = \"776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c\"\n \n [[package]]\n name = \"cast\"\n@@ -254,16 +251,16 @@ dependencies = [\n  \"quote\",\n  \"serde\",\n  \"serde_json\",\n- \"syn 2.0.118\",\n+ \"syn 2.0.119\",\n  \"tempfile\",\n  \"toml 0.9.12+spec-1.1.0\",\n ]\n \n [[package]]\n name = \"cc\"\n-version = \"1.2.66\"\n+version = \"1.11.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"f5d6cac793997bd970000024b2934968efe83b382de4fdcf4fcb46b6ee4ad996\"\n+checksum = \"02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69\"\n dependencies = [\n  \"find-msvc-tools\",\n  \"jobserver\",\n@@ -279,39 +276,28 @@ checksum = \"6d43a04d8753f35258c91f8ec639f792891f748a1edbd759cf1dcea3382ad83c\"\n \n [[package]]\n name = \"cfg-if\"\n-version = \"1.0.4\"\n+version = \"1.0.5\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801\"\n+checksum = \"4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600\"\n \n [[package]]\n name = \"cfg_aliases\"\n-version = \"0.2.1\"\n+version = \"0.2.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724\"\n+checksum = \"f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527\"\n \n [[package]]\n name = \"chacha20\"\n-version = \"0.10.1\"\n+version = \"0.10.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"d524456ba66e72eb8b115ff89e01e497f8e6d11d78b70b1aa13c0fbd97540a81\"\n+checksum = \"65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06\"\n dependencies = [\n  \"cfg-if\",\n- \"cpufeatures 0.3.0\",\n+ \"cpufeatures 0.3.1\",\n  \"rand_core 0.10.1\",\n ]\n \n [[package]]\n-name = \"chrono\"\n-version = \"0.4.45\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327\"\n-dependencies = [\n- \"iana-time-zone\",\n- \"num-traits\",\n- \"windows-link\",\n-]\n-\n-[[package]]\n name = \"chunked_transfer\"\n version = \"1.5.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n@@ -346,9 +332,9 @@ dependencies = [\n \n [[package]]\n name = \"clap\"\n-version = \"4.6.4\"\n+version = \"4.6.9\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"d91e0c145792ef73a6ad36d27c75ac09f1832222a3c209689d90f534685ee5b7\"\n+checksum = \"844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c\"\n dependencies = [\n  \"clap_builder\",\n  \"clap_derive\",\n@@ -356,9 +342,9 @@ dependencies = [\n \n [[package]]\n name = \"clap_builder\"\n-version = \"4.6.2\"\n+version = \"4.6.7\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"f09628afdcc538b57f3c6341e9c8e9970f18e4a481690a64974d7023bd33548b\"\n+checksum = \"ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d\"\n dependencies = [\n  \"anstream\",\n  \"anstyle\",\n@@ -368,39 +354,39 @@ dependencies = [\n \n [[package]]\n name = \"clap_derive\"\n-version = \"4.6.4\"\n+version = \"4.6.9\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"d012d2b9d65aca7f18f4d9878a045bc17899bba951561ba5ec3c2ba1eed9a061\"\n+checksum = \"b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7\"\n dependencies = [\n  \"heck\",\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 3.0.3\",\n+ \"syn 3.0.10\",\n ]\n \n [[package]]\n name = \"clap_lex\"\n-version = \"1.1.0\"\n+version = \"1.1.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9\"\n+checksum = \"e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79\"\n \n [[package]]\n name = \"clubcard\"\n-version = \"0.3.3\"\n+version = \"0.3.4\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"3ef474a1b4f0f838c9f513e224f6b5b74ee63a55d9ec42874bfb343b0fce29c8\"\n+checksum = \"1f8c5e5335283f9165377506b6b99cdc34fa9634927b201cca7d79fa4d0c8259\"\n dependencies = [\n- \"rand 0.8.6\",\n+ \"rand 0.8.8\",\n  \"serde\",\n ]\n \n [[package]]\n name = \"clubcard-crlite\"\n-version = \"0.6.0\"\n+version = \"0.6.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"077423e546548daf83d605a1f8427fe926be6d714585a9807096a71a4b1aa984\"\n+checksum = \"345a8de7ab744a39098db70ae604c87dc3e709594c9cf1d6efd164c17305e4bd\"\n dependencies = [\n- \"base64\",\n+ \"base64 0.23.1\",\n  \"bincode\",\n  \"clubcard\",\n  \"serde\",\n@@ -419,16 +405,15 @@ dependencies = [\n \n [[package]]\n name = \"codspeed\"\n-version = \"5.0.1\"\n+version = \"6.1.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"7083f253260bcb4aaa3b4aa4c52973703dabc1a85c2f193997e2689aafa8a919\"\n+checksum = \"b4a421b41e765c0882236030e4431c948bb77f95e7b1c3252a95e03ac996f94e\"\n dependencies = [\n  \"anyhow\",\n  \"cc\",\n  \"colored\",\n  \"getrandom 0.4.3\",\n  \"glob\",\n- \"libc\",\n  \"nix\",\n  \"serde\",\n  \"serde_json\",\n@@ -437,9 +422,9 @@ dependencies = [\n \n [[package]]\n name = \"codspeed-criterion-compat\"\n-version = \"5.0.1\"\n+version = \"6.1.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"d9f24251445188c69d50f10179d795424bd71b533b7e3f84fc03f26893b01af0\"\n+checksum = \"13cb33de1bd72ed48368e2ee28359bf1899bfbb6f3d092ec1bc64906c956e68c\"\n dependencies = [\n  \"clap\",\n  \"codspeed\",\n@@ -450,9 +435,9 @@ dependencies = [\n \n [[package]]\n name = \"codspeed-criterion-compat-walltime\"\n-version = \"5.0.1\"\n+version = \"6.1.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"5c38205d56e2cb4fe04b708de7f9653a3f1b89edbe3a20b28f21e9e525e9e061\"\n+checksum = \"a1cc00b86b754510c75c78ea8e4264f6efc839d0d425f65aa59dfde5f1306b31\"\n dependencies = [\n  \"anes\",\n  \"cast\",\n@@ -487,14 +472,14 @@ version = \"3.1.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"faf9468729b8cbcea668e36183cb69d317348c2e08e994829fb56ebfdfbaac34\"\n dependencies = [\n- \"windows-sys 0.52.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n [[package]]\n name = \"combine\"\n-version = \"4.6.7\"\n+version = \"4.6.9\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"ba5a308b75df32fe02788e748662718f03fde005016435c444eea572398219fd\"\n+checksum = \"4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92\"\n dependencies = [\n  \"bytes\",\n  \"memchr\",\n@@ -502,9 +487,9 @@ dependencies = [\n \n [[package]]\n name = \"console\"\n-version = \"0.16.4\"\n+version = \"0.16.6\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"4fe5f465a4f6fee88fad41b85d990f84c835335e85b5d9e6e63e0d06d28cba7c\"\n+checksum = \"e96a4956774c13c126a8b5af4daa79384f4d826534c95a02d76afb39e2ab64e3\"\n dependencies = [\n  \"encode_unicode\",\n  \"libc\",\n@@ -538,9 +523,9 @@ dependencies = [\n \n [[package]]\n name = \"cpufeatures\"\n-version = \"0.3.0\"\n+version = \"0.3.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"8b2a41393f66f16b0823bb79094d54ac5fbd34ab292ddafb9a0456ac9f87d201\"\n+checksum = \"5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566\"\n dependencies = [\n  \"libc\",\n ]\n@@ -592,9 +577,9 @@ dependencies = [\n \n [[package]]\n name = \"crossbeam-deque\"\n-version = \"0.8.7\"\n+version = \"0.8.8\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"5181e0de7b61eb03a81e347d6dd8797bae9da5146707b51077e2d71a54ec0ceb\"\n+checksum = \"622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a\"\n dependencies = [\n  \"crossbeam-epoch\",\n  \"crossbeam-utils\",\n@@ -602,18 +587,18 @@ dependencies = [\n \n [[package]]\n name = \"crossbeam-epoch\"\n-version = \"0.9.20\"\n+version = \"0.9.21\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"2d6914041f254d6e9176c01941b21115dcfb7089e55135a35411081bd106ef3f\"\n+checksum = \"dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d\"\n dependencies = [\n  \"crossbeam-utils\",\n ]\n \n [[package]]\n name = \"crossbeam-utils\"\n-version = \"0.8.22\"\n+version = \"0.8.23\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"61803da095bee82a81bb1a452ecc25d3b2f1416d1897eb86430c6159ef717c17\"\n+checksum = \"a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6\"\n \n [[package]]\n name = \"crunchy\"\n@@ -654,9 +639,9 @@ dependencies = [\n \n [[package]]\n name = \"data-encoding\"\n-version = \"2.11.0\"\n+version = \"2.11.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"a4ae5f15dda3c708c0ade84bfee31ccab44a3da4f88015ed22f63732abe300c8\"\n+checksum = \"4583a4551df46e2792f82ceeac45e850d2e2d5debba0b91f102385cda5b11f06\"\n \n [[package]]\n name = \"der-parser\"\n@@ -667,16 +652,16 @@ dependencies = [\n  \"asn1-rs\",\n  \"displaydoc\",\n  \"nom\",\n- \"num-bigint\",\n+ \"num-bigint 0.4.8\",\n  \"num-traits\",\n  \"rusticata-macros\",\n ]\n \n [[package]]\n name = \"deranged\"\n-version = \"0.5.8\"\n+version = \"0.5.9\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"7cd812cc2bc1d69d4764bd80df88b4317eaef9e773c75226407d9bc0876b211c\"\n+checksum = \"9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e\"\n \n [[package]]\n name = \"digest\"\n@@ -711,13 +696,13 @@ dependencies = [\n \n [[package]]\n name = \"displaydoc\"\n-version = \"0.2.6\"\n+version = \"0.2.7\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"1ac70aa55017e108007fbaf5aa0f54b021c98f92ff8af59d42eda9da96e3dd4f\"\n+checksum = \"c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 3.0.10\",\n ]\n \n [[package]]\n@@ -728,9 +713,9 @@ checksum = \"92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813\"\n \n [[package]]\n name = \"either\"\n-version = \"1.16.0\"\n+version = \"1.19.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"91622ff5e7162018101f2fea40d6ebf4a78bbe5a49736a2020649edf9693679e\"\n+checksum = \"0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be\"\n \n [[package]]\n name = \"encode_unicode\"\n@@ -749,41 +734,42 @@ dependencies = [\n \n [[package]]\n name = \"equivalent\"\n-version = \"1.0.2\"\n+version = \"1.0.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f\"\n+checksum = \"00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826\"\n \n [[package]]\n name = \"errno\"\n-version = \"0.3.14\"\n+version = \"0.3.15\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb\"\n+checksum = \"e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776\"\n dependencies = [\n  \"libc\",\n- \"windows-sys 0.52.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n [[package]]\n name = \"eyre\"\n-version = \"0.6.12\"\n+version = \"0.6.14\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"7cd915d99f24784cdc19fd37ef22b97e3ff0ae756c7e492e9fbfe897d61e2aec\"\n+checksum = \"c08309dbcc659c5549a24ddb9b27027640641b282ef5768267c7e675558986a3\"\n dependencies = [\n+ \"autocfg\",\n  \"indenter\",\n  \"once_cell\",\n ]\n \n [[package]]\n name = \"fastrand\"\n-version = \"2.4.1\"\n+version = \"2.5.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"9f1f227452a390804cdb637b74a86990f2a7d7ba4b7d5693aac9b4dd6defd8d6\"\n+checksum = \"da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223\"\n \n [[package]]\n name = \"find-msvc-tools\"\n-version = \"0.1.9\"\n+version = \"0.1.15\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582\"\n+checksum = \"1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48\"\n \n [[package]]\n name = \"fnv\"\n@@ -808,9 +794,9 @@ checksum = \"00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b\"\n \n [[package]]\n name = \"form_urlencoded\"\n-version = \"1.2.2\"\n+version = \"1.2.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf\"\n+checksum = \"afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e\"\n dependencies = [\n  \"percent-encoding\",\n ]\n@@ -823,36 +809,36 @@ checksum = \"42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c\"\n \n [[package]]\n name = \"futures-channel\"\n-version = \"0.3.32\"\n+version = \"0.3.34\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"07bbe89c50d7a535e539b8c17bc0b49bdb77747034daa8087407d655f3f7cc1d\"\n+checksum = \"b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4\"\n dependencies = [\n  \"futures-core\",\n ]\n \n [[package]]\n name = \"futures-core\"\n-version = \"0.3.32\"\n+version = \"0.3.34\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"7e3450815272ef58cec6d564423f6e755e25379b217b0bc688e295ba24df6b1d\"\n+checksum = \"92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e\"\n \n [[package]]\n name = \"futures-sink\"\n-version = \"0.3.32\"\n+version = \"0.3.34\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"c39754e157331b013978ec91992bde1ac089843443c49cbc7f46150b0fad0893\"\n+checksum = \"1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d\"\n \n [[package]]\n name = \"futures-task\"\n-version = \"0.3.32\"\n+version = \"0.3.34\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"037711b3d59c33004d3856fbdc83b99d4ff37a24768fa1be9ce3538a1cde4393\"\n+checksum = \"cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd\"\n \n [[package]]\n name = \"futures-util\"\n-version = \"0.3.32\"\n+version = \"0.3.34\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"389ca41296e6190b48053de0321d02a77f32f8a5d2461dd38762c0593805c6d6\"\n+checksum = \"0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc\"\n dependencies = [\n  \"futures-core\",\n  \"futures-task\",\n@@ -899,15 +885,15 @@ dependencies = [\n \n [[package]]\n name = \"glob\"\n-version = \"0.3.3\"\n+version = \"0.3.4\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"0cc23270f6e1808e30a928bdc84dea0b9b4136a8bc82338574f23baf47bbd280\"\n+checksum = \"e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b\"\n \n [[package]]\n name = \"h2\"\n-version = \"0.4.15\"\n+version = \"0.4.20\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"6cb093c84e8bd9b188d4c4a8cb6579fc016968d14c99882163cd3ff402a4f155\"\n+checksum = \"7d29020232d6aa3fb1daca64c1127cf662cf97f254ae16c18c05b8ab635fc118\"\n dependencies = [\n  \"atomic-waker\",\n  \"bytes\",\n@@ -935,9 +921,9 @@ dependencies = [\n \n [[package]]\n name = \"hashbrown\"\n-version = \"0.17.1\"\n+version = \"0.17.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a\"\n+checksum = \"735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc\"\n \n [[package]]\n name = \"heck\"\n@@ -947,9 +933,9 @@ checksum = \"2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea\"\n \n [[package]]\n name = \"hermit-abi\"\n-version = \"0.5.2\"\n+version = \"0.5.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"fc0fef456e4baa96da950455cd02c081ca953b141298e41db3fc7e36b1da849c\"\n+checksum = \"e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284\"\n \n [[package]]\n name = \"hex\"\n@@ -962,9 +948,9 @@ dependencies = [\n \n [[package]]\n name = \"http\"\n-version = \"1.4.2\"\n+version = \"1.5.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"6970f50e31d6fc17d3fa27329444bfa74e196cf62e95052a3f6fee181dba6425\"\n+checksum = \"918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0\"\n dependencies = [\n  \"bytes\",\n  \"itoa\",\n@@ -972,9 +958,9 @@ dependencies = [\n \n [[package]]\n name = \"http-body\"\n-version = \"1.0.1\"\n+version = \"1.1.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"1efedce1fb8e6913f23e0c92de8e62cd5b772a67e7b3946df930a62566c93184\"\n+checksum = \"ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c\"\n dependencies = [\n  \"bytes\",\n  \"http\",\n@@ -982,9 +968,9 @@ dependencies = [\n \n [[package]]\n name = \"http-body-util\"\n-version = \"0.1.3\"\n+version = \"0.1.5\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"b021d93e26becf5dc7e1b75b1bed1fd93124b374ceb73f43d4d4eafec896a64a\"\n+checksum = \"23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c\"\n dependencies = [\n  \"bytes\",\n  \"futures-core\",\n@@ -1007,9 +993,9 @@ checksum = \"df3b46402a9d5adb4c86a0cf463f42e19994e3ee891101b1841f30a545cb49a9\"\n \n [[package]]\n name = \"hyper\"\n-version = \"1.10.1\"\n+version = \"1.12.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"55281c53a1894c864990125767da440a4e630446785086f52523b20033b74498\"\n+checksum = \"2c3e324da4c95177d6291d4c8730197c0d1822f8a9766814a4a44fa5ab797c9c\"\n dependencies = [\n  \"atomic-waker\",\n  \"bytes\",\n@@ -1028,9 +1014,9 @@ dependencies = [\n \n [[package]]\n name = \"hyper-rustls\"\n-version = \"0.27.9\"\n+version = \"0.27.10\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"33ca68d021ef39cf6463ab54c1d0f5daf03377b70561305bb89a8f83aab66e0f\"\n+checksum = \"dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53\"\n dependencies = [\n  \"http\",\n  \"hyper\",\n@@ -1059,16 +1045,17 @@ dependencies = [\n \n [[package]]\n name = \"hyper-util\"\n-version = \"0.1.20\"\n+version = \"0.1.21\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"96547c2556ec9d12fb1578c4eaf448b04993e7fb79cbaad930a656880a6bdfa0\"\n+checksum = \"ddc03d96684f9226b8a787cdb71488417b53ab5ea8fdb1dac946cb9431cc8bff\"\n dependencies = [\n- \"base64\",\n+ \"base64 0.23.1\",\n  \"bytes\",\n  \"futures-channel\",\n  \"futures-util\",\n  \"http\",\n  \"http-body\",\n+ \"httparse\",\n  \"hyper\",\n  \"ipnet\",\n  \"libc\",\n@@ -1081,30 +1068,6 @@ dependencies = [\n ]\n \n [[package]]\n-name = \"iana-time-zone\"\n-version = \"0.1.65\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470\"\n-dependencies = [\n- \"android_system_properties\",\n- \"core-foundation-sys\",\n- \"iana-time-zone-haiku\",\n- \"js-sys\",\n- \"log\",\n- \"wasm-bindgen\",\n- \"windows-core\",\n-]\n-\n-[[package]]\n-name = \"iana-time-zone-haiku\"\n-version = \"0.1.2\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f\"\n-dependencies = [\n- \"cc\",\n-]\n-\n-[[package]]\n name = \"icu_collections\"\n version = \"2.1.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n@@ -1214,9 +1177,9 @@ checksum = \"964de6e86d545b246d84badc0fef527924ace5134f30641c203ef52ba83f58d5\"\n \n [[package]]\n name = \"indexmap\"\n-version = \"2.14.0\"\n+version = \"2.14.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"d466e9454f08e4a911e14806c24e16fba1b4c121d1ea474396f396069cf949d9\"\n+checksum = \"cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855\"\n dependencies = [\n  \"equivalent\",\n  \"hashbrown\",\n@@ -1224,9 +1187,9 @@ dependencies = [\n \n [[package]]\n name = \"insta\"\n-version = \"1.48.0\"\n+version = \"1.49.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"86f0f8fee8c926415c58d6ae43a08523a26faccb2323f5e6b644fe7dd4ef6b82\"\n+checksum = \"b67d3d2e287e4b86c10b3f3b641033d1f89b74bdb39d05f34952e2b9a6fe21cd\"\n dependencies = [\n  \"console\",\n  \"once_cell\",\n@@ -1250,9 +1213,9 @@ dependencies = [\n \n [[package]]\n name = \"ipnet\"\n-version = \"2.12.0\"\n+version = \"2.12.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2\"\n+checksum = \"791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0\"\n \n [[package]]\n name = \"is-terminal\"\n@@ -1262,7 +1225,7 @@ checksum = \"3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46\"\n dependencies = [\n  \"hermit-abi\",\n  \"libc\",\n- \"windows-sys 0.52.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n [[package]]\n@@ -1291,9 +1254,44 @@ dependencies = [\n \n [[package]]\n name = \"itoa\"\n-version = \"1.0.18\"\n+version = \"1.0.19\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4\"\n+\n+[[package]]\n+name = \"jiff\"\n+version = \"1.0.2\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"c5e77cbfb9fff4798e283c2d69dff39fc2c45e7da017e5ce95b654e46ea41236\"\n+dependencies = [\n+ \"jiff-core\",\n+ \"jiff-static\",\n+ \"log\",\n+ \"portable-atomic\",\n+ \"portable-atomic-util\",\n+ \"serde_core\",\n+]\n+\n+[[package]]\n+name = \"jiff-core\"\n+version = \"1.0.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682\"\n+checksum = \"b6b46a105a9874634dd96231021526bf24ca04955a5998c59a9c7666e634b7b8\"\n+dependencies = [\n+ \"log\",\n+]\n+\n+[[package]]\n+name = \"jiff-static\"\n+version = \"1.0.2\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"e9067a0b23e5be3147d56b2dcf652b18e6b1364caca93fb157653b6fbcab23a9\"\n+dependencies = [\n+ \"jiff-core\",\n+ \"proc-macro2\",\n+ \"quote\",\n+ \"syn 3.0.10\",\n+]\n \n [[package]]\n name = \"jni\"\n@@ -1336,7 +1334,7 @@ source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264\"\n dependencies = [\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 2.0.119\",\n ]\n \n [[package]]\n@@ -1351,9 +1349,9 @@ dependencies = [\n \n [[package]]\n name = \"js-sys\"\n-version = \"0.3.103\"\n+version = \"0.3.107\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"53b44bfcdb3f8d5837a46dae1ca9660a837176eee74a28b229bc626816589102\"\n+checksum = \"8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a\"\n dependencies = [\n  \"cfg-if\",\n  \"futures-util\",\n@@ -1362,21 +1360,21 @@ dependencies = [\n \n [[package]]\n name = \"lazy_static\"\n-version = \"1.5.0\"\n+version = \"1.5.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe\"\n+checksum = \"20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb\"\n \n [[package]]\n name = \"libc\"\n-version = \"0.2.186\"\n+version = \"0.2.191\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66\"\n+checksum = \"65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a\"\n \n [[package]]\n name = \"libredox\"\n-version = \"0.1.18\"\n+version = \"0.1.25\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"c943259e342f1e06ff2da7a83eabdfe7f92ce10262688dbf1895ff0b3e6e4652\"\n+checksum = \"61ff90caf6077a803a240f62fdbe88645a890bbca49ef8174c3cb0404362171d\"\n dependencies = [\n  \"libc\",\n ]\n@@ -1389,21 +1387,21 @@ checksum = \"32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53\"\n \n [[package]]\n name = \"litemap\"\n-version = \"0.8.2\"\n+version = \"0.8.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"92daf443525c4cce67b150400bc2316076100ce0b3686209eb8cf3c31612e6f0\"\n+checksum = \"47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae\"\n \n [[package]]\n name = \"log\"\n-version = \"0.4.33\"\n+version = \"0.4.35\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"0ceec5bc11778974d1bcb055b18002eba7f4b3518b6a0081b3af5f21666da9ad\"\n+checksum = \"5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c\"\n \n [[package]]\n name = \"lru-slab\"\n-version = \"0.1.2\"\n+version = \"0.1.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"112b39cec0b298b6c1999fee3e31427f74f676e4cb9879ed1a121b43661a4154\"\n+checksum = \"4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f\"\n \n [[package]]\n name = \"matchers\"\n@@ -1422,9 +1420,9 @@ checksum = \"cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98\"\n \n [[package]]\n name = \"mime\"\n-version = \"0.3.17\"\n+version = \"0.3.18\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"6877bb514081ee2a7ff5ef9de3281f14a4dd4bceac4c09388074a6b5df8a139a\"\n+checksum = \"d5848f5a9e8117cf94f2f90faac24a87ff81600ff8628c1e3deaab572e76bfa1\"\n \n [[package]]\n name = \"minimal-lexical\"\n@@ -1434,9 +1432,9 @@ checksum = \"68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a\"\n \n [[package]]\n name = \"mio\"\n-version = \"1.2.1\"\n+version = \"1.2.5\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"02bd0af71c67b473010cbbc60715ee815645a4dc942899111f494b4b737d6fda\"\n+checksum = \"20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a\"\n dependencies = [\n  \"libc\",\n  \"wasi\",\n@@ -1462,9 +1460,9 @@ dependencies = [\n \n [[package]]\n name = \"nix\"\n-version = \"0.31.3\"\n+version = \"0.32.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d\"\n+checksum = \"77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc\"\n dependencies = [\n  \"bitflags\",\n  \"cfg-if\",\n@@ -1502,6 +1500,16 @@ dependencies = [\n ]\n \n [[package]]\n+name = \"num-bigint\"\n+version = \"0.5.1\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"93e7820bc0a80a0238e650327316f929ba18d5be054b647490a3a6a339f3e7c0\"\n+dependencies = [\n+ \"num-integer\",\n+ \"num-traits\",\n+]\n+\n+[[package]]\n name = \"num-conv\"\n version = \"0.2.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n@@ -1509,9 +1517,9 @@ checksum = \"521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441\"\n \n [[package]]\n name = \"num-integer\"\n-version = \"0.1.46\"\n+version = \"0.1.47\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f\"\n+checksum = \"7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b\"\n dependencies = [\n  \"num-traits\",\n ]\n@@ -1554,9 +1562,9 @@ checksum = \"d6790f58c7ff633d8771f42965289203411a5e5c68388703c06e14f24770b41e\"\n \n [[package]]\n name = \"openssl\"\n-version = \"0.10.81\"\n+version = \"0.10.82\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"77823a27f0babb03091cb9ed9ef80af3b39dbc82f97e8fa530374b7dafd87a45\"\n+checksum = \"4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2\"\n dependencies = [\n  \"bitflags\",\n  \"cfg-if\",\n@@ -1574,20 +1582,20 @@ checksum = \"a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 2.0.119\",\n ]\n \n [[package]]\n name = \"openssl-probe\"\n-version = \"0.2.1\"\n+version = \"0.2.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe\"\n+checksum = \"7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1\"\n \n [[package]]\n name = \"openssl-sys\"\n-version = \"0.9.117\"\n+version = \"0.9.118\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695\"\n+checksum = \"19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae\"\n dependencies = [\n  \"cc\",\n  \"libc\",\n@@ -1619,15 +1627,15 @@ checksum = \"9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220\"\n \n [[package]]\n name = \"pin-project-lite\"\n-version = \"0.2.17\"\n+version = \"0.2.18\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd\"\n+checksum = \"c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752\"\n \n [[package]]\n name = \"pkg-config\"\n-version = \"0.3.33\"\n+version = \"0.3.34\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"19f132c84eca552bf34cab8ec81f1c1dcc229b811638f9d283dceabe58c5569e\"\n+checksum = \"f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548\"\n \n [[package]]\n name = \"plotters\"\n@@ -1658,19 +1666,34 @@ dependencies = [\n ]\n \n [[package]]\n+name = \"portable-atomic\"\n+version = \"1.15.0\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85\"\n+\n+[[package]]\n+name = \"portable-atomic-util\"\n+version = \"0.2.8\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"10ab3eb7f3becc3a1cbc4f2c6f20267996cfc1a6467a873763411b136a122715\"\n+dependencies = [\n+ \"portable-atomic\",\n+]\n+\n+[[package]]\n name = \"potential_utf\"\n-version = \"0.1.5\"\n+version = \"0.1.6\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"0103b1cef7ec0cf76490e969665504990193874ea05c85ff9bab8b911d0a0564\"\n+checksum = \"d83eb9bc6d8e5cf568e7a1101d60ee05e81ed50ea106026f3d18deeb046d7661\"\n dependencies = [\n  \"zerovec\",\n ]\n \n [[package]]\n name = \"powerfmt\"\n-version = \"0.2.0\"\n+version = \"0.2.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391\"\n+checksum = \"4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958\"\n \n [[package]]\n name = \"ppv-lite86\"\n@@ -1683,18 +1706,18 @@ dependencies = [\n \n [[package]]\n name = \"proc-macro2\"\n-version = \"1.0.106\"\n+version = \"1.0.107\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934\"\n+checksum = \"985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9\"\n dependencies = [\n  \"unicode-ident\",\n ]\n \n [[package]]\n name = \"quinn\"\n-version = \"0.11.11\"\n+version = \"0.11.12\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"0c1a41e437b6bbd489372cd4971de128e85c855f56c57f283d20ff016cf7c0a8\"\n+checksum = \"4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11\"\n dependencies = [\n  \"bytes\",\n  \"cfg_aliases\",\n@@ -1704,7 +1727,7 @@ dependencies = [\n  \"rustc-hash\",\n  \"rustls\",\n  \"socket2\",\n- \"thiserror 2.0.18\",\n+ \"thiserror 2.0.21\",\n  \"tokio\",\n  \"tracing\",\n  \"web-time\",\n@@ -1712,22 +1735,22 @@ dependencies = [\n \n [[package]]\n name = \"quinn-proto\"\n-version = \"0.11.16\"\n+version = \"0.11.19\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"2f4bfc015262b9df63c8845072ce59068853ff5872180c2ce2f13038b970e560\"\n+checksum = \"0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe\"\n dependencies = [\n  \"aws-lc-rs\",\n  \"bytes\",\n  \"getrandom 0.4.3\",\n  \"lru-slab\",\n- \"rand 0.10.2\",\n+ \"rand 0.10.4\",\n  \"rand_pcg\",\n  \"ring\",\n  \"rustc-hash\",\n  \"rustls\",\n  \"rustls-pki-types\",\n  \"slab\",\n- \"thiserror 2.0.18\",\n+ \"thiserror 2.0.21\",\n  \"tinyvec\",\n  \"tracing\",\n  \"web-time\",\n@@ -1735,23 +1758,23 @@ dependencies = [\n \n [[package]]\n name = \"quinn-udp\"\n-version = \"0.5.15\"\n+version = \"0.5.16\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"35a133f956daabe89a61a685c2649f13d82d5aa4bd5d12d1277e1072a21c0694\"\n+checksum = \"af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016\"\n dependencies = [\n  \"cfg_aliases\",\n  \"libc\",\n  \"once_cell\",\n  \"socket2\",\n  \"tracing\",\n- \"windows-sys 0.52.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n [[package]]\n name = \"quote\"\n-version = \"1.0.46\"\n+version = \"1.0.47\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"dfbc457d0c7a0759a614551b11a6409e5951f6c7537be1f1b7682b9ae9230368\"\n+checksum = \"1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001\"\n dependencies = [\n  \"proc-macro2\",\n ]\n@@ -1764,9 +1787,9 @@ checksum = \"f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf\"\n \n [[package]]\n name = \"rand\"\n-version = \"0.8.6\"\n+version = \"0.8.8\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"5ca0ecfa931c29007047d1bc58e623ab12e5590e8c7cc53200d5202b69266d8a\"\n+checksum = \"e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c\"\n dependencies = [\n  \"libc\",\n  \"rand_chacha\",\n@@ -1775,9 +1798,9 @@ dependencies = [\n \n [[package]]\n name = \"rand\"\n-version = \"0.10.2\"\n+version = \"0.10.4\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"c7f5fa3a058cd35567ef9bfa5e75732bee0f9e4c55fa90477bef2dfcdbc4be80\"\n+checksum = \"8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11\"\n dependencies = [\n  \"chacha20\",\n  \"getrandom 0.4.3\",\n@@ -1811,9 +1834,9 @@ checksum = \"63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69\"\n \n [[package]]\n name = \"rand_pcg\"\n-version = \"0.10.2\"\n+version = \"0.10.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"caa0f4137e1c0a72f4c651489402276c8e8e1cf081f3b0ba156d2cbeef09e86a\"\n+checksum = \"eb95882a1e14462c69aea9984bb261293ccfe6022ef8de0eda18bd5afb0052df\"\n dependencies = [\n  \"rand_core 0.10.1\",\n ]\n@@ -1840,20 +1863,19 @@ dependencies = [\n \n [[package]]\n name = \"redox_users\"\n-version = \"0.5.2\"\n+version = \"0.5.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"a4e608c6638b9c18977b00b475ac1f28d14e84b27d8d42f70e0bf1e3dec127ac\"\n+checksum = \"60dc65c0ff1a7ae1294b0c67b9f14baf70b644404010370171787bfac1038fc0\"\n dependencies = [\n- \"getrandom 0.2.17\",\n  \"libredox\",\n- \"thiserror 2.0.18\",\n+ \"thiserror 2.0.21\",\n ]\n \n [[package]]\n name = \"regex\"\n-version = \"1.13.1\"\n+version = \"1.13.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d\"\n+checksum = \"9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857\"\n dependencies = [\n  \"aho-corasick\",\n  \"memchr\",\n@@ -1863,9 +1885,9 @@ dependencies = [\n \n [[package]]\n name = \"regex-automata\"\n-version = \"0.4.16\"\n+version = \"0.4.19\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"8fcfdb36bda0c880c5931cdc7a2bcdc8ba4556847b9d912bca70bc94708711ad\"\n+checksum = \"41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158\"\n dependencies = [\n  \"aho-corasick\",\n  \"memchr\",\n@@ -1874,9 +1896,9 @@ dependencies = [\n \n [[package]]\n name = \"regex-syntax\"\n-version = \"0.8.11\"\n+version = \"0.8.12\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4\"\n+checksum = \"d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6\"\n \n [[package]]\n name = \"reqwest\"\n@@ -1884,7 +1906,7 @@ version = \"0.13.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"2b11be62ac29861f5e3205a0941578e265c93fa566fd1c36cfdb20a16ae3efc5\"\n dependencies = [\n- \"base64\",\n+ \"base64 0.22.1\",\n  \"bytes\",\n  \"encoding_rs\",\n  \"futures-core\",\n@@ -1926,7 +1948,7 @@ name = \"revoke-test\"\n version = \"0.1.0\"\n dependencies = [\n  \"aws-lc-rs\",\n- \"base64\",\n+ \"base64 0.23.1\",\n  \"codspeed-criterion-compat\",\n  \"criterion\",\n  \"eyre\",\n@@ -1978,38 +2000,38 @@ dependencies = [\n \n [[package]]\n name = \"rustix\"\n-version = \"1.1.4\"\n+version = \"1.1.6\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190\"\n+checksum = \"e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa\"\n dependencies = [\n  \"bitflags\",\n  \"errno\",\n  \"libc\",\n  \"linux-raw-sys\",\n- \"windows-sys 0.52.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n [[package]]\n name = \"rustls\"\n-version = \"0.23.42\"\n+version = \"0.23.46\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"3c54fcab019b409d04215d3a17cb438fd7fbf192ee61461f20f4fe18704bc138\"\n+checksum = \"48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf\"\n dependencies = [\n  \"aws-lc-rs\",\n  \"log\",\n  \"once_cell\",\n  \"ring\",\n  \"rustls-pki-types\",\n- \"rustls-webpki 0.103.13\",\n+ \"rustls-webpki\",\n  \"subtle\",\n  \"zeroize\",\n ]\n \n [[package]]\n name = \"rustls-native-certs\"\n-version = \"0.8.4\"\n+version = \"0.8.5\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"dab5152771c58876a2146916e53e35057e1a4dfa2b9df0f0305b07f611fdea4d\"\n+checksum = \"4a073f5dc7469f984c52ad2752b63b0807745133b6de880b7b64c1ac4c48aec4\"\n dependencies = [\n  \"openssl-probe\",\n  \"rustls-pki-types\",\n@@ -2019,9 +2041,9 @@ dependencies = [\n \n [[package]]\n name = \"rustls-pki-types\"\n-version = \"1.15.0\"\n+version = \"1.16.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"764899a24af3980067ee14bc143654f297b22eaebfe3c7b6b211920a5a59b046\"\n+checksum = \"102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb\"\n dependencies = [\n  \"web-time\",\n  \"zeroize\",\n@@ -2041,11 +2063,11 @@ dependencies = [\n  \"rustls\",\n  \"rustls-native-certs\",\n  \"rustls-platform-verifier-android\",\n- \"rustls-webpki 0.103.13\",\n+ \"rustls-webpki\",\n  \"security-framework\",\n  \"security-framework-sys\",\n  \"webpki-root-certs\",\n- \"windows-sys 0.52.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n [[package]]\n@@ -2056,19 +2078,19 @@ checksum = \"f87165f0995f63a9fbeea62b64d10b4d9d8e78ec6d7d51fb2125fda7bb36788f\"\n \n [[package]]\n name = \"rustls-upki\"\n-version = \"1.0.0-beta.3\"\n+version = \"1.0.0\"\n dependencies = [\n  \"rustls\",\n  \"rustls-native-certs\",\n- \"rustls-webpki 0.104.0-alpha.7\",\n+ \"rustls-webpki\",\n  \"upki\",\n ]\n \n [[package]]\n name = \"rustls-webpki\"\n-version = \"0.103.13\"\n+version = \"0.103.17\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"61c429a8649f110dddef65e2a5ad240f747e85f7758a6bccc7e5777bd33f756e\"\n+checksum = \"e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5\"\n dependencies = [\n  \"aws-lc-rs\",\n  \"ring\",\n@@ -2077,16 +2099,6 @@ dependencies = [\n ]\n \n [[package]]\n-name = \"rustls-webpki\"\n-version = \"0.104.0-alpha.7\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"bea702cca24d344fc70973022bf7eb920c224e318466eb49784272337dd24b1a\"\n-dependencies = [\n- \"rustls-pki-types\",\n- \"untrusted 0.9.0\",\n-]\n-\n-[[package]]\n name = \"rustversion\"\n version = \"1.0.23\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n@@ -2109,9 +2121,9 @@ dependencies = [\n \n [[package]]\n name = \"schannel\"\n-version = \"0.1.29\"\n+version = \"0.1.30\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"91c1b7e4904c873ef0710c1f407dde2e6287de2bebc1bbbf7d430bb7cbffd939\"\n+checksum = \"9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5\"\n dependencies = [\n  \"windows-sys 0.61.2\",\n ]\n@@ -2141,9 +2153,9 @@ dependencies = [\n \n [[package]]\n name = \"serde\"\n-version = \"1.0.228\"\n+version = \"1.0.229\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e\"\n+checksum = \"4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba\"\n dependencies = [\n  \"serde_core\",\n  \"serde_derive\",\n@@ -2151,29 +2163,29 @@ dependencies = [\n \n [[package]]\n name = \"serde_core\"\n-version = \"1.0.228\"\n+version = \"1.0.229\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad\"\n+checksum = \"67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48\"\n dependencies = [\n  \"serde_derive\",\n ]\n \n [[package]]\n name = \"serde_derive\"\n-version = \"1.0.228\"\n+version = \"1.0.229\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79\"\n+checksum = \"e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 3.0.10\",\n ]\n \n [[package]]\n name = \"serde_json\"\n-version = \"1.0.150\"\n+version = \"1.0.154\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9\"\n+checksum = \"e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6\"\n dependencies = [\n  \"itoa\",\n  \"memchr\",\n@@ -2184,9 +2196,9 @@ dependencies = [\n \n [[package]]\n name = \"serde_spanned\"\n-version = \"1.1.1\"\n+version = \"1.1.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"6662b5879511e06e8999a8a235d848113e942c9124f211511b16466ee2995f26\"\n+checksum = \"9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782\"\n dependencies = [\n  \"serde_core\",\n ]\n@@ -2225,9 +2237,9 @@ checksum = \"bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa\"\n \n [[package]]\n name = \"similar\"\n-version = \"3.1.1\"\n+version = \"3.2.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"e6505efef05804732ed8a3f2d4f279429eb485bd69d5b0cc6b19cc02005cda16\"\n+checksum = \"d2f8bec09ae8fae0f4f265a4559a9334be3929d8504e9b536df0a41302bd1733\"\n dependencies = [\n  \"bstr\",\n  \"unicode-segmentation\",\n@@ -2240,7 +2252,7 @@ source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"997e6ca38e97437973fc9f7f50a50d1274cacd874341a4960fea90067291038c\"\n dependencies = [\n  \"console\",\n- \"similar 3.1.1\",\n+ \"similar 3.2.1\",\n ]\n \n [[package]]\n@@ -2251,15 +2263,15 @@ checksum = \"0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5\"\n \n [[package]]\n name = \"smallvec\"\n-version = \"1.15.2\"\n+version = \"1.16.6\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"8ed6a63f02c8539c91a8685a86f4099661ba3da017932f6ebbea6de3f0fa7c90\"\n+checksum = \"3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59\"\n \n [[package]]\n name = \"socket2\"\n-version = \"0.6.4\"\n+version = \"0.6.5\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"52d1cfed4120b4d927bf7c0f86d2087a4a7d6027c906d9f9d525a80573b9be51\"\n+checksum = \"c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4\"\n dependencies = [\n  \"libc\",\n  \"windows-sys 0.61.2\",\n@@ -2304,9 +2316,9 @@ checksum = \"13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292\"\n \n [[package]]\n name = \"syn\"\n-version = \"2.0.118\"\n+version = \"2.0.119\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"1b9ae57f904213ebb649ce6895b8a66c66f0203b9319718f69a5612a065b1422\"\n+checksum = \"872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n@@ -2315,9 +2327,9 @@ dependencies = [\n \n [[package]]\n name = \"syn\"\n-version = \"3.0.3\"\n+version = \"3.0.10\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"53e9bae58849f64dfa4f5d5ae372c8341f7305f82a3868709269343628b659a3\"\n+checksum = \"4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n@@ -2341,7 +2353,18 @@ checksum = \"728a70f3dbaf5bab7f0c4b1ac8d7ae5ea60a4b5549c8a5914361c99147a709d2\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 2.0.119\",\n+]\n+\n+[[package]]\n+name = \"synstructure\"\n+version = \"0.14.0\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02\"\n+dependencies = [\n+ \"proc-macro2\",\n+ \"quote\",\n+ \"syn 3.0.10\",\n ]\n \n [[package]]\n@@ -2354,7 +2377,7 @@ dependencies = [\n  \"getrandom 0.4.3\",\n  \"once_cell\",\n  \"rustix\",\n- \"windows-sys 0.52.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n [[package]]\n@@ -2368,11 +2391,11 @@ dependencies = [\n \n [[package]]\n name = \"thiserror\"\n-version = \"2.0.18\"\n+version = \"2.0.21\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"4288b5bcbc7920c07a1149a35cf9590a2aa808e0bc1eafaade0b80947865fbc4\"\n+checksum = \"09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e\"\n dependencies = [\n- \"thiserror-impl 2.0.18\",\n+ \"thiserror-impl 2.0.21\",\n ]\n \n [[package]]\n@@ -2383,34 +2406,34 @@ checksum = \"4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 2.0.119\",\n ]\n \n [[package]]\n name = \"thiserror-impl\"\n-version = \"2.0.18\"\n+version = \"2.0.21\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"ebc4ee7f67670e9b64d05fa4253e753e016c6c95ff35b89b7941d6b856dec1d5\"\n+checksum = \"fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 3.0.10\",\n ]\n \n [[package]]\n name = \"thread_local\"\n-version = \"1.1.9\"\n+version = \"1.1.10\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"f60246a4944f24f6e018aa17cdeffb7818b76356965d03b07d6a9886e8962185\"\n+checksum = \"1ad99c4c6d32803332c548b1af0540b357b3f5fc0be8f6c6bfe8b2e6ae784070\"\n dependencies = [\n  \"cfg-if\",\n ]\n \n [[package]]\n name = \"time\"\n-version = \"0.3.49\"\n+version = \"0.3.55\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"711a53c2d47bbd818258c498c8dbfe186a2526c631495cfe7e078567f86b8469\"\n+checksum = \"cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134\"\n dependencies = [\n  \"deranged\",\n  \"num-conv\",\n@@ -2428,9 +2451,9 @@ checksum = \"9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109\"\n \n [[package]]\n name = \"time-macros\"\n-version = \"0.2.29\"\n+version = \"0.2.32\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"71c652a3727a9cbb9a02f707f530b618ce00d0ccd762009c8c23bd191df3c17d\"\n+checksum = \"7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85\"\n dependencies = [\n  \"num-conv\",\n  \"time-core\",\n@@ -2450,9 +2473,9 @@ dependencies = [\n \n [[package]]\n name = \"tinystr\"\n-version = \"0.8.3\"\n+version = \"0.8.5\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"c8323304221c2a851516f22236c5722a72eaa19749016521d6dff0824447d96d\"\n+checksum = \"abc840c238154d58f9e86b2792261edfde565a17696e1cda1a449de27979801a\"\n dependencies = [\n  \"displaydoc\",\n  \"zerovec\",\n@@ -2470,24 +2493,15 @@ dependencies = [\n \n [[package]]\n name = \"tinyvec\"\n-version = \"1.11.0\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"3e61e67053d25a4e82c844e8424039d9745781b3fc4f32b8d55ed50f5f667ef3\"\n-dependencies = [\n- \"tinyvec_macros\",\n-]\n-\n-[[package]]\n-name = \"tinyvec_macros\"\n-version = \"0.1.1\"\n+version = \"1.13.3\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20\"\n+checksum = \"fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee\"\n \n [[package]]\n name = \"tokio\"\n-version = \"1.52.3\"\n+version = \"1.54.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"8fc7f01b389ac15039e4dc9531aa973a135d7a4135281b12d7c1bc79fd57fffe\"\n+checksum = \"b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3\"\n dependencies = [\n  \"bytes\",\n  \"libc\",\n@@ -2500,13 +2514,13 @@ dependencies = [\n \n [[package]]\n name = \"tokio-macros\"\n-version = \"2.7.0\"\n+version = \"2.7.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"385a6cb71ab9ab790c5fe8d67f1645e6c450a7ce006a33de03daa956cf70a496\"\n+checksum = \"78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 3.0.10\",\n ]\n \n [[package]]\n@@ -2521,9 +2535,9 @@ dependencies = [\n \n [[package]]\n name = \"tokio-rustls\"\n-version = \"0.26.4\"\n+version = \"0.26.6\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"1729aa945f29d91ba541258c8df89027d5792d85a8841fb65e8bf0f4ede4ef61\"\n+checksum = \"c9cc2678c2cdd569ef8215e2afd7954ada2ae20b4fdd2c5fe6139a3b02d105db\"\n dependencies = [\n  \"rustls\",\n  \"tokio\",\n@@ -2531,13 +2545,14 @@ dependencies = [\n \n [[package]]\n name = \"tokio-util\"\n-version = \"0.7.18\"\n+version = \"0.7.20\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"9ae9cec805b01e8fc3fd2fe289f89149a9b66dd16786abd8b19cfa7b48cb0098\"\n+checksum = \"e464cf451ba96ebfc6f9b6542f17ee8b8956e33f1e40d9690624e59d7a7f8a4b\"\n dependencies = [\n  \"bytes\",\n  \"futures-core\",\n  \"futures-sink\",\n+ \"libc\",\n  \"pin-project-lite\",\n  \"tokio\",\n ]\n@@ -2559,17 +2574,17 @@ dependencies = [\n \n [[package]]\n name = \"toml\"\n-version = \"1.1.2+spec-1.1.0\"\n+version = \"1.2.2+spec-1.1.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"81f3d15e84cbcd896376e6730314d59fb5a87f31e4b038454184435cd57defee\"\n+checksum = \"5426cb1b964690d913f6c5c1a1ae0b42f428ec506bb4d452876d7a209c9bca3b\"\n dependencies = [\n  \"indexmap\",\n  \"serde_core\",\n  \"serde_spanned\",\n- \"toml_datetime 1.1.1+spec-1.1.0\",\n+ \"toml_datetime 1.1.3+spec-1.1.0\",\n  \"toml_parser\",\n  \"toml_writer\",\n- \"winnow 1.0.3\",\n+ \"winnow 1.0.5\",\n ]\n \n [[package]]\n@@ -2583,27 +2598,27 @@ dependencies = [\n \n [[package]]\n name = \"toml_datetime\"\n-version = \"1.1.1+spec-1.1.0\"\n+version = \"1.1.3+spec-1.1.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"3165f65f62e28e0115a00b2ebdd37eb6f3b641855f9d636d3cd4103767159ad7\"\n+checksum = \"173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49\"\n dependencies = [\n  \"serde_core\",\n ]\n \n [[package]]\n name = \"toml_parser\"\n-version = \"1.1.2+spec-1.1.0\"\n+version = \"1.1.6+spec-1.1.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"a2abe9b86193656635d2411dc43050282ca48aa31c2451210f4202550afb7526\"\n+checksum = \"e6769c452d71ba30696c6b37770c439a9cc9110f47f7d5cdbeda79840ef5ea31\"\n dependencies = [\n- \"winnow 1.0.3\",\n+ \"winnow 1.0.5\",\n ]\n \n [[package]]\n name = \"toml_writer\"\n-version = \"1.1.1+spec-1.1.0\"\n+version = \"1.2.0+spec-1.1.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"756daf9b1013ebe47a8776667b466417e2d4c5679d441c26230efd9ef78692db\"\n+checksum = \"009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a\"\n \n [[package]]\n name = \"tower\"\n@@ -2669,7 +2684,7 @@ checksum = \"7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 2.0.119\",\n ]\n \n [[package]]\n@@ -2711,9 +2726,9 @@ checksum = \"b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20\"\n \n [[package]]\n name = \"unicode-ident\"\n-version = \"1.0.24\"\n+version = \"1.0.27\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75\"\n+checksum = \"a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563\"\n \n [[package]]\n name = \"unicode-segmentation\"\n@@ -2735,41 +2750,46 @@ checksum = \"8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1\"\n \n [[package]]\n name = \"upki\"\n-version = \"1.0.0-beta.3\"\n+version = \"1.0.4\"\n dependencies = [\n- \"base64\",\n+ \"base64 0.23.1\",\n  \"cbindgen\",\n- \"chrono\",\n  \"clubcard\",\n  \"clubcard-crlite\",\n  \"directories\",\n  \"hex\",\n+ \"jiff\",\n  \"reqwest\",\n  \"rustls-pki-types\",\n- \"rustls-webpki 0.104.0-alpha.7\",\n+ \"rustls-webpki\",\n  \"serde\",\n  \"serde_json\",\n  \"similar-asserts\",\n  \"tempfile\",\n- \"toml 1.1.2+spec-1.1.0\",\n+ \"tokio\",\n+ \"toml 1.2.2+spec-1.1.0\",\n  \"tracing\",\n ]\n \n [[package]]\n name = \"upki-cli\"\n-version = \"1.0.0-beta.3\"\n+version = \"1.0.4\"\n dependencies = [\n+ \"aws-lc-rs\",\n  \"clap\",\n+ \"clubcard\",\n+ \"clubcard-crlite\",\n  \"eyre\",\n  \"insta\",\n  \"insta-cmd\",\n- \"rand 0.10.2\",\n+ \"jiff\",\n  \"regex\",\n  \"rustls-pki-types\",\n+ \"serde_json\",\n  \"tempfile\",\n  \"tiny_http\",\n  \"tokio\",\n- \"toml 1.1.2+spec-1.1.0\",\n+ \"toml 1.2.2+spec-1.1.0\",\n  \"tracing\",\n  \"tracing-subscriber\",\n  \"upki\",\n@@ -2777,10 +2797,13 @@ dependencies = [\n \n [[package]]\n name = \"upki-mirror\"\n-version = \"0.1.0\"\n+version = \"0.2.0\"\n dependencies = [\n  \"aws-lc-rs\",\n+ \"base64 0.23.1\",\n  \"clap\",\n+ \"clubcard\",\n+ \"clubcard-crlite\",\n  \"csv\",\n  \"eyre\",\n  \"hex\",\n@@ -2788,13 +2811,14 @@ dependencies = [\n  \"rustls-pki-types\",\n  \"serde\",\n  \"serde_json\",\n+ \"tempfile\",\n  \"tokio\",\n  \"upki\",\n ]\n \n [[package]]\n name = \"upki-openssl\"\n-version = \"1.0.0-beta.3\"\n+version = \"1.0.4\"\n dependencies = [\n  \"cbindgen\",\n  \"openssl-sys\",\n@@ -2805,9 +2829,9 @@ dependencies = [\n \n [[package]]\n name = \"url\"\n-version = \"2.5.8\"\n+version = \"2.5.9\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed\"\n+checksum = \"f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a\"\n dependencies = [\n  \"form_urlencoded\",\n  \"idna\",\n@@ -2817,9 +2841,12 @@ dependencies = [\n \n [[package]]\n name = \"utf8_iter\"\n-version = \"1.0.4\"\n+version = \"1.1.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be\"\n+checksum = \"af3bd9d3e571c26fcce9d033b87ea5ab061b8d2ffe9b7a5675d810d68f03edf0\"\n+dependencies = [\n+ \"utf_types\",\n+]\n \n [[package]]\n name = \"utf8parse\"\n@@ -2828,6 +2855,12 @@ source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821\"\n \n [[package]]\n+name = \"utf_types\"\n+version = \"1.0.0\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6\"\n+\n+[[package]]\n name = \"vcpkg\"\n version = \"0.2.15\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n@@ -2850,9 +2883,9 @@ dependencies = [\n \n [[package]]\n name = \"walkdir\"\n-version = \"2.5.0\"\n+version = \"2.5.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b\"\n+checksum = \"b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403\"\n dependencies = [\n  \"same-file\",\n  \"winapi-util\",\n@@ -2860,9 +2893,9 @@ dependencies = [\n \n [[package]]\n name = \"want\"\n-version = \"0.3.1\"\n+version = \"0.3.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"bfa7760aed19e106de2c7c0b581b509f2f25d3dacaf737cb82ac61bc6d760b0e\"\n+checksum = \"ec4cdd0dd910afe868b7ef477227d8d538b46b3075031afee8a9f2acb0a2ed0b\"\n dependencies = [\n  \"try-lock\",\n ]\n@@ -2875,12 +2908,11 @@ checksum = \"ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b\"\n \n [[package]]\n name = \"wasm-bindgen\"\n-version = \"0.2.126\"\n+version = \"0.2.130\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"4b067c0c11094aef6b7a801c1e34a26affafdf3d051dba08456b868789aaf9a4\"\n+checksum = \"a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c\"\n dependencies = [\n  \"cfg-if\",\n- \"once_cell\",\n  \"rustversion\",\n  \"wasm-bindgen-macro\",\n  \"wasm-bindgen-shared\",\n@@ -2888,19 +2920,20 @@ dependencies = [\n \n [[package]]\n name = \"wasm-bindgen-futures\"\n-version = \"0.4.76\"\n+version = \"0.4.80\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"c62df1340f32221cb9c54d6a27b030e3dba64361d4a95bed55f9aacb44da291d\"\n+checksum = \"5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501\"\n dependencies = [\n  \"js-sys\",\n+ \"tokio\",\n  \"wasm-bindgen\",\n ]\n \n [[package]]\n name = \"wasm-bindgen-macro\"\n-version = \"0.2.126\"\n+version = \"0.2.130\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"167ce5e579f6bcf889c4f7175a8a5a585de84e8ff93976ce393efa5f2837aab1\"\n+checksum = \"6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9\"\n dependencies = [\n  \"quote\",\n  \"wasm-bindgen-macro-support\",\n@@ -2908,31 +2941,31 @@ dependencies = [\n \n [[package]]\n name = \"wasm-bindgen-macro-support\"\n-version = \"0.2.126\"\n+version = \"0.2.130\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"f3997c7839262f4ef12cf90b818d6340c18e80f263f1a94bf157d0ec4420380e\"\n+checksum = \"2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a\"\n dependencies = [\n  \"bumpalo\",\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 3.0.10\",\n  \"wasm-bindgen-shared\",\n ]\n \n [[package]]\n name = \"wasm-bindgen-shared\"\n-version = \"0.2.126\"\n+version = \"0.2.130\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"dc1b4cb0cc549fcf58d7dfc081778139b3d283a081644e833e84682ad71cea24\"\n+checksum = \"3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e\"\n dependencies = [\n  \"unicode-ident\",\n ]\n \n [[package]]\n name = \"web-sys\"\n-version = \"0.3.103\"\n+version = \"0.3.107\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"8622dcb61c0bcc9fffa6938bed81210af2da9a7e4a1a834b2e37a59b6dfb6141\"\n+checksum = \"d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88\"\n dependencies = [\n  \"js-sys\",\n  \"wasm-bindgen\",\n@@ -2950,36 +2983,38 @@ dependencies = [\n \n [[package]]\n name = \"webpki-ccadb\"\n-version = \"0.2.1\"\n+version = \"0.2.4\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"858e93a80904fcec06e46036a6b85d4a30f33f7efb865d5e77ad71948699b720\"\n+checksum = \"90db8e28cf34cbd6e8130d7c742f2b11f4530703ec4285b16f8ce4c955394756\"\n dependencies = [\n- \"chrono\",\n  \"csv\",\n  \"hex\",\n- \"num-bigint\",\n+ \"jiff\",\n+ \"num-bigint 0.5.1\",\n  \"reqwest\",\n  \"rustls-pki-types\",\n- \"rustls-webpki 0.103.13\",\n+ \"rustls-webpki\",\n  \"serde\",\n+ \"serde_json\",\n+ \"url\",\n  \"x509-parser\",\n  \"yasna\",\n ]\n \n [[package]]\n name = \"webpki-root-certs\"\n-version = \"1.0.8\"\n+version = \"1.0.12\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"0d46a5a140e6f7afeccd8eae97eff335163939eac8b929834875168b29b3d267\"\n+checksum = \"293198dcebfb821155b5092ab94b5a82ff180eddd7241df3bd6e66a4ffd1a585\"\n dependencies = [\n  \"rustls-pki-types\",\n ]\n \n [[package]]\n name = \"webpki-roots\"\n-version = \"1.0.8\"\n+version = \"1.0.12\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"bf85cb06032201fa7c6f829d7db5a7e5aa45bcc0655327713065f6f0576731bf\"\n+checksum = \"7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297\"\n dependencies = [\n  \"rustls-pki-types\",\n ]\n@@ -3006,7 +3041,7 @@ version = \"0.1.11\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22\"\n dependencies = [\n- \"windows-sys 0.52.0\",\n+ \"windows-sys 0.61.2\",\n ]\n \n [[package]]\n@@ -3016,65 +3051,12 @@ source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f\"\n \n [[package]]\n-name = \"windows-core\"\n-version = \"0.62.2\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb\"\n-dependencies = [\n- \"windows-implement\",\n- \"windows-interface\",\n- \"windows-link\",\n- \"windows-result\",\n- \"windows-strings\",\n-]\n-\n-[[package]]\n-name = \"windows-implement\"\n-version = \"0.60.2\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf\"\n-dependencies = [\n- \"proc-macro2\",\n- \"quote\",\n- \"syn 2.0.118\",\n-]\n-\n-[[package]]\n-name = \"windows-interface\"\n-version = \"0.59.3\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358\"\n-dependencies = [\n- \"proc-macro2\",\n- \"quote\",\n- \"syn 2.0.118\",\n-]\n-\n-[[package]]\n name = \"windows-link\"\n version = \"0.2.1\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n checksum = \"f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5\"\n \n [[package]]\n-name = \"windows-result\"\n-version = \"0.4.1\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5\"\n-dependencies = [\n- \"windows-link\",\n-]\n-\n-[[package]]\n-name = \"windows-strings\"\n-version = \"0.5.1\"\n-source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091\"\n-dependencies = [\n- \"windows-link\",\n-]\n-\n-[[package]]\n name = \"windows-sys\"\n version = \"0.45.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n@@ -3230,15 +3212,15 @@ checksum = \"df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945\"\n \n [[package]]\n name = \"winnow\"\n-version = \"1.0.3\"\n+version = \"1.0.5\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"0592e1c9d151f854e6fd382574c3a0855250e1d9b2f99d9281c6e6391af352f1\"\n+checksum = \"8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef\"\n \n [[package]]\n name = \"writeable\"\n-version = \"0.6.3\"\n+version = \"0.6.4\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"1ffae5123b2d3fc086436f8834ae3ab053a283cfac8fe0a0b8eaae044768a4c4\"\n+checksum = \"3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc\"\n \n [[package]]\n name = \"x509-parser\"\n@@ -3253,21 +3235,21 @@ dependencies = [\n  \"nom\",\n  \"oid-registry\",\n  \"rusticata-macros\",\n- \"thiserror 2.0.18\",\n+ \"thiserror 2.0.21\",\n  \"time\",\n ]\n \n [[package]]\n name = \"yasna\"\n-version = \"0.5.2\"\n+version = \"0.6.0\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"e17bb3549cc1321ae1296b9cdc2698e2b6cb1992adfa19a8c72e5b7a738f44cd\"\n+checksum = \"b5f6765e852b9b4dc8e2a76843e4d64d1cea8e79bcde0b6901aea8e7c7f08282\"\n \n [[package]]\n name = \"yoke\"\n-version = \"0.8.3\"\n+version = \"0.8.4\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"709fe23a0424b6a435d82152b1bd3fdfb0833487d5fa90d05d42762a9891fef5\"\n+checksum = \"417ef3fcf6c300b7dbd25c85531a746931c02ad536f3cf4786ed1e88223340b3\"\n dependencies = [\n  \"stable_deref_trait\",\n  \"yoke-derive\",\n@@ -3276,34 +3258,34 @@ dependencies = [\n \n [[package]]\n name = \"yoke-derive\"\n-version = \"0.8.2\"\n+version = \"0.8.4\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"de844c262c8848816172cef550288e7dc6c7b7814b4ee56b3e1553f275f1858e\"\n+checksum = \"ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n- \"synstructure\",\n+ \"syn 3.0.10\",\n+ \"synstructure 0.14.0\",\n ]\n \n [[package]]\n name = \"zerocopy\"\n-version = \"0.8.53\"\n+version = \"0.8.64\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"75726053136156d419e285b9b7eddaaea9e3fea6ce32eed44a89901f0bd98de1\"\n+checksum = \"ed43f3060383c64b000f3c630550aebdfa9d3b76d48de32390483dd2cc7e0865\"\n dependencies = [\n  \"zerocopy-derive\",\n ]\n \n [[package]]\n name = \"zerocopy-derive\"\n-version = \"0.8.53\"\n+version = \"0.8.64\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"4714fd92cf900833d49538023a9b3915155210801d1c1169eba513b2addefd71\"\n+checksum = \"a5cbd820fe3e35fb38c83b6dc7e6b1618bc46e0cd10073ae94e8d52dc468d8b9\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 2.0.119\",\n ]\n \n [[package]]\n@@ -3317,27 +3299,27 @@ dependencies = [\n \n [[package]]\n name = \"zerofrom-derive\"\n-version = \"0.1.7\"\n+version = \"0.1.8\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"11532158c46691caf0f2593ea8358fed6bbf68a0315e80aae9bd41fbade684a1\"\n+checksum = \"f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n- \"synstructure\",\n+ \"syn 3.0.10\",\n+ \"synstructure 0.14.0\",\n ]\n \n [[package]]\n name = \"zeroize\"\n-version = \"1.9.0\"\n+version = \"1.9.2\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"e13c156562582aa81c60cb29407084cdb54c4164760106ab78e6c5b0858cf64e\"\n+checksum = \"85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa\"\n \n [[package]]\n name = \"zerotrie\"\n-version = \"0.2.4\"\n+version = \"0.2.5\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"0f9152d31db0792fa83f70fb2f83148effb5c1f5b8c7686c3459e361d9bc20bf\"\n+checksum = \"4ea269c3bd32f0a32c321907a2ae912ba6f4649bb0fc764a15627e99a7095a3f\"\n dependencies = [\n  \"displaydoc\",\n  \"yoke\",\n@@ -3346,9 +3328,9 @@ dependencies = [\n \n [[package]]\n name = \"zerovec\"\n-version = \"0.11.6\"\n+version = \"0.11.9\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"90f911cbc359ab6af17377d242225f4d75119aec87ea711a880987b18cd7b239\"\n+checksum = \"f58a2799cfe9a1670c7ea8edbd52ef8edb93cb37a7f83bf31ba9e35d9dae6a40\"\n dependencies = [\n  \"yoke\",\n  \"zerofrom\",\n@@ -3357,17 +3339,17 @@ dependencies = [\n \n [[package]]\n name = \"zerovec-derive\"\n-version = \"0.11.3\"\n+version = \"0.11.7\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"625dc425cab0dca6dc3c3319506e6593dcb08a9f387ea3b284dbd52a92c40555\"\n+checksum = \"c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a\"\n dependencies = [\n  \"proc-macro2\",\n  \"quote\",\n- \"syn 2.0.118\",\n+ \"syn 3.0.10\",\n ]\n \n [[package]]\n name = \"zmij\"\n-version = \"1.0.21\"\n+version = \"1.0.23\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n-checksum = \"b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa\"\n+checksum = \"29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b\"\ndiff --git a/Cargo.toml b/Cargo.toml\nindex 9a33743..b8e409f 100644\n--- a/Cargo.toml\n+++ b/Cargo.toml\n@@ -10,8 +10,7 @@ repository = \"https://github.com/rustls/upki\"\n \n [workspace.dependencies]\n aws-lc-rs = \"1.15.2\"\n-base64 = \"0.22.1\"\n-chrono = { version = \"0.4.42\", features = [\"alloc\"], default-features = false }\n+base64 = \"0.23.0\"\n clap = { version = \"4.5\", features = [\"derive\"] }\n clubcard = { version = \"0.3.3\", features = [\"builder\"] }\n clubcard-crlite = { version = \"0.6\", default-features = false, features = [\"bincode\"] }\n@@ -23,14 +22,14 @@ hex = { version = \"0.4\", features = [\"serde\"] }\n http = \"1\"\n insta = { version = \"1.44.3\", features = [\"filters\"] }\n insta-cmd = \"0.7\"\n+jiff = { version = \"1\", default-features = false, features = [\"alloc\"] }\n openssl-sys = \"0.9\"\n reqwest = { version = \"0.13\", default-features = false, features = [\"charset\", \"h2\", \"http2\", \"json\"] }\n-rand = \"0.10\"\n regex = \"1.12\"\n rustls = { version = \"0.23\", default-features = false }\n rustls-pki-types = \"1.13\"\n rustls-upki = { path = \"rustls-upki\" }\n-rustls-webpki = \"0.104.0-alpha.7\"\n+rustls-webpki = \"0.103.17\"\n serde = \"1\"\n serde_json = \"1\"\n similar-asserts = \"2\"\ndiff --git a/FAQ.md b/FAQ.md\nnew file mode 100644\nindex 0000000..c273c30\n--- /dev/null\n+++ b/FAQ.md\n@@ -0,0 +1,174 @@\n+# Frequently asked questions\n+\n+This page collects common questions and answers about upki's current behavior.\n+See the [README](README.md) and [PACKAGING.md](PACKAGING.md) for detailed deployment\n+guidance.\n+\n+## Architecture\n+\n+### Does using upki require running a daemon?\n+\n+No. `upki fetch` updates a cache on disk and then exits. A system timer, cron job,\n+or similar scheduler normally runs it periodically. TLS integrations read the\n+cache directly without the need for any kind of IPC to a daemon.\n+\n+### Does certificate verification make network requests?\n+\n+No. Revocation checks use only the local cache. Network access happens separately\n+when `upki fetch` contacts the configured mirror. A revocation check does not\n+disclose its destination to the upki mirror.\n+\n+### Does upki replace normal certificate verification or the system trust store?\n+\n+No. In its current state, path building, signature verification, validity,\n+hostname, and trust-anchor checks still happen in the TLS verifier that\n+integrates with upki. upki can reject a certificate that otherwise verifies, but\n+it crucially cannot make an otherwise invalid certificate trusted. In the future\n+we may consider extending the scope of upki to include this verification.\n+\n+## Coverage and policy\n+\n+### What certificates and revocation events does upki cover today?\n+\n+The current revocation data covers publicly trusted, certificate transparency\n+logged end-entity certificates. It does not yet cover revoked intermediate or\n+root certificates.\n+\n+### Would upki have protected against the eMudhra incident?\n+\n+Not in its current form: responding to that incident required distrust of\n+intermediate and root certificates. [OneCRL support][onecrl], which would cover\n+emergency intermediate revocations, is being considered. The upki infrastructure\n+is a solid foundation to build capabilities that would have allowed quick\n+remediation of this incident without software updates.\n+\n+[onecrl]: https://github.com/rustls/upki/issues/229\n+\n+### Does upki support private PKI or client-certificate revocation?\n+\n+Not through the currently supplied data and integrations. They target public\n+web PKI server certificates. Private PKI and client certificates need a separate\n+revocation policy and data source.\n+\n+### What does “not covered” mean? Is it the same as “not revoked”?\n+\n+No, they are not the same. `NotCoveredByRevocationData` is an inconclusive result.\n+It may occur because the certificate is newer than the cache data, or because\n+its issuer is not represented. In contrast, `NotRevoked` means the available\n+data covered the certificate and did not report it revoked.\n+\n+### What happens when the cache is missing, stale, unreadable, or malformed?\n+\n+Missing data and an uncovered certificate are policy decisions made by the TLS\n+integration. Unreadable or malformed data is reported as an error. Stale data may\n+miss recent certificates or revocations, so deployments should keep the cache\n+updated. See the\n+[`rustls-upki` policy](rustls-upki/README.md#error-handling-policy) and the\n+[OpenSSL callback documentation](upki-openssl/upki-openssl.h) for their behavior.\n+\n+## Deployment and operations\n+\n+### How is the cache updated, and how often should `upki fetch` run?\n+\n+Run `upki fetch` from a system timer or similar scheduler. The \n+[packaging guidance](PACKAGING.md#run-upki-fetch-regularly) recommends fetching\n+about every two hours and after network-up events.\n+\n+### Who operates the revocation-data server, and can I use another mirror?\n+\n+The default configuration uses the rustls project mirror, but the fetch URL is\n+configurable. Distributions, organizations, and users can operate their own\n+public or network-local mirrors. The [`upki-mirror`][upki-mirror] tooling can\n+be used to set up your own mirror.\n+\n+[upki-mirror]: ./upki-mirror/README.md\n+\n+### How is downloaded revocation data authenticated?\n+\n+`upki fetch` authenticates its configured mirror using HTTPS and checks filter\n+contents against SHA-256 hashes in the downloaded manifest. The manifest does\n+not currently have a separately verified signature.\n+\n+### How should upki be used in containers?\n+\n+A container can mount the host's configuration and cache read-only, while the\n+host keeps the cache updated. Alternatively, the container must arrange its own\n+periodic fetches. upki does not require or provide a resident daemon.\n+\n+### How much disk space and network traffic does upki use?\n+\n+Populating an empty cache currently downloads around 10 MB. Subsequent fetches\n+use a conditional `If-Modified-Since` request, so if the manifest is unchanged,\n+the server can return `304 Not Modified`. In this case the client won't download\n+the unchanged manifest or any filters. Otherwise, the manifest is roughly 1.5\n+KB.\n+\n+### What does a revocation check cost, and can a process cache the data in memory?\n+\n+The disk-backed [`revocation-check` benchmark][revocation-benchmark] is currently\n+on the order of 10 ms per check. It includes constructing the lookup input from\n+the certificate chain and reading the index and relevant filters, so the exact\n+cost depends on the filesystem and cache state. Reading from disk also makes\n+updates visible without restarting the process. An in-memory option for\n+high-throughput users is under discussion in [pull request #279][loaded-store].\n+\n+[revocation-benchmark]: https://app.codspeed.io/rustls/upki/benchmarks/revoke-test/benches/bench.rs::benches::revocation::revocation-check?runnerMode=Simulation\n+[loaded-store]: https://github.com/rustls/upki/pull/279\n+\n+## Integrations and interoperability\n+\n+### Which integrations are available, and is upki enabled automatically?\n+\n+The project makes available:\n+\n+* a `upki` command line tool (see [packaging status])\n+* a [rustls] verifier, [rustls-upki]\n+* an OpenSSL verifier, [upki-openssl]\n+* a native [Rust API]\n+* a [C API]\n+\n+Note that installing the upki CLI alone does not change TLS behavior. An\n+application or distribution must enable an integration in verifiers using one of\n+the existing options, or via the Rust/C APIs.\n+\n+[packaging status]: https://github.com/rustls/upki#packaging\n+[Rust API]: https://crates.io/crates/upki\n+[rustls]: https://rustls.dev\n+[rustls-upki]: https://crates.io/crates/rustls-upki\n+[upki-openssl]: https://github.com/rustls/upki/blob/main/upki-openssl/upki-openssl.h\n+[C API]: https://github.com/rustls/upki/blob/main/upki/upki.h\n+\n+### Can software written in other languages consume the CRLite cache directly?\n+\n+Yes. For CRLite revocation data the versioned [C2SP `upki-revocation`\n+specification][cache-spec] defines the cache layout and lookup procedure\n+independently of the Rust implementation.\n+\n+[cache-spec]: https://c2sp.org/upki-revocation@v1.0.0\n+\n+### Is the on-disk CRLite cache format stable and versioned?\n+\n+The published v1.0.0 specification identifies its index and filter encodings,\n+and both carry versioned headers. Breaking changes are not expected at this\n+time. Future updates will follow semantic versioning and use updated headers.\n+\n+## Roadmap\n+\n+### What is planned beyond end-entity certificate revocation?\n+\n+We're currently evaluating a number of extensions:\n+\n+* intermediate preloading ([#302])\n+* intermediate and root distrust ([#229], [#294])\n+* certificate-transparency enforcement ([#303])\n+* Merkle Tree Certificate landmark distribution ([#304])\n+\n+These are goals rather than a committed schedule. We encourage users with\n+specific needs to consider funding the project as a means of accelerating\n+this future work and providing input to the roadmap.\n+\n+[#302]: https://github.com/rustls/upki/issues/302\n+[#294]: https://github.com/rustls/upki/issues/294\n+[#229]: https://github.com/rustls/upki/issues/229\n+[#303]: https://github.com/rustls/upki/issues/303\n+[#304]: https://github.com/rustls/upki/issues/304\ndiff --git a/PACKAGING.md b/PACKAGING.md\nindex be3fd01..98254ef 100644\n--- a/PACKAGING.md\n+++ b/PACKAGING.md\n@@ -15,7 +15,7 @@ fetch-url = \"https://example.com/\"\n `cache-dir` points `upki` at where to find its data files.  These should be\n durable, but losing them only means more network traffic on the next `upki fetch` run.\n \n-`[revocation].fetch-url` is a HTTPS webserver where the data files should be made\n+`[revocation].fetch-url` is an HTTPS webserver where the data files should be made\n available.  Notes on this:\n \n - `upki` does not communicate with any server other than the configured one.\n@@ -38,6 +38,12 @@ This is usually very fast.\n \n Running `upki fetch` when the cache is empty downloads up to ~10MB of data.\n \n+Reference systemd units are provided in [`admin/systemd`](admin/systemd). They\n+run the fetcher as an unprivileged `upki` user, create the cache with mode\n+`0755`, and explicitly use `UMask=0022`. Install the service and timer in the\n+distribution's system unit directory, install `upki.sysusers` through\n+systemd-sysusers, and enable `upki-fetch.timer`.\n+\n # Packaging checklist\n \n - The executable `upki`, built in release mode.\ndiff --git a/README.md b/README.md\nindex 5f87465..5759eed 100644\n--- a/README.md\n+++ b/README.md\n@@ -11,7 +11,12 @@ Later goals include intermediate preloading, certificate transparency enforcemen\n replicating common root distrust processes, and supporting deployment of\n Merkle Tree Certificates.\n \n-## Revocation\n+# Frequently asked questions\n+\n+See the [FAQ](FAQ.md) for details about upki's architecture, certificate\n+coverage, deployment, integrations, and roadmap.\n+\n+# Revocation\n \n This is for checking revocation status for certificates issued by publicly-trusted\n authorities.  It uses [crlite-clubcard](https://eprint.iacr.org/2025/610).  This requires\n@@ -21,7 +26,7 @@ but ideally it is run system-wide as [arranged by packagers](PACKAGING.md).\n \n There are a number of interfaces available:\n \n-### Command-line interface\n+## Command-line interface\n \n This is useful for monitoring, testing and alerting purposes.\n \n@@ -31,7 +36,7 @@ $ curl -w '%{certs}' https://google.com | upki revocation check\n NotRevoked\n ```\n \n-### C-FFI interface\n+## C-FFI interface\n \n This is a simple C interface to checking revocation status.  The simplest use is this\n sequence of calls:\n@@ -49,7 +54,7 @@ sequence of calls:\n See [the header](https://github.com/rustls/upki/blob/main/upki/upki.h) for further\n documentation, or [a minimal example](https://github.com/rustls/upki/blob/main/upki/ffi-example/).\n \n-### OpenSSL integration\n+## OpenSSL integration\n \n The `upki-openssl` library provides `upki_openssl_verify_callback()` which is an OpenSSL verification callback\n (it matches the [`SSL_verify_cb`][ssl-verify] type) that performs revocation checking. You can pass this to\n@@ -58,7 +63,7 @@ See [the header](https://github.com/rustls/upki/blob/main/upki-openssl/upki-open\n \n [ssl-verify]: https://docs.openssl.org/3.3/man3/SSL_CTX_set_verify/\n \n-### [Rustls](https://crates.io/crates/rustls/) integration\n+## [Rustls](https://crates.io/crates/rustls/) integration\n \n The [`rustls-upki`](https://crates.io/crates/rustls-upki) crate provides a rustls\n server certificate verifier that checks the server certificate's revocation status.\n@@ -70,9 +75,19 @@ See the [documentation](http://docs.rs/rustls-upki) or [example code](https://gi\n Error: Custom { kind: InvalidData, error: InvalidCertificate(Revoked) }\n ```\n \n+## Consuming cached data directly\n+\n+The revocation data provided by `upki fetch` can also be consumed\n+directly by processing the revocation cache directory `index.bin`, and\n+accompanying serialized clubcard data, as described by the [C2SP upki-revocation\n+specification](https://c2sp.org/upki-revocation@v1.0.0).\n+\n # Packaging\n \n-See [PACKAGING.md](PACKAGING.md).\n+[![Packaging status](https://repology.org/badge/vertical-allrepos/upki.svg)](https://repology.org/project/upki/versions)\n+\n+See [PACKAGING.md](PACKAGING.md) for advice on packaging upki for new\n+distribution channels.\n \n # License\n \ndiff --git a/SECURITY.md b/SECURITY.md\nnew file mode 100644\nindex 0000000..a7715f9\n--- /dev/null\n+++ b/SECURITY.md\n@@ -0,0 +1,14 @@\n+# Security Policy\n+\n+Before reporting a security bug, make sure to consider whether the finding\n+exists under a realistic threat model. Misconfiguration that is unlikely to\n+happen accidentally is unlikely to be a security bug.\n+\n+Please report security bugs [via github](https://github.com/rustls/upki/security/advisories/new).\n+Make sure to disclose any use of AI assistance upfront.\n+\n+If accepted, we'll then:\n+\n+- Prepare a fix and regression tests.\n+- Submit an advisory to [rustsec/advisory-db](https://github.com/RustSec/advisory-db).\n+- Refer to the advisory in relevant release notes.\ndiff --git a/debian/upki-fetch.service b/admin/systemd/upki-fetch.service\nsimilarity index 50%\nrename from debian/upki-fetch.service\nrename to admin/systemd/upki-fetch.service\nindex c537ea0..d05e261 100644\n--- a/debian/upki-fetch.service\n+++ b/admin/systemd/upki-fetch.service\n@@ -1,48 +1,41 @@\n [Unit]\n-Description=upki periodic fetcher\n-After=network-online.target\n+Description=Update the UPKI cache\n Wants=network-online.target\n+After=network-online.target\n \n [Service]\n Type=oneshot\n-\n User=upki\n Group=upki\n-\n StateDirectory=upki\n StateDirectoryMode=0755\n CacheDirectory=upki/revocation\n CacheDirectoryMode=0755\n-\n-NoNewPrivileges=true\n-PrivateTmp=true\n-PrivateDevices=true\n-ProtectSystem=strict\n-ProtectHome=true\n-ProtectClock=true\n-ProtectHostname=true\n-ProtectKernelLogs=true\n-ProtectKernelModules=true\n-ProtectKernelTunables=true\n-ProtectControlGroups=true\n-RestrictNamespaces=true\n-RestrictRealtime=true\n-RestrictSUIDSGID=true\n-MemoryDenyWriteExecute=true\n-LockPersonality=true\n-RemoveIPC=true\n-ProcSubset=pid\n+# The cache is read by TLS clients running as other users.\n UMask=0022\n-SystemCallArchitectures=native\n+ExecStart=/usr/bin/upki fetch\n \n-CapabilityBoundingSet=\n AmbientCapabilities=\n-\n+CapabilityBoundingSet=\n+DevicePolicy=closed\n+LockPersonality=yes\n+MemoryDenyWriteExecute=yes\n+NoNewPrivileges=yes\n+PrivateDevices=yes\n+PrivateTmp=yes\n+ProtectClock=yes\n+ProtectControlGroups=yes\n+ProtectHome=yes\n+ProtectHostname=yes\n+ProtectKernelLogs=yes\n+ProtectKernelModules=yes\n+ProtectKernelTunables=yes\n+ProtectProc=invisible\n+ProtectSystem=strict\n RestrictAddressFamilies=AF_INET AF_INET6\n+RestrictNamespaces=yes\n+RestrictRealtime=yes\n+RestrictSUIDSGID=yes\n+SystemCallArchitectures=native\n SystemCallFilter=@system-service\n SystemCallFilter=~@privileged @resources\n-\n-ExecStart=/usr/bin/upki fetch\n-\n-StandardOutput=journal\n-StandardError=journal\ndiff --git a/debian/upki-fetch.timer b/admin/systemd/upki-fetch.timer\nsimilarity index 66%\nrename from debian/upki-fetch.timer\nrename to admin/systemd/upki-fetch.timer\nindex 80d6210..be2c298 100644\n--- a/debian/upki-fetch.timer\n+++ b/admin/systemd/upki-fetch.timer\n@@ -1,10 +1,12 @@\n [Unit]\n-Description=Run upki fetch every 6 hours\n+Description=Update the UPKI cache regularly\n \n [Timer]\n OnBootSec=10min\n-OnUnitActiveSec=6h\n+OnUnitActiveSec=2h\n+RandomizedDelaySec=15min\n Persistent=true\n+Unit=upki-fetch.service\n \n [Install]\n WantedBy=timers.target\ndiff --git a/debian/upki.sysusers b/admin/systemd/upki.sysusers\nsimilarity index 50%\nrename from debian/upki.sysusers\nrename to admin/systemd/upki.sysusers\nindex c9334a8..8e70cd2 100644\n--- a/debian/upki.sysusers\n+++ b/admin/systemd/upki.sysusers\n@@ -1,3 +1 @@\n u upki - \"upki service user\" /var/lib/upki /usr/sbin/nologin\n-g upki - -\n-m upki upki\ndiff --git a/debian/changelog b/debian/changelog\nindex c7c3689..10bf702 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,22 @@\n+upki (1.0.4-0ubuntu1) tenacious; urgency=medium\n+\n+  * New upstream release\n+  * rust-vendor: Refresh vendored Rust dependencies\n+  * d/control: Add systemd to Build-Depends, as upki-cli tests depend on it\n+  * d/copyright: Refresh copyright information\n+  * d/patches: Drop 32-bit overflow and empty OpenSSL store patches as\n+    they are now upstream.\n+  * d/patches: Disable backtraces for errors while retaining them for panics\n+    to prevent upki-cli tests from failing.\n+  * d/patches: Ignore s390x backchain warnings in CLI tests.\n+  * debian/*.install: Use upstream provided systemd service, timer, and sysusers files.\n+    This also implies that upki fetches will now run every two hours as\n+    recommended by upstream instead of the earlier six hours.\n+  * d/tests: Use valid test fixtures, because upki now requires these\n+    files to be valid.\n+\n+ -- Shiva Kiran Koninty <shiva.koninty@canonical.com>  Mon, 07 Dec 2026 17:45:43 +0530\n+\n upki (1.0.0~beta.3+repack-0ubuntu2) stonking; urgency=medium\n \n   * Fix overflow on 32-bit architecture\ndiff --git a/debian/control b/debian/control\nindex cb53ee7..eaa7fbf 100644\n--- a/debian/control\n+++ b/debian/control\n@@ -11,8 +11,9 @@ Build-Depends: debhelper-compat (= 13),\n                help2man,\n                libssl-dev,\n                pkgconf,\n-               rustc:native\n-XS-Vendored-Sources-Rust: aho-corasick@1.1.4, alloca@0.4.0, anes@0.1.6, anstream@1.0.0, anstyle-parse@1.0.0, anstyle-query@1.1.5, anstyle@1.0.14, anyhow@1.0.103, approx@0.5.1, ascii@1.1.0, asn1-rs-derive@0.6.0, asn1-rs-impl@0.2.0, asn1-rs@0.7.2, atomic-waker@1.1.2, autocfg@1.5.1, aws-lc-rs@1.17.1, aws-lc-sys@0.42.0, base64@0.22.1, bincode@1.3.3, bitflags@2.13.0, block-buffer@0.10.4, bstr@1.12.3, bytes@1.12.1, cast@0.3.0, cbindgen@0.29.4, cc@1.2.66, cfg-if@1.0.4, cfg_aliases@0.2.1, chacha20@0.10.1, chrono@0.4.45, chunked_transfer@1.5.0, ciborium-io@0.2.2, ciborium-ll@0.2.2, ciborium@0.2.2, clap@4.6.4, clap_builder@4.6.2, clap_derive@4.6.4, clap_lex@1.1.0, clubcard-crlite@0.6.0, clubcard@0.3.3, cmake@0.1.58, codspeed-criterion-compat-walltime@5.0.1, codspeed-criterion-compat@5.0.1, codspeed@5.0.1, colorchoice@1.0.5, colored@3.1.1, console@0.16.4, cpufeatures@0.2.17, cpufeatures@0.3.0, criterion-plot@0.5.0, criterion-plot@0.8.2, criterion@0.8.2, crossbeam-deque@0.8.7, crossbeam-epoch@0.9.20, crossbeam-utils@0.8.22, crypto-common@0.1.7, csv-core@0.1.13, csv@1.4.0, data-encoding@2.11.0, der-parser@10.0.0, deranged@0.5.8, digest@0.10.7, directories@6.0.0, dirs-sys@0.5.0, displaydoc@0.2.6, dunce@1.0.5, either@1.16.0, encoding_rs@0.8.35, equivalent@1.0.2, errno@0.3.14, eyre@0.6.12, fastrand@2.4.1, find-msvc-tools@0.1.9, fnv@1.0.7, foreign-types-shared@0.1.1, foreign-types@0.3.2, form_urlencoded@1.2.2, fs_extra@1.3.0, futures-channel@0.3.32, futures-core@0.3.32, futures-sink@0.3.32, futures-task@0.3.32, futures-util@0.3.32, generic-array@0.14.7, getrandom@0.2.17, getrandom@0.4.3, glob@0.3.3, h2@0.4.15, half@2.7.1, hashbrown@0.17.1, heck@0.5.0, hex@0.4.3, http-body-util@0.1.3, http-body@1.0.1, http@1.4.2, httparse@1.10.1, httpdate@1.0.3, hyper-rustls@0.27.9, hyper-tls@0.6.0, hyper-util@0.1.20, hyper@1.10.1, iana-time-zone@0.1.65, icu_collections@2.1.1, icu_locale_core@2.1.1, icu_normalizer@2.1.1, icu_normalizer_data@2.1.1, icu_properties@2.1.2, icu_properties_data@2.1.2, icu_provider@2.1.1, idna@1.1.0, idna_adapter@1.2.1, indenter@0.3.4, indexmap@2.14.0, insta-cmd@0.7.0, insta@1.48.0, ipnet@2.12.0, is-terminal@0.4.17, is_terminal_polyfill@1.70.2, itertools@0.10.5, itertools@0.13.0, itoa@1.0.18, jobserver@0.1.35, lazy_static@1.5.0, libc@0.2.186, linux-raw-sys@0.12.1, litemap@0.8.2, log@0.4.33, lru-slab@0.1.2, matchers@0.2.0, memchr@2.8.3, mime@0.3.17, minimal-lexical@0.2.1, mio@1.2.1, native-tls@0.2.18, nix@0.31.3, nom@7.1.3, nu-ansi-term@0.50.3, num-bigint@0.4.8, num-conv@0.2.2, num-integer@0.1.46, num-traits@0.2.19, oid-registry@0.8.1, once_cell@1.21.4, oorandom@11.1.5, openssl-macros@0.1.1, openssl-probe@0.2.1, openssl-sys@0.9.117, openssl@0.10.81, option-ext@0.2.0, page_size@0.6.0, percent-encoding@2.3.2, pin-project-lite@0.2.17, pkg-config@0.3.33, plotters-backend@0.3.7, plotters-svg@0.3.7, plotters@0.3.7, potential_utf@0.1.5, powerfmt@0.2.0, ppv-lite86@0.2.21, proc-macro2@1.0.106, quinn-proto@0.11.16, quinn-udp@0.5.15, quinn@0.11.11, quote@1.0.46, rand@0.10.2, rand@0.8.6, rand_chacha@0.3.1, rand_core@0.10.1, rand_core@0.6.4, rand_pcg@0.10.2, rayon-core@1.13.0, rayon@1.12.0, regex-automata@0.4.16, regex-syntax@0.8.11, regex@1.13.1, reqwest@0.13.0, ring@0.17.14, rustc-hash@2.1.3, rusticata-macros@4.1.0, rustix@1.1.4, rustls-native-certs@0.8.4, rustls-pki-types@1.15.0, rustls-platform-verifier@0.6.2, rustls-webpki@0.103.13, rustls-webpki@0.104.0-alpha.7, rustls@0.23.42, ryu@1.0.23, same-file@1.0.6, serde@1.0.228, serde_core@1.0.228, serde_derive@1.0.228, serde_json@1.0.150, serde_spanned@1.1.1, sha2@0.10.9, sharded-slab@0.1.7, shlex@2.0.1, similar-asserts@2.0.0, similar@2.7.0, similar@3.1.1, slab@0.4.12, smallvec@1.15.2, socket2@0.6.4, stable_deref_trait@1.2.1, statrs@0.18.0, strip-ansi-escapes@0.2.1, strsim@0.11.1, subtle@2.6.1, syn@2.0.118, syn@3.0.3, sync_wrapper@1.0.2, synstructure@0.13.2, tempfile@3.27.0, thiserror-impl@2.0.18, thiserror@2.0.18, thread_local@1.1.9, time-core@0.1.9, time-macros@0.2.29, time@0.3.49, tiny_http@0.12.0, tinystr@0.8.3, tinytemplate@1.2.1, tinyvec@1.11.0, tinyvec_macros@0.1.1, tokio-macros@2.7.0, tokio-native-tls@0.3.1, tokio-rustls@0.26.4, tokio-util@0.7.18, tokio@1.52.3, toml@0.9.12+spec-1.1.0, toml@1.1.2+spec-1.1.0, toml_datetime@0.7.5+spec-1.1.0, toml_datetime@1.1.1+spec-1.1.0, toml_parser@1.1.2+spec-1.1.0, toml_writer@1.1.1+spec-1.1.0, tower-http@0.6.11, tower-layer@0.3.3, tower-service@0.3.3, tower@0.5.3, tracing-attributes@0.1.31, tracing-core@0.1.36, tracing-subscriber@0.3.23, tracing@0.1.44, try-lock@0.2.5, typenum@1.20.1, unicode-ident@1.0.24, unicode-segmentation@1.13.3, untrusted@0.7.1, untrusted@0.9.0, url@2.5.8, utf8_iter@1.0.4, utf8parse@0.2.2, vcpkg@0.2.15, version_check@0.9.5, vte@0.14.1, walkdir@2.5.0, want@0.3.1, webpki-ccadb@0.2.1, webpki-roots@1.0.8, winnow@0.7.15, winnow@1.0.3, writeable@0.6.3, x509-parser@0.18.1, yasna@0.5.2, yoke-derive@0.8.2, yoke@0.8.3, zerocopy-derive@0.8.53, zerocopy@0.8.53, zerofrom-derive@0.1.7, zerofrom@0.1.8, zeroize@1.9.0, zerotrie@0.2.4, zerovec-derive@0.11.3, zerovec@0.11.6, zmij@1.0.21\n+               rustc:native,\n+               systemd\n+XS-Vendored-Sources-Rust: aho-corasick@1.1.5, alloca@0.4.0, anes@0.1.6, anstream@1.0.0, anstyle-parse@1.0.0, anstyle-query@1.1.5, anstyle@1.0.14, anyhow@1.0.105, approx@0.5.1, ascii@1.1.0, asn1-rs-derive@0.6.0, asn1-rs-impl@0.2.0, asn1-rs@0.7.2, atomic-waker@1.1.2, autocfg@1.5.1, aws-lc-rs@1.19.0, aws-lc-sys@0.47.0, base64@0.22.1, base64@0.23.1, bincode@1.3.3, bitflags@2.13.2, block-buffer@0.10.4, bstr@1.14.0, bytes@1.12.2, cast@0.3.0, cbindgen@0.29.4, cc@1.11.3, cfg-if@1.0.5, cfg_aliases@0.2.2, chacha20@0.10.2, chunked_transfer@1.5.0, ciborium-io@0.2.2, ciborium-ll@0.2.2, ciborium@0.2.2, clap@4.6.9, clap_builder@4.6.7, clap_derive@4.6.9, clap_lex@1.1.2, clubcard-crlite@0.6.2, clubcard@0.3.4, cmake@0.1.58, codspeed-criterion-compat-walltime@6.1.0, codspeed-criterion-compat@6.1.0, codspeed@6.1.0, colorchoice@1.0.5, colored@3.1.1, console@0.16.6, cpufeatures@0.2.17, cpufeatures@0.3.1, criterion-plot@0.5.0, criterion-plot@0.8.2, criterion@0.8.2, crossbeam-deque@0.8.8, crossbeam-epoch@0.9.21, crossbeam-utils@0.8.23, crypto-common@0.1.7, csv-core@0.1.13, csv@1.4.0, data-encoding@2.11.1, der-parser@10.0.0, deranged@0.5.9, digest@0.10.7, directories@6.0.0, dirs-sys@0.5.0, displaydoc@0.2.7, dunce@1.0.5, either@1.19.0, encoding_rs@0.8.35, equivalent@1.0.3, errno@0.3.15, eyre@0.6.14, fastrand@2.5.0, find-msvc-tools@0.1.15, fnv@1.0.7, foreign-types-shared@0.1.1, foreign-types@0.3.2, form_urlencoded@1.2.3, fs_extra@1.3.0, futures-channel@0.3.34, futures-core@0.3.34, futures-sink@0.3.34, futures-task@0.3.34, futures-util@0.3.34, generic-array@0.14.7, getrandom@0.2.17, getrandom@0.4.3, glob@0.3.4, h2@0.4.20, half@2.7.1, hashbrown@0.17.2, heck@0.5.0, hex@0.4.3, http-body-util@0.1.5, http-body@1.1.0, http@1.5.0, httparse@1.10.1, httpdate@1.0.3, hyper-rustls@0.27.10, hyper-tls@0.6.0, hyper-util@0.1.21, hyper@1.12.0, icu_collections@2.1.1, icu_locale_core@2.1.1, icu_normalizer@2.1.1, icu_normalizer_data@2.1.1, icu_properties@2.1.2, icu_properties_data@2.1.2, icu_provider@2.1.1, idna@1.1.0, idna_adapter@1.2.1, indenter@0.3.4, indexmap@2.14.2, insta-cmd@0.7.0, insta@1.49.0, ipnet@2.12.2, is-terminal@0.4.17, is_terminal_polyfill@1.70.2, itertools@0.10.5, itertools@0.13.0, itoa@1.0.19, jiff-core@1.0.1, jiff@1.0.2, jobserver@0.1.35, lazy_static@1.5.1, libc@0.2.191, linux-raw-sys@0.12.1, litemap@0.8.3, log@0.4.35, lru-slab@0.1.3, matchers@0.2.0, memchr@2.8.3, mime@0.3.18, minimal-lexical@0.2.1, mio@1.2.5, native-tls@0.2.18, nix@0.32.0, nom@7.1.3, nu-ansi-term@0.50.3, num-bigint@0.4.8, num-bigint@0.5.1, num-conv@0.2.2, num-integer@0.1.47, num-traits@0.2.19, oid-registry@0.8.1, once_cell@1.21.4, oorandom@11.1.5, openssl-macros@0.1.1, openssl-probe@0.2.2, openssl-sys@0.9.118, openssl@0.10.82, option-ext@0.2.0, page_size@0.6.0, percent-encoding@2.3.2, pin-project-lite@0.2.18, pkg-config@0.3.34, plotters-backend@0.3.7, plotters-svg@0.3.7, plotters@0.3.7, potential_utf@0.1.6, powerfmt@0.2.1, ppv-lite86@0.2.21, proc-macro2@1.0.107, quinn-proto@0.11.19, quinn-udp@0.5.16, quinn@0.11.12, quote@1.0.47, rand@0.10.4, rand@0.8.8, rand_chacha@0.3.1, rand_core@0.10.1, rand_core@0.6.4, rand_pcg@0.10.3, rayon-core@1.13.0, rayon@1.12.0, regex-automata@0.4.19, regex-syntax@0.8.12, regex@1.13.2, reqwest@0.13.0, ring@0.17.14, rustc-hash@2.1.3, rusticata-macros@4.1.0, rustix@1.1.6, rustls-native-certs@0.8.5, rustls-pki-types@1.16.0, rustls-platform-verifier@0.6.2, rustls-webpki@0.103.17, rustls@0.23.46, ryu@1.0.23, same-file@1.0.6, serde@1.0.229, serde_core@1.0.229, serde_derive@1.0.229, serde_json@1.0.154, serde_spanned@1.1.3, sha2@0.10.9, sharded-slab@0.1.7, shlex@2.0.1, similar-asserts@2.0.0, similar@2.7.0, similar@3.2.1, slab@0.4.12, smallvec@1.16.6, socket2@0.6.5, stable_deref_trait@1.2.1, statrs@0.18.0, strip-ansi-escapes@0.2.1, strsim@0.11.1, subtle@2.6.1, syn@2.0.119, syn@3.0.10, sync_wrapper@1.0.2, synstructure@0.13.2, synstructure@0.14.0, tempfile@3.27.0, thiserror-impl@2.0.21, thiserror@2.0.21, thread_local@1.1.10, time-core@0.1.9, time-macros@0.2.32, time@0.3.55, tiny_http@0.12.0, tinystr@0.8.5, tinytemplate@1.2.1, tinyvec@1.13.3, tokio-macros@2.7.2, tokio-native-tls@0.3.1, tokio-rustls@0.26.6, tokio-util@0.7.20, tokio@1.54.1, toml@0.9.12+spec-1.1.0, toml@1.2.2+spec-1.1.0, toml_datetime@0.7.5+spec-1.1.0, toml_datetime@1.1.3+spec-1.1.0, toml_parser@1.1.6+spec-1.1.0, toml_writer@1.2.0+spec-1.1.0, tower-http@0.6.11, tower-layer@0.3.3, tower-service@0.3.3, tower@0.5.3, tracing-attributes@0.1.31, tracing-core@0.1.36, tracing-subscriber@0.3.23, tracing@0.1.44, try-lock@0.2.5, typenum@1.20.1, unicode-ident@1.0.27, unicode-segmentation@1.13.3, untrusted@0.7.1, untrusted@0.9.0, url@2.5.9, utf8_iter@1.1.0, utf8parse@0.2.2, utf_types@1.0.0, vcpkg@0.2.15, version_check@0.9.5, vte@0.14.1, walkdir@2.5.1, want@0.3.2, webpki-ccadb@0.2.4, webpki-roots@1.0.12, winnow@0.7.15, winnow@1.0.5, writeable@0.6.4, x509-parser@0.18.1, yasna@0.6.0, yoke-derive@0.8.4, yoke@0.8.4, zerocopy-derive@0.8.64, zerocopy@0.8.64, zerofrom-derive@0.1.8, zerofrom@0.1.8, zeroize@1.9.2, zerotrie@0.2.5, zerovec-derive@0.11.7, zerovec@0.11.9, zmij@1.0.23\n Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>\n Standards-Version: 4.6.2\n Homepage: https://github.com/rustls/upki\ndiff --git a/debian/copyright b/debian/copyright\nindex c758236..44a11c1 100644\n--- a/debian/copyright\n+++ b/debian/copyright\n@@ -18,8 +18,7 @@ Files: debian/*\n Copyright: 2026 Canonical Ltd\n License: Apache-2 or Expat\n \n-Files: rust-vendor/android_system_properties/*\n- rust-vendor/anstyle-wincon/*\n+Files: rust-vendor/anstyle-wincon/*\n  rust-vendor/bumpalo/*\n  rust-vendor/cesu8/*\n  rust-vendor/combine/*\n@@ -28,7 +27,7 @@ Files: rust-vendor/android_system_properties/*\n  rust-vendor/crunchy/*\n  rust-vendor/encode_unicode/*\n  rust-vendor/hermit-abi/*\n- rust-vendor/iana-time-zone-haiku/*\n+ rust-vendor/jiff-static/*\n  rust-vendor/jni/*\n  rust-vendor/jni-sys/*\n  rust-vendor/jni-sys-0.3.1/*\n@@ -36,6 +35,8 @@ Files: rust-vendor/android_system_properties/*\n  rust-vendor/js-sys/*\n  rust-vendor/libredox/*\n  rust-vendor/once_cell_polyfill/*\n+ rust-vendor/portable-atomic/*\n+ rust-vendor/portable-atomic-util/*\n  rust-vendor/r-efi/*\n  rust-vendor/redox_users/*\n  rust-vendor/rustls-platform-verifier-android/*\n@@ -58,12 +59,7 @@ Files: rust-vendor/android_system_properties/*\n  rust-vendor/winapi-i686-pc-windows-gnu/*\n  rust-vendor/winapi-util/*\n  rust-vendor/winapi-x86_64-pc-windows-gnu/*\n- rust-vendor/windows-core/*\n- rust-vendor/windows-implement/*\n- rust-vendor/windows-interface/*\n  rust-vendor/windows-link/*\n- rust-vendor/windows-result/*\n- rust-vendor/windows-strings/*\n  rust-vendor/windows-sys/*\n  rust-vendor/windows-sys-0.45.0/*\n  rust-vendor/windows-sys-0.52.0/*\n@@ -253,6 +249,10 @@ Copyright: 2017-2024 The OpenSSL Project Authors\n  Amazon.com, Inc. or its affiliates.\n License: Apache-2\n \n+Files: rust-vendor/base64-0.22.1/*\n+Copyright: 2015 Alice Maz\n+License: Expat or Apache-2\n+\n Files: rust-vendor/base64/*\n Copyright: 2015 Alice Maz\n License: Expat or Apache-2\n@@ -307,12 +307,6 @@ Files: rust-vendor/chacha20/*\n Copyright: 2019-2026 The RustCrypto Project Developers\n License: Apache-2 or Expat\n \n-Files: rust-vendor/chrono/*\n-Copyright: 2014-2026 Kang Seonghoon and contributors\n- 2012-2014 The Rust Project Developers\n- 2015 John Nagle\n-License: Expat or Apache-2\n-\n Files: rust-vendor/chunked_transfer/*\n Copyright: 2014 Sean McArthur\n  2015 The rust-chunked-transfer Contributors\n@@ -653,10 +647,6 @@ Files: rust-vendor/hyper/*\n Copyright: 2014-2026 Sean McArthur\n License: Expat\n \n-Files: rust-vendor/iana-time-zone/*\n-Copyright: 2020 Andrew D. Straw\n-License: Expat or Apache-2\n-\n Files: rust-vendor/icu_collections/*\n Copyright: 2020-2024 Unicode, Inc.\n  1995-2016 International Business Machines Corporation and others\n@@ -760,6 +750,14 @@ Files: rust-vendor/itoa/*\n Copyright: David Tolnay <dtolnay@gmail.com>\n License: Expat or Apache-2\n \n+Files: rust-vendor/jiff-core/*\n+Copyright: 2015 Andrew Gallant <jamslam@gmail.com>\n+License: Unlicense or Expat\n+\n+Files: rust-vendor/jiff/*\n+Copyright: 2015 Andrew Gallant <jamslam@gmail.com>\n+License: Unlicense or Expat\n+\n Files: rust-vendor/jobserver/*\n Copyright: 2014 Alex Crichton <alex@alexcrichton.com>\n License: Expat or Apache-2\n@@ -841,6 +839,15 @@ Copyright: 2014 Benjamin Sago\n  2021-2022 The Nushell Project Developers\n License: Expat\n \n+Files: rust-vendor/num-bigint-0.4.8/*\n+Copyright: 2013-2014 The Rust Project Developers\n+License: Apache-2 or Expat\n+\n+Files: rust-vendor/num-bigint-0.4.8/benches/shootout-pidigits.rs\n+Copyright: 2013-2014 The Rust Project Developers\n+License: BSD-3-clause-num-bigint\n+Comment: The Computer Language Benchmarks Game benchmark, included under BSD-3-clause.\n+\n Files: rust-vendor/num-bigint/*\n Copyright: 2013-2014 The Rust Project Developers\n License: Apache-2 or Expat\n@@ -959,10 +966,10 @@ Files: rust-vendor/quote/*\n Copyright: David Tolnay <dtolnay@gmail.com>\n License: Expat or Apache-2\n \n-Files: rust-vendor/rand-0.8.6/*\n-Copyright: 2013-2017 The Rust Project Developers\n- 2018-2021 Developers of the Rand project\n-License: Expat or Apache-2\n+Files: rust-vendor/rand-0.8.8/*\n+Copyright: 2018 Developers of the Rand project\n+ 2013-2014 The Rust Project Developers\n+License: Apache-2 or Expat\n \n Files: rust-vendor/rand/*\n Copyright: 2018-2024 Developers of the Rand project\n@@ -1073,12 +1080,6 @@ Files: rust-vendor/rustls-platform-verifier/*\n Copyright: 2022 1Password\n License: Expat or Apache-2\n \n-Files: rust-vendor/rustls-webpki-0.103.13/*\n-Copyright: 2015-2021 Brian Smith.\n- 2022 Rafael Fernández López.\n- 2023 Daniel McCarney.\n-License: ISC-rustls-webpki\n-\n Files: rust-vendor/rustls-webpki/*\n Copyright: 2015-2021 Brian Smith.\n  2022 Rafael Fernández López.\n@@ -1189,7 +1190,7 @@ Copyright: 2016-2024 Isis Agora Lovecruft <isis@patternsinthevoid.net>\n  2016-2018 Henry de Valence <hdevalence@hdevalence.ca>\n License: BSD-3-clause\n \n-Files: rust-vendor/syn-2.0.118/*\n+Files: rust-vendor/syn-2.0.119/*\n Copyright: David Tolnay <dtolnay@gmail.com>\n License: Apache-2 or Expat\n \n@@ -1201,6 +1202,10 @@ Files: rust-vendor/sync_wrapper/*\n Copyright: 2020 Actyx AG <developer@actyx.io>\n License: Apache-2\n \n+Files: rust-vendor/synstructure-0.13.2/*\n+Copyright: 2016 Nika Layzell <nika@thelayzells.com>\n+License: Expat\n+\n Files: rust-vendor/synstructure/*\n Copyright: 2016 Nika Layzell <nika@thelayzells.com>\n License: Expat\n@@ -1252,11 +1257,6 @@ Files: rust-vendor/tinyvec/*\n Copyright: 2019 Daniel \"Lokathor\" Gee.\n License: Zlib or Apache-2 or Expat\n \n-Files: rust-vendor/tinyvec_macros/*\n-Copyright: 2020 Soveu\n- 2020 Tomasz \"Soveu\" Marx\n-License: Apache-2 or Expat or Zlib\n-\n Files: rust-vendor/tokio-macros/*\n Copyright: 2019 Yoshua Wuyts\n  Tokio Contributors\n@@ -1393,6 +1393,10 @@ Files: rust-vendor/utf8parse/*\n Copyright: 2016 Joe Wilm <joe@jwilm.com>\n License: Apache-2 or Expat\n \n+Files: rust-vendor/utf_types/*\n+Copyright: Mozilla Foundation\n+License: Apache-2 or Expat\n+\n Files: rust-vendor/vcpkg/*\n Copyright: 2017 Jim McGrath <jimmc2@gmail.com>\n License: Expat or Apache-2\n@@ -1504,7 +1508,7 @@ License: Expat\n License: Apache-2\n  On Debian systems, the full text of the Apache License Version 2.0\n  can be found in the file `/usr/share/common-licenses/Apache-2.0'.\n-Comment: Used by: anes, anstream, anstyle, anstyle-parse, anstyle-query, anyhow, approx, ascii, asn1-rs, asn1-rs-derive, asn1-rs-impl, atomic-waker, autocfg, aws-lc-rs, aws-lc-sys, base64, bitflags, block-buffer, bstr, cast, cc, cfg-if, chacha20, chrono, chunked_transfer, ciborium, ciborium-io, ciborium-ll, clap, clap_builder, clap_derive, clap_lex, cmake, codspeed, codspeed-criterion-compat, codspeed-criterion-compat-walltime, colorchoice, cpufeatures, cpufeatures-0.2.17, criterion, criterion-plot, criterion-plot-0.5.0, crossbeam-deque, crossbeam-epoch, crossbeam-utils, crypto-common, der-parser, deranged, digest, directories, dirs-sys, displaydoc, dunce, either, encoding_rs, equivalent, errno, eyre, fastrand, find-msvc-tools, fnv, foreign-types, foreign-types-shared, form_urlencoded, futures-channel, futures-core, futures-sink, futures-task, futures-util, getrandom, getrandom-0.2.17, glob, half, hashbrown, heck, hex, http, httparse, httpdate, hyper-rustls, hyper-tls, iana-time-zone, icu_provider, idna, idna_adapter, indenter, indexmap, insta, insta-cmd, ipnet, is_terminal_polyfill, itertools, itertools-0.10.5, itoa, jobserver, lazy_static, libc, linux-raw-sys, log, lru-slab, mime, minimal-lexical, native-tls, num-bigint, num-conv, num-integer, num-traits, oid-registry, once_cell, openssl, openssl-macros, openssl-probe, page_size, percent-encoding, pin-project-lite, pkg-config, powerfmt, ppv-lite86, proc-macro2, quinn, quinn-proto, quinn-udp, quote, rand, rand-0.8.6, rand_chacha, rand_core, rand_core-0.6.4, rand_pcg, rayon, rayon-core, regex, regex-automata, regex-syntax, reqwest, ring, rustc-hash, rusticata-macros, rustix, rustls, rustls-native-certs, rustls-pki-types, rustls-platform-verifier, ryu, serde, serde_core, serde_derive, serde_json, serde_spanned, sha2, shlex, similar, similar-2.7.0, similar-asserts, smallvec, socket2, stable_deref_trait, strip-ansi-escapes, syn, syn-2.0.118, sync_wrapper, tempfile, thiserror, thiserror-impl, thread_local, time, time-core, time-macros, tiny_http, tinytemplate, tinyvec, tinyvec_macros, tokio-rustls, toml, toml-0.9.12+spec-1.1.0, toml_datetime, toml_datetime-0.7.5+spec-1.1.0, toml_parser, toml_writer, tower, typenum, unicode-ident, unicode-segmentation, url, utf8_iter, utf8parse, vcpkg, version_check, vte, webpki-ccadb, x509-parser, yasna, zerocopy, zerocopy-derive, zeroize\n+Comment: Used by: anes, anstream, anstyle, anstyle-parse, anstyle-query, anyhow, approx, ascii, asn1-rs, asn1-rs-derive, asn1-rs-impl, atomic-waker, autocfg, aws-lc-rs, aws-lc-sys, base64, base64-0.22.1, bitflags, block-buffer, bstr, cast, cc, cfg-if, chacha20, chunked_transfer, ciborium, ciborium-io, ciborium-ll, clap, clap_builder, clap_derive, clap_lex, cmake, codspeed, codspeed-criterion-compat, codspeed-criterion-compat-walltime, colorchoice, cpufeatures, cpufeatures-0.2.17, criterion, criterion-plot, criterion-plot-0.5.0, crossbeam-deque, crossbeam-epoch, crossbeam-utils, crypto-common, der-parser, deranged, digest, directories, dirs-sys, displaydoc, dunce, either, encoding_rs, equivalent, errno, eyre, fastrand, find-msvc-tools, fnv, foreign-types, foreign-types-shared, form_urlencoded, futures-channel, futures-core, futures-sink, futures-task, futures-util, getrandom, getrandom-0.2.17, glob, half, hashbrown, heck, hex, http, httparse, httpdate, hyper-rustls, hyper-tls, icu_provider, idna, idna_adapter, indenter, indexmap, insta, insta-cmd, ipnet, is_terminal_polyfill, itertools, itertools-0.10.5, itoa, jobserver, lazy_static, libc, linux-raw-sys, log, lru-slab, mime, minimal-lexical, native-tls, num-bigint, num-bigint-0.4.8, num-conv, num-integer, num-traits, oid-registry, once_cell, openssl, openssl-macros, openssl-probe, page_size, percent-encoding, pin-project-lite, pkg-config, powerfmt, ppv-lite86, proc-macro2, quinn, quinn-proto, quinn-udp, quote, rand, rand-0.8.8, rand_chacha, rand_core, rand_core-0.6.4, rand_pcg, rayon, rayon-core, regex, regex-automata, regex-syntax, reqwest, ring, rustc-hash, rusticata-macros, rustix, rustls, rustls-native-certs, rustls-pki-types, rustls-platform-verifier, ryu, serde, serde_core, serde_derive, serde_json, serde_spanned, sha2, shlex, similar, similar-2.7.0, similar-asserts, smallvec, socket2, stable_deref_trait, strip-ansi-escapes, syn, syn-2.0.119, sync_wrapper, tempfile, thiserror, thiserror-impl, thread_local, time, time-core, time-macros, tiny_http, tinytemplate, tinyvec, tokio-rustls, toml, toml-0.9.12+spec-1.1.0, toml_datetime, toml_datetime-0.7.5+spec-1.1.0, toml_parser, toml_writer, tower, typenum, unicode-ident, unicode-segmentation, url, utf8_iter, utf8parse, utf_types, vcpkg, version_check, vte, webpki-ccadb, x509-parser, yasna, zerocopy, zerocopy-derive, zeroize\n \n License: Apache-2 with LLVM exception\n  On Debian systems, the full text of the Apache License Version 2.0\n@@ -1705,7 +1709,7 @@ License: BSD-3-clause-num-bigint\n  STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED\n  OF THE POSSIBILITY OF SUCH DAMAGE.\n-Comment: Used by: num-bigint\n+Comment: Used by: num-bigint, num-bigint-0.4.8\n \n License: BSD-4-clause\n  Redistribution and use in source and binary forms, with or without\n@@ -1849,7 +1853,7 @@ License: Expat\n  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\n  THE SOFTWARE.\n-Comment: Used by: aho-corasick, alloca, anes, anstream, anstyle, anstyle-parse, anstyle-query, anyhow, ascii, asn1-rs, asn1-rs-derive, asn1-rs-impl, atomic-waker, autocfg, aws-lc-sys, base64, bincode, bitflags, block-buffer, bstr, bytes, cast, cc, cfg-if, cfg_aliases, chacha20, chrono, chunked_transfer, clap, clap_builder, clap_derive, clap_lex, cmake, codspeed, codspeed-criterion-compat, codspeed-criterion-compat-walltime, colorchoice, console, cpufeatures, cpufeatures-0.2.17, criterion, criterion-plot, criterion-plot-0.5.0, crossbeam-deque, crossbeam-epoch, crossbeam-utils, crypto-common, csv, csv-core, data-encoding, der-parser, deranged, digest, directories, dirs-sys, displaydoc, either, encoding_rs, equivalent, errno, eyre, fastrand, find-msvc-tools, fnv, foreign-types, foreign-types-shared, form_urlencoded, fs_extra, futures-channel, futures-core, futures-sink, futures-task, futures-util, generic-array, getrandom, getrandom-0.2.17, glob, h2, half, hashbrown, heck, hex, http, http-body, http-body-util, httparse, httpdate, hyper, hyper-rustls, hyper-tls, hyper-util, iana-time-zone, icu_provider, idna, idna_adapter, indenter, indexmap, insta, ipnet, is-terminal, is_terminal_polyfill, itertools, itertools-0.10.5, itoa, jobserver, lazy_static, libc, linux-raw-sys, log, lru-slab, matchers, memchr, mime, minimal-lexical, mio, native-tls, nix, nom, nu-ansi-term, num-bigint, num-conv, num-integer, num-traits, oid-registry, once_cell, oorandom, openssl-macros, openssl-probe, openssl-sys, page_size, percent-encoding, pin-project-lite, pkg-config, plotters, plotters-backend, plotters-svg, powerfmt, ppv-lite86, proc-macro2, quinn, quinn-proto, quinn-udp, quote, rand, rand-0.8.6, rand_chacha, rand_core, rand_core-0.6.4, rand_pcg, rayon, rayon-core, regex, regex-automata, regex-syntax, reqwest, ring, rustc-hash, rusticata-macros, rustix, rustls, rustls-native-certs, rustls-pki-types, rustls-platform-verifier, same-file, serde, serde_core, serde_derive, serde_json, serde_spanned, sha2, sharded-slab, shlex, slab, smallvec, socket2, stable_deref_trait, statrs, strip-ansi-escapes, strsim, syn, syn-2.0.118, synstructure, tempfile, thiserror, thiserror-impl, thread_local, time, time-core, time-macros, tiny_http, tinytemplate, tinyvec, tinyvec_macros, tokio, tokio-macros, tokio-native-tls, tokio-rustls, tokio-util, toml, toml-0.9.12+spec-1.1.0, toml_datetime, toml_datetime-0.7.5+spec-1.1.0, toml_parser, toml_writer, tower, tower-http, tower-layer, tower-service, tracing, tracing-attributes, tracing-core, tracing-subscriber, try-lock, typenum, unicode-ident, unicode-segmentation, url, utf8_iter, utf8parse, vcpkg, version_check, vte, walkdir, want, webpki-ccadb, winnow, winnow-0.7.15, x509-parser, yasna, zerocopy, zerocopy-derive, zeroize, zmij\n+Comment: Used by: aho-corasick, alloca, anes, anstream, anstyle, anstyle-parse, anstyle-query, anyhow, ascii, asn1-rs, asn1-rs-derive, asn1-rs-impl, atomic-waker, autocfg, aws-lc-sys, base64, base64-0.22.1, bincode, bitflags, block-buffer, bstr, bytes, cast, cc, cfg-if, cfg_aliases, chacha20, chunked_transfer, clap, clap_builder, clap_derive, clap_lex, cmake, codspeed, codspeed-criterion-compat, codspeed-criterion-compat-walltime, colorchoice, console, cpufeatures, cpufeatures-0.2.17, criterion, criterion-plot, criterion-plot-0.5.0, crossbeam-deque, crossbeam-epoch, crossbeam-utils, crypto-common, csv, csv-core, data-encoding, der-parser, deranged, digest, directories, dirs-sys, displaydoc, either, encoding_rs, equivalent, errno, eyre, fastrand, find-msvc-tools, fnv, foreign-types, foreign-types-shared, form_urlencoded, fs_extra, futures-channel, futures-core, futures-sink, futures-task, futures-util, generic-array, getrandom, getrandom-0.2.17, glob, h2, half, hashbrown, heck, hex, http, http-body, http-body-util, httparse, httpdate, hyper, hyper-rustls, hyper-tls, hyper-util, icu_provider, idna, idna_adapter, indenter, indexmap, insta, ipnet, is-terminal, is_terminal_polyfill, itertools, itertools-0.10.5, itoa, jiff, jiff-core, jobserver, lazy_static, libc, linux-raw-sys, log, lru-slab, matchers, memchr, mime, minimal-lexical, mio, native-tls, nix, nom, nu-ansi-term, num-bigint, num-bigint-0.4.8, num-conv, num-integer, num-traits, oid-registry, once_cell, oorandom, openssl-macros, openssl-probe, openssl-sys, page_size, percent-encoding, pin-project-lite, pkg-config, plotters, plotters-backend, plotters-svg, powerfmt, ppv-lite86, proc-macro2, quinn, quinn-proto, quinn-udp, quote, rand, rand-0.8.8, rand_chacha, rand_core, rand_core-0.6.4, rand_pcg, rayon, rayon-core, regex, regex-automata, regex-syntax, reqwest, ring, rustc-hash, rusticata-macros, rustix, rustls, rustls-native-certs, rustls-pki-types, rustls-platform-verifier, same-file, serde, serde_core, serde_derive, serde_json, serde_spanned, sha2, sharded-slab, shlex, slab, smallvec, socket2, stable_deref_trait, statrs, strip-ansi-escapes, strsim, syn, syn-2.0.119, synstructure, synstructure-0.13.2, tempfile, thiserror, thiserror-impl, thread_local, time, time-core, time-macros, tiny_http, tinytemplate, tinyvec, tokio, tokio-macros, tokio-native-tls, tokio-rustls, tokio-util, toml, toml-0.9.12+spec-1.1.0, toml_datetime, toml_datetime-0.7.5+spec-1.1.0, toml_parser, toml_writer, tower, tower-http, tower-layer, tower-service, tracing, tracing-attributes, tracing-core, tracing-subscriber, try-lock, typenum, unicode-ident, unicode-segmentation, url, utf8_iter, utf8parse, utf_types, vcpkg, version_check, vte, walkdir, want, webpki-ccadb, winnow, winnow-0.7.15, x509-parser, yasna, zerocopy, zerocopy-derive, zeroize, zmij\n \n License: GPL-2+\n  On Debian systems, the full text of the GNU General Public License version 2\n@@ -1882,7 +1886,7 @@ License: ISC-rustls-webpki\n  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\n  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\n  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n-Comment: Used by: rustls-webpki, rustls-webpki-0.103.13, untrusted, untrusted-0.7.1\n+Comment: Used by: rustls-webpki, untrusted, untrusted-0.7.1\n \n License: MIT-0\n  Permission is hereby granted, free of charge, to any person obtaining a copy\n@@ -2033,7 +2037,7 @@ License: Unlicense\n  OTHER DEALINGS IN THE SOFTWARE.\n  .\n  For more information, please refer to <http://unlicense.org/>\n-Comment: Used by: aho-corasick, csv, csv-core, memchr, same-file, walkdir\n+Comment: Used by: aho-corasick, csv, csv-core, jiff, jiff-core, memchr, same-file, walkdir\n \n License: Zlib\n  This software is provided 'as-is', without any express or implied warranty. In\n@@ -2053,4 +2057,4 @@ License: Zlib\n     misrepresented as being the original software.\n  .\n  3. This notice may not be removed or altered from any source distribution.\n-Comment: Used by: lru-slab, tinyvec, tinyvec_macros\n+Comment: Used by: lru-slab, tinyvec\ndiff --git a/debian/copyright.in.d/iana-time-zone b/debian/copyright.in.d/base64-0.22.1\nsimilarity index 88%\nrename from debian/copyright.in.d/iana-time-zone\nrename to debian/copyright.in.d/base64-0.22.1\nindex 52478d7..714bd7e 100644\n--- a/debian/copyright.in.d/iana-time-zone\n+++ b/debian/copyright.in.d/base64-0.22.1\n@@ -1,8 +1,8 @@\n Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n-Source: https://github.com/strawlab/iana-time-zone\n+Source: https://github.com/marshallpierce/rust-base64\n \n-Files: rust-vendor/iana-time-zone/*\n-Copyright: 2020 Andrew D. Straw\n+Files: rust-vendor/base64-0.22.1/*\n+Copyright: 2015 Alice Maz\n License: Expat or Apache-2\n \n License: Apache-2\ndiff --git a/debian/copyright.in.d/jiff b/debian/copyright.in.d/jiff\nnew file mode 100644\nindex 0000000..d41ec29\n--- /dev/null\n+++ b/debian/copyright.in.d/jiff\n@@ -0,0 +1,51 @@\n+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n+Source: https://github.com/BurntSushi/jiff\n+\n+Files: rust-vendor/jiff/*\n+Copyright: 2015 Andrew Gallant <jamslam@gmail.com>\n+License: Unlicense or Expat\n+\n+License: Unlicense\n+ This is free and unencumbered software released into the public domain.\n+ .\n+ Anyone is free to copy, modify, publish, use, compile, sell, or\n+ distribute this software, either in source code form or as a compiled\n+ binary, for any purpose, commercial or non-commercial, and by any\n+ means.\n+ .\n+ In jurisdictions that recognize copyright laws, the author or authors\n+ of this software dedicate any and all copyright interest in the\n+ software to the public domain. We make this dedication for the benefit\n+ of the public at large and to the detriment of our heirs and\n+ successors. We intend this dedication to be an overt act of\n+ relinquishment in perpetuity of all present and future rights to this\n+ software under copyright law.\n+ .\n+ THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\n+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\n+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\n+ IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR\n+ OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n+ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\n+ OTHER DEALINGS IN THE SOFTWARE.\n+ .\n+ For more information, please refer to <http://unlicense.org/>\n+\n+License: Expat\n+ Permission is hereby granted, free of charge, to any person obtaining a copy\n+ of this software and associated documentation files (the \"Software\"), to deal\n+ in the Software without restriction, including without limitation the rights\n+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n+ copies of the Software, and to permit persons to whom the Software is\n+ furnished to do so, subject to the following conditions:\n+ .\n+ The above copyright notice and this permission notice shall be included in\n+ all copies or substantial portions of the Software.\n+ .\n+ THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\n+ THE SOFTWARE.\ndiff --git a/debian/copyright.in.d/jiff-core b/debian/copyright.in.d/jiff-core\nnew file mode 100644\nindex 0000000..ac7323e\n--- /dev/null\n+++ b/debian/copyright.in.d/jiff-core\n@@ -0,0 +1,51 @@\n+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n+Source: https://github.com/BurntSushi/jiff\n+\n+Files: rust-vendor/jiff-core/*\n+Copyright: 2015 Andrew Gallant <jamslam@gmail.com>\n+License: Unlicense or Expat\n+\n+License: Unlicense\n+ This is free and unencumbered software released into the public domain.\n+ .\n+ Anyone is free to copy, modify, publish, use, compile, sell, or\n+ distribute this software, either in source code form or as a compiled\n+ binary, for any purpose, commercial or non-commercial, and by any\n+ means.\n+ .\n+ In jurisdictions that recognize copyright laws, the author or authors\n+ of this software dedicate any and all copyright interest in the\n+ software to the public domain. We make this dedication for the benefit\n+ of the public at large and to the detriment of our heirs and\n+ successors. We intend this dedication to be an overt act of\n+ relinquishment in perpetuity of all present and future rights to this\n+ software under copyright law.\n+ .\n+ THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\n+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\n+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\n+ IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR\n+ OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,\n+ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\n+ OTHER DEALINGS IN THE SOFTWARE.\n+ .\n+ For more information, please refer to <http://unlicense.org/>\n+\n+License: Expat\n+ Permission is hereby granted, free of charge, to any person obtaining a copy\n+ of this software and associated documentation files (the \"Software\"), to deal\n+ in the Software without restriction, including without limitation the rights\n+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n+ copies of the Software, and to permit persons to whom the Software is\n+ furnished to do so, subject to the following conditions:\n+ .\n+ The above copyright notice and this permission notice shall be included in\n+ all copies or substantial portions of the Software.\n+ .\n+ THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\n+ THE SOFTWARE.\ndiff --git a/debian/copyright.in.d/android_system_properties b/debian/copyright.in.d/jiff-static\nsimilarity index 100%\nrename from debian/copyright.in.d/android_system_properties\nrename to debian/copyright.in.d/jiff-static\n",
+ "diff_truncated": true
+}
