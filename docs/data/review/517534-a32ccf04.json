@@ -1,0 +1,23 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~aleasto/ubuntu-archive-tools/+git/ubuntu-archive-tools/+merge/517534",
+ "id": "517534",
+ "title": "sru-report: Show standalone language-pack SRUs",
+ "source_branch": "sru-report-langpack",
+ "target_branch": "main",
+ "revision": "d9b26a0cc0d07149c9b222258e4a3d1d32e06d3b",
+ "base_revision": "eb8317ac86bc31903a2e902218d0dc1ba8c2af13",
+ "description": "sru-report: Show standalone language-pack SRUs\n\nThe report was considering any language-pack SRU as if it were part of the\nlangpack mass-refresh we do for LTS releases.\n\nHowever in some cases we actually need to upload standalone fixes.\nThat generally happens with an upload to the non \"-base\" package, by overriding\nthe .mo file shipped in the \"-base\" package via the dpkg \"Replaces\" mechanism.\n\nAdd a new heuristic to catch that case and make the SRU appear on the report.",
+ "commit_message": null,
+ "diffstat": {
+  "sru-report": [
+   7,
+   4
+  ]
+ },
+ "files": 1,
+ "added_lines": 7,
+ "removed_lines": 4,
+ "diff": "diff --git a/sru-report b/sru-report\nindex 03b479a..cccac17 100755\n--- a/sru-report\n+++ b/sru-report\n@@ -335,6 +335,7 @@ even when verified, for a reason.</p>''')\n   <tr><th>Package</th><th>-release</th><th>-updates</th>\n   <th>-proposed (signer, creator)</th>\n   <th>changelog bugs</th><th>days</th></tr>''' % (release, release))\n+        pkg_set = pkg_index[release].keys()\n         for pkg, pub in sorted(pkg_index[release].items(),\n                                key=itemgetter(1)):\n             # skip everything that shows up on the kernel SRU reports\n@@ -369,10 +370,12 @@ even when verified, for a reason.</p>''')\n                     pkg.startswith('nvidia-imex') or\n                     pkg.startswith('nvidia-graphics-drivers')):\n                 continue\n-            # for langpack updates, only keep -en as a representative\n-            if (pkg.startswith('language-pack-') and\n-                    pkg not in ('language-pack-en', 'language-pack-en-base')):\n-                continue\n+            # for mass langpack updates, only keep -en as a representative.\n+            # if only the non-base package is uploaded instead, it is a standalone SRU\n+            if pkg.startswith('language-pack-'):\n+                if pkg.endswith('-base') or pkg + '-base' in pkg_set:\n+                    if pkg not in ('language-pack-en', 'language-pack-en-base'):\n+                        continue\n             if (pkg.startswith('kde-l10n-') and pkg != 'kde-l10n-de'):\n                 continue\n \n",
+ "diff_truncated": false
+}

@@ -1,0 +1,23 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~sdeziel/ubuntu/+source/edk2/+git/edk2/+merge/516513",
+ "id": "516513",
+ "title": "Tightens `Build-Depends` in `debian/control` to `python3-virt-firmware (>= 25.12-1ubuntu0.1~)` so Resolute `edk2` builds require the SRU'd `virt-firmware` package (upstream commit `9fc5ec62`) that enrolls `Microsoft Option ROM UEFI CA 2023` in the default `'all'` profile, ensuring rebuilt `*.ms.fd` templates contain all 7 Microsoft 2011/2023 Secure Boot CAs.",
+ "source_branch": "pre-enroll-ms-2023-secvar",
+ "target_branch": "ubuntu/resolute-devel",
+ "revision": "0d59694bfa9aff35c42b94491663b904a416230b",
+ "base_revision": "b545dfdb01cf30e9b70c3bd9463fef9ecbaaf832",
+ "description": "Tightens `Build-Depends` in `debian/control` to `python3-virt-firmware (>= 25.12-1ubuntu0.1~)` so Resolute `edk2` builds require the SRU'd `virt-firmware` package (upstream commit `9fc5ec62`) that enrolls `Microsoft Option ROM UEFI CA 2023` in the default `'all'` profile, ensuring rebuilt `*.ms.fd` templates contain all 7 Microsoft 2011/2023 Secure Boot CAs.",
+ "commit_message": null,
+ "diffstat": {
+  "debian/control": [
+   1,
+   1
+  ]
+ },
+ "files": 1,
+ "added_lines": 1,
+ "removed_lines": 1,
+ "diff": "diff --git a/debian/control b/debian/control\nindex 1b9144e..f0d083f 100644\n--- a/debian/control\n+++ b/debian/control\n@@ -21,7 +21,7 @@ Build-Depends: bc,\n  openssl [amd64 arm64] <!nocheck>,\n  python3,\n  python3-pexpect <!nocheck>,\n- python3-virt-firmware,\n+ python3-virt-firmware (>= 25.12-1ubuntu0.1~),\n  qemu-system-aarch64,\n  qemu-system-loongarch64 [amd64 arm64 loong64 mips64 mips64el ppc64 ppc64el riscv64 s390x sparc64] <!nocheck>,\n  qemu-system-riscv64 [amd64 arm64 loong64 mips64 mips64el ppc64 ppc64el riscv64 s390x sparc64] <!nocheck>,\n",
+ "diff_truncated": false
+}

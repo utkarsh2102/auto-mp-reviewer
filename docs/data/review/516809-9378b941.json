@@ -1,0 +1,1619 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~graysonwolf/ubuntu/+source/openldap/+git/openldap/+merge/516809",
+ "id": "516809",
+ "title": "PPA:  https://launchpad.net/~graysonwolf/+archive/ubuntu/openldap-27",
+ "source_branch": "2.7-tenacious",
+ "target_branch": "ubuntu/devel",
+ "revision": "682ddc61dd63fa7898e1aa2370b81df9234c489f",
+ "base_revision": "f9dcbaca512e3aa989e4d0d9e7322fbd821f9e9c",
+ "description": "PPA:  https://launchpad.net/~graysonwolf/+archive/ubuntu/openldap-27\nDEP8: local green\n\nUpstream did not bump the SONAME, and there are only additions of symbols, no removals, so this is not a transition.\n\nHowever, just to be sure, I also ran (local) tests against some of the important reverse dependencies:\n\n[ samba ]\ncifs-share-access    PASS\ncifs-share-access-uring PASS\npython-smoke         PASS\nsmbclient-anonymous-share-list PASS\nsmbclient-authenticated-share-list PASS\nsmbclient-share-access PASS\nsmbclient-share-access-uring PASS\nreinstall-samba-common-bin PASS\nsmbclient-macro-expansion PASS\nsamba-ad-dc-provisioning-internal-dns PASS\n\n[ sssd ]\nldap-user-group-ldap-auth PASS\nldap-user-group-krb5-auth PASS\nsssd-softhism2-certificates-tests.sh PASS\nsssd-smart-card-pam-auth-configs PASS\n\n[ python-ldap ]\nstartserver          PASS\nupstream             PASS\n\n[ curl ]\nupstream-tests-openssl PASS\nupstream-tests-gnutls PASS\nupstream-event-based-tests-openssl PASS\nupstream-event-based-tests-gnutls PASS\ncurl-ldapi-test      PASS\nupstream-pytest-http-openssl PASS\nupstream-pytest-http-gnutls PASS\nbuild-using-libcurl-openssl PASS (superficial)\nbuild-using-libcurl-gnutls PASS (superficial)\n\n[ heimdal ]\nkinit                PASS",
+ "commit_message": null,
+ "diffstat": {
+  "ANNOUNCEMENT": [
+   4,
+   9
+  ],
+  "CHANGES": [
+   55,
+   472
+  ],
+  "README": [
+   24,
+   75
+  ],
+  "build/lib-shared.mk": [
+   1,
+   1
+  ],
+  "build/lib.mk": [
+   1,
+   1
+  ],
+  "build/mkversion": [
+   4,
+   2
+  ],
+  "build/openldap.m4": [
+   15,
+   0
+  ],
+  "build/top.mk": [
+   1,
+   6
+  ],
+  "build/version.var": [
+   5,
+   5
+  ],
+  "clients/tools/common.c": [
+   85,
+   47
+  ],
+  "clients/tools/ldapmodify.c": [
+   24,
+   2
+  ],
+  "clients/tools/ldapsearch.c": [
+   1,
+   0
+  ],
+  "configure": [
+   566,
+   1213
+  ],
+  "configure.ac": [
+   280,
+   789
+  ],
+  "contrib/ConfigOIDs": [
+   2,
+   0
+  ],
+  "contrib/slapd-modules/alias/alias.c": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/alias/tests/scripts/test001-config": [
+   3,
+   3
+  ],
+  "contrib/slapd-modules/alias/tests/scripts/test002-add-delete": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/alias/tests/scripts/test003-search": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/autogroup/autogroup.c": [
+   10,
+   5
+  ],
+  "contrib/slapd-modules/ciboolean/tests/scripts/test001-ciboolean": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/cloak/cloak.c": [
+   1,
+   1
+  ],
+  "contrib/slapd-modules/datamorph/tests/scripts/common.sh": [
+   1,
+   1
+  ],
+  "contrib/slapd-modules/datamorph/tests/scripts/test001-config": [
+   3,
+   3
+  ],
+  "contrib/slapd-modules/datamorph/tests/scripts/test002-add-delete": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/datamorph/tests/scripts/test003-search": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/datamorph/tests/scripts/test004-compare": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/datamorph/tests/scripts/test005-modify": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/datamorph/tests/scripts/test006-modrdn": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/datamorph/tests/scripts/test007-transformed-replication": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/datamorph/tests/scripts/test008-ignored-replication": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/denyop/denyop.c": [
+   1,
+   1
+  ],
+  "dev/null": [
+   0,
+   692
+  ],
+  "contrib/slapd-modules/dsaschema/dsaschema.c": [
+   60,
+   2
+  ],
+  "contrib/slapd-modules/dsaschema/slapd-dsaschema.5": [
+   55,
+   0
+  ],
+  "contrib/slapd-modules/dupent/dupent.c": [
+   26,
+   23
+  ],
+  "contrib/slapd-modules/emptyds/tests/scripts/test001-emptyds": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/kinit/kinit.c": [
+   0,
+   1
+  ],
+  "contrib/slapd-modules/lastmod/lastmod.c": [
+   1,
+   1
+  ],
+  "contrib/slapd-modules/noopsrch/noopsrch.c": [
+   20,
+   5
+  ],
+  "contrib/slapd-modules/nssov/nssov.c": [
+   13,
+   3
+  ],
+  "contrib/slapd-modules/nssov/nssov.h": [
+   1,
+   0
+  ],
+  "contrib/slapd-modules/nssov/pam.c": [
+   8,
+   1
+  ],
+  "contrib/slapd-modules/nssov/slapo-nssov.5": [
+   24,
+   12
+  ],
+  "contrib/slapd-modules/passwd/pbkdf2/README": [
+   3,
+   1
+  ],
+  "contrib/slapd-modules/passwd/pbkdf2/pw-pbkdf2.c": [
+   24,
+   1
+  ],
+  "contrib/slapd-modules/passwd/pbkdf2/slapd-pw-pbkdf2.5": [
+   4,
+   2
+  ],
+  "contrib/slapd-modules/passwd/sha2/Makefile": [
+   1,
+   1
+  ],
+  "contrib/slapd-modules/passwd/sha2/sha2.c": [
+   62,
+   102
+  ],
+  "contrib/slapd-modules/resultstats/Makefile": [
+   80,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/resultstats.c": [
+   515,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/slapo-resultstats.5": [
+   96,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/tests/Rules.mk": [
+   23,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/tests/data/slapd.conf": [
+   33,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/tests/data/test001-add.ldif": [
+   99,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/tests/data/test001-bind.ldif": [
+   6,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/tests/data/test001-modify.ldif": [
+   6,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/tests/data/test001-reset.ldif": [
+   45,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/tests/data/test001-search.ldif": [
+   6,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/tests/run": [
+   17,
+   0
+  ],
+  "contrib/slapd-modules/resultstats/tests/scripts/test001-resultstats": [
+   372,
+   0
+  ],
+  "contrib/slapd-modules/smbk5pwd/smbk5pwd.c": [
+   9,
+   9
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test001-config": [
+   9,
+   3
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test002-add-delete": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test003-search": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test004-compare": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test005-modify": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test006-acl": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test007-subtypes": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test008-variant-replication": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test009-ignored-replication": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test010-limits": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test011-referral": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/tests/scripts/test012-crossdb": [
+   2,
+   2
+  ],
+  "contrib/slapd-modules/variant/variant.c": [
+   1,
+   1
+  ],
+  "debian/changelog": [
+   26,
+   0
+  ],
+  "debian/configure.options": [
+   0,
+   4
+  ],
+  "debian/control": [
+   0,
+   11
+  ],
+  "debian/copyright": [
+   105,
+   166
+  ],
+  "debian/libldap2.symbols": [
+   4,
+   0
+  ],
+  "debian/patches/getaddrinfo-is-threadsafe": [
+   8,
+   8
+  ],
+  "debian/patches/series": [
+   0,
+   4
+  ],
+  "debian/schema/core.ldif": [
+   53,
+   0
+  ],
+  "debian/schema/core.schema": [
+   66,
+   7
+  ],
+  "debian/schema/cosine.schema": [
+   45,
+   24
+  ],
+  "debian/slapd.manpages": [
+   0,
+   2
+  ],
+  "debian/tests/control": [
+   0,
+   4
+  ],
+  "doc/guide/admin/access-control.sdf": [
+   119,
+   4
+  ],
+  "doc/guide/admin/appendix-changes.sdf": [
+   112,
+   10
+  ],
+  "doc/guide/admin/appendix-upgrading.sdf": [
+   26,
+   25
+  ],
+  "doc/guide/admin/aspell.en.pws": [
+   1,
+   6
+  ],
+  "doc/guide/admin/backends.sdf": [
+   0,
+   131
+  ],
+  "doc/guide/admin/intro.sdf": [
+   3,
+   16
+  ],
+  "doc/guide/admin/maintenance.sdf": [
+   2,
+   8
+  ],
+  "doc/guide/admin/overlays.sdf": [
+   9,
+   6
+  ],
+  "doc/guide/admin/slapdconf2.sdf": [
+   0,
+   2
+  ],
+  "doc/guide/admin/slapdconfig.sdf": [
+   0,
+   2
+  ],
+  "doc/guide/admin/tls.sdf": [
+   5,
+   0
+  ],
+  "doc/guide/preamble.sdf": [
+   2,
+   3
+  ],
+  "doc/man/man1/ldapmodify.1": [
+   7,
+   0
+  ],
+  "doc/man/man1/ldapsearch.1": [
+   1,
+   0
+  ],
+  "doc/man/man3/ldap_get_option.3": [
+   47,
+   4
+  ],
+  "doc/man/man3/ldap_parse_reference.3": [
+   1,
+   1
+  ],
+  "doc/man/man3/ldap_result.3": [
+   12,
+   0
+  ],
+  "doc/man/man3/ldap_search.3": [
+   20,
+   1
+  ],
+  "doc/man/man5/ldap.conf.5": [
+   4,
+   0
+  ],
+  "doc/man/man5/lloadd.conf.5": [
+   14,
+   2
+  ],
+  "doc/man/man5/slapd-asyncmeta.5": [
+   42,
+   1
+  ],
+  "doc/man/man5/slapd-config.5": [
+   46,
+   9
+  ],
+  "doc/man/man5/slapd-mdb.5": [
+   21,
+   3
+  ],
+  "doc/man/man5/slapd.access.5": [
+   46,
+   16
+  ],
+  "doc/man/man5/slapd.backends.5": [
+   0,
+   13
+  ],
+  "doc/man/man5/slapd.conf.5": [
+   46,
+   11
+  ],
+  "doc/man/man5/slapo-auditlog.5": [
+   12,
+   10
+  ],
+  "doc/man/man5/slapo-constraint.5": [
+   51,
+   8
+  ],
+  "doc/man/man5/slapo-otp.5": [
+   10,
+   0
+  ],
+  "doc/man/man5/slapo-pcache.5": [
+   8,
+   5
+  ],
+  "doc/man/man5/slapo-ppolicy.5": [
+   180,
+   17
+  ],
+  "doc/man/man8/slapadd.8": [
+   9,
+   2
+  ],
+  "include/Makefile.in": [
+   6,
+   1
+  ],
+  "include/ac/crypt.h": [
+   5,
+   4
+  ],
+  "include/ac/socket.h": [
+   4,
+   0
+  ],
+  "include/lber.h": [
+   2,
+   0
+  ],
+  "include/ldap.h": [
+   9,
+   0
+  ],
+  "include/ldap_log.h": [
+   2,
+   0
+  ],
+  "include/ldap_pvt.h": [
+   3,
+   4
+  ],
+  "include/ldap_pvt_thread.h": [
+   3,
+   0
+  ],
+  "include/ldap_rq.h": [
+   4,
+   0
+  ],
+  "include/liblber-config.hin": [
+   26,
+   0
+  ],
+  "include/libldap-config.hin": [
+   53,
+   0
+  ],
+  "include/lutil.h": [
+   3,
+   0
+  ],
+  "include/openldap.h": [
+   7,
+   0
+  ],
+  "include/portable.hin": [
+   6,
+   129
+  ],
+  "libraries/liblber/Makefile.in": [
+   11,
+   4
+  ],
+  "libraries/liblber/dtest.c": [
+   0,
+   9
+  ],
+  "libraries/liblber/etest.c": [
+   0,
+   16
+  ],
+  "libraries/liblber/lber-int.h": [
+   1,
+   0
+  ],
+  "libraries/liblber/lber.map.in": [
+   8,
+   0
+  ],
+  "libraries/libldap/Makefile.in": [
+   13,
+   4
+  ],
+  "libraries/libldap/cyrus.c": [
+   3,
+   0
+  ],
+  "libraries/libldap/dnssrv.c": [
+   59,
+   24
+  ],
+  "libraries/libldap/error.c": [
+   1,
+   0
+  ],
+  "libraries/libldap/filter.c": [
+   30,
+   0
+  ],
+  "libraries/libldap/init.c": [
+   38,
+   16
+  ],
+  "libraries/libldap/ldap-int.h": [
+   31,
+   12
+  ],
+  "libraries/libldap/ldap.map.in": [
+   154,
+   116
+  ],
+  "libraries/libldap/ldap_thr_debug.h": [
+   4,
+   2
+  ],
+  "libraries/libldap/ldifutil.c": [
+   21,
+   18
+  ],
+  "libraries/libldap/open.c": [
+   28,
+   6
+  ],
+  "libraries/libldap/options.c": [
+   12,
+   1
+  ],
+  "libraries/libldap/os-ip.c": [
+   19,
+   5
+  ],
+  "libraries/libldap/os-local.c": [
+   2,
+   2
+  ],
+  "libraries/libldap/print.c": [
+   35,
+   1
+  ],
+  "libraries/libldap/psearchctrl.c": [
+   4,
+   13
+  ],
+  "libraries/libldap/request.c": [
+   79,
+   44
+  ],
+  "libraries/libldap/result.c": [
+   35,
+   15
+  ],
+  "libraries/libldap/rq.c": [
+   19,
+   2
+  ],
+  "libraries/libldap/sort.c": [
+   6,
+   2
+  ],
+  "libraries/libldap/test.c": [
+   1,
+   0
+  ],
+  "libraries/libldap/thr_debug.c": [
+   36,
+   4
+  ],
+  "libraries/libldap/thr_nt.c": [
+   49,
+   12
+  ],
+  "libraries/libldap/thr_posix.c": [
+   6,
+   0
+  ],
+  "libraries/libldap/thr_pth.c": [
+   12,
+   0
+  ],
+  "libraries/libldap/thr_thr.c": [
+   11,
+   1
+  ],
+  "libraries/libldap/tls2.c": [
+   53,
+   3
+  ],
+  "libraries/libldap/tls_g.c": [
+   48,
+   14
+  ],
+  "libraries/libldap/tls_mt.c": [
+   1032,
+   0
+  ],
+  "libraries/libldap/tls_o.c": [
+   222,
+   32
+  ],
+  "libraries/libldap/tpool.c": [
+   16,
+   3
+  ],
+  "libraries/libldap/url.c": [
+   58,
+   1
+  ],
+  "libraries/libldap/urltest.c": [
+   5,
+   1
+  ],
+  "libraries/libldap/util-int.c": [
+   3,
+   1
+  ],
+  "libraries/liblmdb/CHANGES": [
+   22,
+   315
+  ],
+  "libraries/liblmdb/Doxyfile": [
+   2,
+   2
+  ],
+  "libraries/liblmdb/Makefile": [
+   71,
+   12
+  ],
+  "libraries/liblmdb/chacha8.c": [
+   183,
+   0
+  ],
+  "libraries/liblmdb/chacha8.h": [
+   8,
+   0
+  ],
+  "libraries/liblmdb/crypto.c": [
+   85,
+   0
+  ],
+  "libraries/liblmdb/cryptoc.c": [
+   97,
+   0
+  ],
+  "libraries/liblmdb/lmdb.h": [
+   353,
+   27
+  ],
+  "libraries/liblmdb/mdb.c": [
+   3224,
+   808
+  ],
+  "libraries/liblmdb/mdb_copy.1": [
+   27,
+   2
+  ],
+  "libraries/liblmdb/mdb_copy.c": [
+   28,
+   1
+  ],
+  "libraries/liblmdb/mdb_drop.1": [
+   59,
+   0
+  ],
+  "libraries/liblmdb/mdb_drop.c": [
+   159,
+   0
+  ],
+  "libraries/liblmdb/mdb_dump.1": [
+   42,
+   3
+  ],
+  "libraries/liblmdb/mdb_dump.c": [
+   71,
+   23
+  ],
+  "libraries/liblmdb/mdb_load.1": [
+   28,
+   3
+  ],
+  "libraries/liblmdb/mdb_load.c": [
+   89,
+   26
+  ],
+  "libraries/liblmdb/mdb_stat.1": [
+   28,
+   3
+  ],
+  "libraries/liblmdb/mdb_stat.c": [
+   53,
+   35
+  ],
+  "libraries/liblmdb/midl.c": [
+   94,
+   1
+  ],
+  "libraries/liblmdb/midl.h": [
+   25,
+   3
+  ],
+  "libraries/liblmdb/module.c": [
+   99,
+   0
+  ],
+  "libraries/liblmdb/mplay.c": [
+   1,
+   3
+  ],
+  "libraries/liblmdb/mtest.c": [
+   1,
+   0
+  ],
+  "libraries/liblmdb/mtest_enc.c": [
+   190,
+   0
+  ],
+  "libraries/liblmdb/mtest_enc2.c": [
+   190,
+   0
+  ],
+  "libraries/liblmdb/mtest_enc3.c": [
+   225,
+   0
+  ],
+  "libraries/liblmdb/mtest_enc4.c": [
+   95,
+   0
+  ],
+  "libraries/liblmdb/mtest_remap.c": [
+   177,
+   0
+  ],
+  "libraries/liblmdb/tooltag": [
+   5,
+   0
+  ],
+  "libraries/liblmdb/upgrading.doc": [
+   123,
+   0
+  ],
+  "libraries/liblunicode/utbm/utbm.h": [
+   0,
+   3
+  ],
+  "libraries/liblutil/utils.c": [
+   23,
+   0
+  ],
+  "servers/lloadd/backend.c": [
+   33,
+   4
+  ],
+  "servers/lloadd/client.c": [
+   10,
+   9
+  ],
+  "servers/lloadd/config.c": [
+   145,
+   29
+  ],
+  "servers/lloadd/connection.c": [
+   93,
+   24
+  ],
+  "servers/lloadd/daemon.c": [
+   574,
+   584
+  ],
+  "servers/lloadd/init.c": [
+   5,
+   6
+  ],
+  "servers/lloadd/lload.h": [
+   37,
+   12
+  ],
+  "servers/lloadd/main.c": [
+   0,
+   6
+  ],
+  "servers/lloadd/module_init.c": [
+   0,
+   2
+  ],
+  "servers/lloadd/monitor.c": [
+   36,
+   0
+  ],
+  "servers/lloadd/proto-lload.h": [
+   17,
+   4
+  ],
+  "servers/lloadd/upstream.c": [
+   71,
+   7
+  ],
+  "servers/slapd/Makefile.in": [
+   2,
+   2
+  ],
+  "servers/slapd/acl.c": [
+   533,
+   488
+  ],
+  "servers/slapd/aclparse.c": [
+   1379,
+   1156
+  ],
+  "servers/slapd/add.c": [
+   12,
+   1
+  ],
+  "servers/slapd/attr.c": [
+   54,
+   20
+  ],
+  "servers/slapd/back-asyncmeta/Makefile.in": [
+   4,
+   4
+  ],
+  "servers/slapd/back-asyncmeta/add.c": [
+   4,
+   4
+  ],
+  "servers/slapd/back-asyncmeta/back-asyncmeta.h": [
+   49,
+   9
+  ],
+  "servers/slapd/back-asyncmeta/bind.c": [
+   6,
+   6
+  ],
+  "servers/slapd/back-asyncmeta/compare.c": [
+   3,
+   3
+  ],
+  "servers/slapd/back-asyncmeta/config.c": [
+   58,
+   5
+  ],
+  "servers/slapd/back-asyncmeta/conn.c": [
+   92,
+   88
+  ],
+  "servers/slapd/back-asyncmeta/delete.c": [
+   3,
+   3
+  ],
+  "servers/slapd/back-asyncmeta/init.c": [
+   17,
+   9
+  ],
+  "servers/slapd/back-asyncmeta/meta_result.c": [
+   134,
+   31
+  ],
+  "servers/slapd/back-asyncmeta/modify.c": [
+   4,
+   4
+  ],
+  "servers/slapd/back-asyncmeta/modrdn.c": [
+   3,
+   3
+  ],
+  "servers/slapd/back-asyncmeta/monitor.c": [
+   1275,
+   0
+  ],
+  "servers/slapd/back-asyncmeta/search.c": [
+   6,
+   4
+  ],
+  "servers/slapd/back-dnssrv/Makefile.in": [
+   2,
+   2
+  ],
+  "servers/slapd/back-dnssrv/compare.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-dnssrv/referral.c": [
+   56,
+   4
+  ],
+  "servers/slapd/back-dnssrv/search.c": [
+   54,
+   2
+  ],
+  "servers/slapd/back-ldap/Makefile.in": [
+   2,
+   2
+  ],
+  "servers/slapd/back-ldap/add.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-ldap/bind.c": [
+   17,
+   17
+  ],
+  "servers/slapd/back-ldap/chain.c": [
+   6,
+   5
+  ],
+  "servers/slapd/back-ldap/init.c": [
+   5,
+   0
+  ],
+  "servers/slapd/back-ldap/modify.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-ldap/monitor.c": [
+   1,
+   0
+  ],
+  "servers/slapd/back-ldap/search.c": [
+   41,
+   12
+  ],
+  "servers/slapd/back-ldif/ldif.c": [
+   18,
+   103
+  ],
+  "servers/slapd/back-mdb/Makefile.in": [
+   6,
+   3
+  ],
+  "servers/slapd/back-mdb/add.c": [
+   7,
+   7
+  ],
+  "servers/slapd/back-mdb/attr.c": [
+   6,
+   0
+  ],
+  "servers/slapd/back-mdb/back-mdb.h": [
+   9,
+   0
+  ],
+  "servers/slapd/back-mdb/bind.c": [
+   1,
+   2
+  ],
+  "servers/slapd/back-mdb/compare.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-mdb/config.c": [
+   102,
+   8
+  ],
+  "servers/slapd/back-mdb/delete.c": [
+   7,
+   7
+  ],
+  "servers/slapd/back-mdb/filterindex.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-mdb/id2entry.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-mdb/init.c": [
+   44,
+   3
+  ],
+  "servers/slapd/back-mdb/modify.c": [
+   18,
+   18
+  ],
+  "servers/slapd/back-mdb/modrdn.c": [
+   8,
+   8
+  ],
+  "servers/slapd/back-mdb/monitor.c": [
+   22,
+   1
+  ],
+  "servers/slapd/back-mdb/referral.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-mdb/search.c": [
+   14,
+   17
+  ],
+  "servers/slapd/back-meta/Makefile.in": [
+   2,
+   2
+  ],
+  "servers/slapd/back-meta/add.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-meta/bind.c": [
+   0,
+   1
+  ],
+  "servers/slapd/back-meta/map.c": [
+   5,
+   3
+  ],
+  "servers/slapd/back-meta/modify.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-meta/search.c": [
+   5,
+   3
+  ],
+  "servers/slapd/back-monitor/back-monitor.h": [
+   7,
+   0
+  ],
+  "servers/slapd/back-monitor/conn.c": [
+   18,
+   0
+  ],
+  "servers/slapd/back-monitor/init.c": [
+   49,
+   2
+  ],
+  "servers/slapd/back-monitor/listener.c": [
+   46,
+   0
+  ],
+  "servers/slapd/back-monitor/log.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-null/Makefile.in": [
+   2,
+   2
+  ],
+  "servers/slapd/back-null/null.c": [
+   7,
+   7
+  ],
+  "servers/slapd/back-passwd/Makefile.in": [
+   2,
+   2
+  ],
+  "servers/slapd/back-relay/Makefile.in": [
+   2,
+   2
+  ],
+  "servers/slapd/back-sock/Makefile.in": [
+   2,
+   2
+  ],
+  "servers/slapd/back-sock/config.c": [
+   0,
+   4
+  ],
+  "servers/slapd/back-sock/result.c": [
+   10,
+   1
+  ],
+  "servers/slapd/back-wt/Makefile.in": [
+   1,
+   1
+  ],
+  "servers/slapd/back-wt/add.c": [
+   6,
+   6
+  ],
+  "servers/slapd/back-wt/compare.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-wt/config.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-wt/delete.c": [
+   6,
+   6
+  ],
+  "servers/slapd/back-wt/filterindex.c": [
+   1,
+   1
+  ],
+  "servers/slapd/back-wt/modify.c": [
+   21,
+   21
+  ],
+  "servers/slapd/back-wt/modrdn.c": [
+   8,
+   8
+  ],
+  "servers/slapd/back-wt/search.c": [
+   13,
+   16
+  ],
+  "servers/slapd/backend.c": [
+   38,
+   33
+  ],
+  "servers/slapd/backglue.c": [
+   4,
+   4
+  ],
+  "servers/slapd/bconfig.c": [
+   286,
+   94
+  ],
+  "servers/slapd/bind.c": [
+   62,
+   9
+  ],
+  "servers/slapd/compare.c": [
+   3,
+   3
+  ],
+  "servers/slapd/config.c": [
+   41,
+   2
+  ],
+  "servers/slapd/connection.c": [
+   31,
+   6
+  ],
+  "servers/slapd/controls.c": [
+   40,
+   14
+  ],
+  "servers/slapd/daemon.c": [
+   103,
+   75
+  ],
+  "servers/slapd/delete.c": [
+   1,
+   1
+  ],
+  "servers/slapd/filter.c": [
+   6,
+   2
+  ],
+  "servers/slapd/filterentry.c": [
+   1,
+   1
+  ],
+  "servers/slapd/limits.c": [
+   2,
+   2
+  ],
+  "servers/slapd/logging.c": [
+   56,
+   41
+  ],
+  "servers/slapd/main.c": [
+   5,
+   2
+  ],
+  "servers/slapd/modify.c": [
+   44,
+   7
+  ],
+  "servers/slapd/modrdn.c": [
+   1,
+   1
+  ],
+  "servers/slapd/mods.c": [
+   104,
+   5
+  ],
+  "servers/slapd/overlays/Makefile.in": [
+   6,
+   6
+  ],
+  "servers/slapd/overlays/accesslog.c": [
+   264,
+   131
+  ],
+  "servers/slapd/overlays/auditlog.c": [
+   37,
+   6
+  ],
+  "servers/slapd/overlays/constraint.c": [
+   118,
+   99
+  ],
+  "servers/slapd/overlays/dds.c": [
+   7,
+   7
+  ],
+  "servers/slapd/overlays/deref.c": [
+   20,
+   5
+  ],
+  "servers/slapd/overlays/dynlist.c": [
+   26,
+   7
+  ],
+  "servers/slapd/overlays/memberof.c": [
+   10,
+   5
+  ],
+  "servers/slapd/overlays/nestgroup.c": [
+   1,
+   1
+  ],
+  "servers/slapd/overlays/otp.c": [
+   271,
+   75
+  ],
+  "servers/slapd/overlays/pcache.c": [
+   19,
+   18
+  ],
+  "servers/slapd/overlays/ppolicy.c": [
+   1718,
+   152
+  ],
+  "servers/slapd/overlays/refint.c": [
+   14,
+   22
+  ],
+  "servers/slapd/overlays/remoteauth.c": [
+   1,
+   0
+  ],
+  "servers/slapd/overlays/retcode.c": [
+   1,
+   1
+  ],
+  "servers/slapd/overlays/rwmmain.c": [
+   13,
+   4
+  ],
+  "servers/slapd/overlays/rwmmap.c": [
+   5,
+   3
+  ],
+  "servers/slapd/overlays/slapover.txt": [
+   2,
+   2
+  ],
+  "servers/slapd/overlays/sssvlv.c": [
+   124,
+   118
+  ],
+  "servers/slapd/overlays/syncprov.c": [
+   9,
+   8
+  ],
+  "servers/slapd/overlays/translucent.c": [
+   8,
+   7
+  ],
+  "servers/slapd/overlays/unique.c": [
+   103,
+   51
+  ],
+  "servers/slapd/overlays/valsort.c": [
+   1,
+   2
+  ],
+  "servers/slapd/passwd.c": [
+   11,
+   10
+  ],
+  "servers/slapd/proto-slap.h": [
+   50,
+   5
+  ],
+  "servers/slapd/proxyp.c": [
+   3,
+   3
+  ],
+  "servers/slapd/restrictop.c": [
+   509,
+   0
+  ],
+  "servers/slapd/result.c": [
+   11,
+   10
+  ],
+  "servers/slapd/sasl.c": [
+   1,
+   1
+  ],
+  "servers/slapd/saslauthz.c": [
+   0,
+   2
+  ],
+  "servers/slapd/schema/cosine.ldif": [
+   31,
+   34
+  ],
+  "servers/slapd/schema_check.c": [
+   8,
+   11
+  ],
+  "servers/slapd/schema_init.c": [
+   5,
+   6
+  ],
+  "servers/slapd/search.c": [
+   2,
+   2
+  ],
+  "servers/slapd/sets.c": [
+   7,
+   0
+  ],
+  "servers/slapd/slap-config.h": [
+   9,
+   0
+  ],
+  "servers/slapd/slap.h": [
+   162,
+   69
+  ],
+  "servers/slapd/slapadd.c": [
+   19,
+   2
+  ],
+  "servers/slapd/slapcommon.c": [
+   34,
+   3
+  ],
+  "servers/slapd/slapcommon.h": [
+   2,
+   0
+  ],
+  "servers/slapd/slapi/slapi_utils.c": [
+   1,
+   1
+  ],
+  "servers/slapd/slappasswd.c": [
+   6,
+   0
+  ],
+  "servers/slapd/slapschema.c": [
+   1,
+   1
+  ],
+  "servers/slapd/str2filter.c": [
+   5,
+   0
+  ],
+  "servers/slapd/syncrepl.c": [
+   360,
+   48
+  ],
+  "servers/slapd/txn.c": [
+   1,
+   1
+  ],
+  "servers/slapd/value.c": [
+   9,
+   11
+  ],
+  "tests/Makefile.in": [
+   2,
+   17
+  ],
+  "tests/README": [
+   0,
+   3
+  ],
+  "tests/data/acl.out.provider": [
+   2,
+   2
+  ],
+  "tests/data/asyncmeta.1.out": [
+   8,
+   0
+  ],
+  "tests/data/asyncmeta.1closed.out": [
+   4,
+   0
+  ],
+  "tests/data/asyncmeta.1closing.out": [
+   4,
+   0
+  ],
+  "tests/data/asyncmeta.1open.out": [
+   4,
+   0
+  ],
+  "tests/data/asyncmeta.2.out": [
+   8,
+   0
+  ],
+  "tests/data/asyncmeta.allopen.out": [
+   32,
+   0
+  ],
+  "tests/data/asyncmeta.closed.out": [
+   24,
+   0
+  ],
+  "tests/data/constraint/constraint.out": [
+   4,
+   0
+  ],
+  "tests/data/constraint/root.ldif": [
+   4,
+   0
+  ],
+  "tests/data/constraint/tn_fail_01.ldif": [
+   4,
+   0
+  ],
+  "tests/data/constraint/tn_fail_02.ldif": [
+   4,
+   0
+  ],
+  "tests/data/constraint/tn_fail_03.ldif": [
+   4,
+   0
+  ],
+  "tests/data/constraint/tn_ok_01.ldif": [
+   4,
+   0
+  ],
+  "tests/data/constraint/user2.ldif": [
+   10,
+   0
+  ],
+  "tests/data/lloadd-anon.conf": [
+   3,
+   0
+  ],
+  "tests/data/lloadd-empty.conf": [
+   1,
+   1
+  ],
+  "tests/data/lloadd-sasl.conf": [
+   1,
+   1
+  ],
+  "tests/data/lloadd-tls.conf": [
+   1,
+   1
+  ],
+  "tests/data/lloadd.conf": [
+   1,
+   1
+  ],
+  "tests/data/lloadd/monitor.ldif": [
+   34,
+   0
+  ],
+  "tests/data/lloadd/test007-monitor.ldif": [
+   60,
+   0
+  ],
+  "tests/data/otp/test001-out.ldif": [
+   1,
+   1
+  ],
+  "tests/data/ppolicy.ldif": [
+   95,
+   0
+  ],
+  "tests/data/regressions/its10248/its10248": [
+   1,
+   1
+  ],
+  "tests/data/regressions/its10388/its10388": [
+   2,
+   2
+  ],
+  "tests/data/regressions/its4184/its4184": [
+   2,
+   2
+  ],
+  "tests/data/regressions/its4326/its4326": [
+   3,
+   3
+  ],
+  "tests/data/regressions/its4336/its4336": [
+   2,
+   2
+  ],
+  "tests/data/regressions/its4448/its4448": [
+   2,
+   2
+  ],
+  "tests/data/regressions/its6794/its6794": [
+   2,
+   2
+  ],
+  "tests/data/regressions/its7573/its7573": [
+   8,
+   2
+  ],
+  "tests/data/regressions/its8427/its8427": [
+   25,
+   3
+  ],
+  "tests/data/regressions/its8427/its8427-2": [
+   2,
+   2
+  ],
+  "tests/data/regressions/its8444/its8444": [
+   8,
+   2
+  ],
+  "tests/data/regressions/its8521/its8521": [
+   14,
+   2
+  ],
+  "tests/data/regressions/its8616/its8616": [
+   8,
+   2
+  ],
+  "tests/data/regressions/its8663/its8663": [
+   8,
+   2
+  ],
+  "tests/data/regressions/its8667/its8667": [
+   5,
+   0
+  ],
+  "tests/data/regressions/its8721/its8721": [
+   3,
+   3
+  ],
+  "tests/data/regressions/its8752/its8752": [
+   4,
+   7
+  ]
+ },
+ "files": 541,
+ "added_lines": 27734,
+ "removed_lines": 10657,
+ "diff": "diff --git a/ANNOUNCEMENT b/ANNOUNCEMENT\nindex 0de09bc..4f90597 100644\n--- a/ANNOUNCEMENT\n+++ b/ANNOUNCEMENT\n@@ -1,24 +1,19 @@\n-A N N O U N C E M E N T -- OpenLDAP 2.6\n+A N N O U N C E M E N T -- OpenLDAP 2.7\n \n     The OpenLDAP Project is pleased to announce the availability\n-    of OpenLDAP Software 2.6, a suite of the Lightweight Directory\n+    of OpenLDAP Software 2.7, a suite of the Lightweight Directory\n     Access Protocol (v3) servers, clients, utilities, and\n     development tools.\n \n     This release contains the following major enhancements:\n \n         * Slapd(8) enhancements\n-            - Ability to log directly to a file bypassing syslog\n         * Retired backends\n-            - back-ndb\n-        * Deprecated backends\n             - back-sql\n             - back-perl\n+        * Deprecated SSL library integrations\n+            - GnuTLS\n         * lloadd(8) enhancments\n-            - Additional load balancing strategies\n-            - Additional options to improve coherence with certain\n-              controls and extended operations\n-            - Ability to log directly to a file bypassing syslog\n \n     This release includes the following major components:\n \ndiff --git a/CHANGES b/CHANGES\nindex 5bbbede..b452783 100644\n--- a/CHANGES\n+++ b/CHANGES\n@@ -1,477 +1,60 @@\n-OpenLDAP 2.6 Change Log\n-\n-OpenLDAP 2.6.14 Release (2026/08/06)\n-\tAdded libldap support for OpenSSL 4.0 series (ITS#10498)\n-\tFixed lloadd to report errors from bindconf_parse (ITS#10525)\n-\tFixed lloadd incoming message id validation (ITS#10505)\n-\tFixed slapd to report errors from bindconf_parse (ITS#10525)\n-\tFixed slapd-mdb IDL code to optimize the intersection of a list and a range (ITS#10526)\n-\tFixed slapo-constraint count constraint with more than one attribute (ITS#10491)\n-\tFixed slapadd to ignore dynamic attributes in input LDIF (ITS#10501)\n-\tMinor Cleanup\n-\t\tITS#8064\n-\t\tITS#9909\n-\t\tITS#10026\n-\t\tITS#10467\n-\t\tITS#10469\n-\t\tITS#10470\n-\t\tITS#10471\n-\t\tITS#10473\n-\t\tITS#10476\n-\t\tITS#10479\n-\t\tITS#10480\n-\t\tITS#10481\n-\t\tITS#10482\n-\t\tITS#10483\n-\t\tITS#10484\n-\t\tITS#10485\n-\t\tITS#10489\n-\t\tITS#10492\n-\t\tITS#10493\n-\t\tITS#10478\n-\t\tITS#10495\n-\t\tITS#10496\n-\t\tITS#10500\n-\t\tITS#10503\n-\t\tITS#10510\n-\t\tITS#10514\n-\t\tITS#10516\n-\t\tITS#10524\n-\t\tITS#10530\n-\t\tITS#10532\n-\t\tITS#10533\n-\t\tITS#10535\n-\t\tITS#10541\n-\t\tITS#10543\n-\t\tITS#10548\n-\t\tITS#10550\n-\t\tITS#10554\n-\t\tITS#10556\n-\t\tITS#10559\n-\n-OpenLDAP 2.6.13 Release (2026/03/09)\n-\tFixed liblber ber_bvreplace_x potential NULL dereference (ITS#10438)\n-\tFixed libldap heap buffer overflow in parse_whsp (ITS#10430)\n-\tFixed slap(add|modify) to not recreate config frontend (ITS#10414)\n-\tFixed slapd authzPrettyNormal function memory leak (ITS#10446)\n-\tFixed slapd memory leak in get_mra function (ITS#10445)\n-\tFixed slapd memory leak in parseAssert and parseReturnFilter functions (ITS#10450)\n-\tFixed slapd memory leak in parseReadAttrs function (ITS#10449)\n-\tFixed slapd slapd_sasl_mechs race condition (ITS#10443)\n-\tFixed slapd syncrepl to be more efficient with refresh task (ITS#10413)\n-\tFixed slapd unbind/close race condition (ITS#10258)\n-\tFixed slapd-ldap memory leak in ldap_chain_parse_ctrl function (ITS#10447)\n-\tFixed slapd-mdb always initialize pausepoll (ITS#10191)\n-\tFixed slapo-constraint to not propagate request controls to internal ops (ITS#10440)\n-\tFixed slapo-dds minttl incorrectly set in certain scenarios (ITS#10442)\n-\tFixed slapo-memberof to not propagate request controls to internal ops (ITS#10440)\n-\tFixed slapo-nestgroup to not propagate request controls to internal ops (ITS#10440)\n-\tFixed slapo-retcode to not propagate request controls to internal ops (ITS#10440)\n-\tFixed slapo-syncprov to not propagate request controls to internal ops (ITS#10440)\n-\tFixed slapo-syncprov memory leak in syncprov_parseCtrl (ITS#10448)\n-\tFixed slapo-translucent to not propagate request controls to internal ops (ITS#10440)\n-\tContrib\n-\t\tFixed slapo-autogroup to not propagate request controls to internal ops (ITS#10440)\n-\tMinor Cleanup\n-\t\tITS#10427\n-\t\tITS#10425\n-\t\tITS#10451\n-\n-OpenLDAP 2.6.12 Release (2026/01/29)\n-\tFixed libldap to reject empty types in LDIF (ITS#10429)\n-\tFixed libldap to not scroll past nul bytes (ITS#10430)\n-\tFixed libldap to enforce stop when encountering nul-leading line (ITS#10431)\n-\n-OpenLDAP 2.6.11 Release (2026/01/28)\n-\tFixed slapd to use fresh timestamp for lastbind (ITS#10379)\n-\tFixed slapd delta-syncrepl to always use logDB rootdn (ITS#10360)\n-\tFixed slapd reverse lookup of proxied IPv6 addresses (ITS#10387)\n-\tFixed slapd logging buffer overflow (ITS#10410)\n-\tFixed slapd-ldap response when invalid secprops is configured (ITS#10392)\n-\tFixed slapd-mdb error when deleting last child of a branch (ITS#10304)\n-\tFixed slapd-mdb check for pool pause in search (ITS#10191)\n-\tFixed slapo-memberof clash with refint on subtree rename (ITS#10398)\n-\tFixed slapo-syncprov use correct rootDN for accesslog replay (ITS#10385)\n-\tMinor Cleanup\n-\t\tITS#7901\n-\t\tITS#10329\n-\t\tITS#10335\n-\t\tITS#10339\n-\t\tITS#10343\n-\t\tITS#10344\n-\t\tITS#10345\n-\t\tITS#10347\n-\t\tITS#10348\n-\t\tITS#10349\n-\t\tITS#10353\n-\t\tITS#10358\n-\t\tITS#10359\n-\t\tITS#10366\n-\t\tITS#10367\n-\t\tITS#10369\n-\t\tITS#10370\n-\t\tITS#10371\n-\t\tITS#10372\n-\t\tITS#10374\n-\t\tITS#10375\n-\t\tITS#10376\n-\t\tITS#10377\n-\t\tITS#10379\n-\t\tITS#10380\n-\t\tITS#10381\n-\t\tITS#10384\n-\t\tITS#10388\n-\t\tITS#10390\n-\t\tITS#10391\n-\t\tITS#10400\n-\t\tITS#10401\n-\t\tITS#10408\n-\n-OpenLDAP 2.6.10 Release (2025/05/22)\n-\tAdded slapd microsecond timestamp format for local logging (ITS#10140)\n-\tFixed libldap ldap_result behavior with LDAP_MSG_RECEIVED (ITS#10229)\n-\tFixed lloadd handling of starttls critical (ITS#10323)\n-\tFixed slapd syncrepl when used with slapo-rwm (ITS#10290)\n-\tFixed slapd regression with certain searches (ITS#10307)\n-\tFixed slapo-autoca olcAutoCAserverClass object (ITS#10288)\n-\tFixed slapo-pcache caching behaviors (ITS#10270)\n-\tMinor Cleanup\n-\t\tITS#7080\n-\t\tITS#7249\n-\t\tITS#9934\n-\t\tITS#10020\n-\t\tITS#10168\n-\t\tITS#10226\n-\t\tITS#10279\n-\t\tITS#10299\n-\t\tITS#10302\n-\t\tITS#10309\n-\t\tITS#10312\n-\t\tITS#10320\n-\t\tITS#10325\n-\t\tITS#10327\n-\t\tITS#10328\n-\t\tITS#10331\n-\t\tITS#10336\n-\n-OpenLDAP 2.6.9 Release (2024/11/26)\n-\tFixed libldap TLS connection timeout handling (ITS#8047)\n-\tFixed libldap GnuTLS incompatible pointer type (ITS#10253)\n-\tFixed libldap OpenSSL set_ciphersuite error handling (ITS#10223)\n-\tFixed libldap to check for OpenSSL EVP_Digest* failure (ITS#10224)\n-\tFixed slapd cn=config disallowed modification of cn=schema (ITS#10256)\n-\tFixed slapd syncrepl assert during refresh at shutdown (ITS#10232)\n-\tFixed slapd syncrepl retry state during refreshDone (ITS#10234)\n-\tFixed slapd-ldap use of multi-precision add for op counters (ITS#10237)\n-\tFixed slapd-mdb idl intersection (ITS#10233)\n-\tFixed slapd-wt idl intersection (ITS#10233)\n-\tFixed slapo-memberof to omit dynamic values (ITS#10230)\n-\tFixed slapo-nestgroup leak in nestgroup_memberFilter (ITS#10249)\n-\tFixed slapo-translucent regression with subordinate databases (ITS#10248)\n-\tFixed slapo-translucent regression when requesting attributes (ITS#10272)\n-\tFixed slappw-argon2 defaults to be more secure (ITS#9827)\n-\tMinor Cleanup\n-\t\tITS#10155\n-\t\tITS#10218\n-\t\tITS#10219\n-\t\tITS#10227\n-\t\tITS#10231\n-\t\tITS#10235\n-\t\tITS#10263\n-\t\tITS#10264\n-\n-OpenLDAP 2.6.8 Release (2024/05/21)\n-\tFixed libldap exit handling with OpenSSL3 again (ITS#9952)\n-\tFixed libldap OpenSSL channel binding digest (ITS#10216)\n-\tFixed slapd handling of large uid/gids peercred auth (ITS#10211)\n-\tFixed slapd-asyncmeta/meta target structure allocations (ITS#10197)\n-\tFixed slapd-meta with dynlist (ITS#10164)\n-\tFixed slapd-meta binds when proxying internal op (ITS#10165)\n-\tAdded slapo-nestgroup overlay (ITS#10161)\n-\tAdded slapo-memberof 'addcheck' option (ITS#10167)\n-\tFixed slapo-accesslog startup initialization (ITS#10170)\n-\tFixed slapo-constraint double free on invalid attr (ITS#10204)\n-\tFixed slapo-dynlist with abandoned operations (ITS#10044)\n-\tBuild\n-\t\tFixed build with gcc14.x (ITS#10166)\n-\t\tFixed back-perl with clang15 (ITS#10177)\n-\t\tFixed to reduce systemd dependencies (ITS#10214)\n+OpenLDAP 2.7 Change Log\n+\n+OpenLDAP 2.7.2 Release (2026/10/21)\n+\tAdded slapd support for comments with ACLS (ITS#5500,ITS#10619)\n+\tAdded slapd-config option to throttle when qtime exceeds threshold (ITS#10617)\n+\tAdded slapo-nssov option to forward updates (ITS#8149)\n+\tFixed libldap with deeply nested URL filters (ITS#10585)\n+\tFixed slapd GnuTLS client-cert verification handling (ITS#10616)\n+\tFixed slapo-accesslog handling of per-op info state (ITS#10597)\n+\tFixed slapo-sssvlv control parsing (ITS#10590)\n \tContrib\n-\t\tAdded slapo-alias contrib module (ITS#10104, ITS#10182)\n-\t\tFixed slapo-autogroup to work with slapo-dynlist (ITS#10185)\n-\t\tFixed smbk5pwd implicit function declaration (ITS#10206)\n-\tDocumentation\n-\t\tFixed slapo-memberof exattr requirements (ITS#7400)\n-\t\tFixed slapo-memberof is no longer deprecated (ITS#7400)\n-\tMinor Cleanup\n-\t\tITS#9921\n-\t\tITS#10103\n-\t\tITS#10171\n-\t\tITS#10172\n-\t\tITS#10173\n-\t\tITS#10179\n-\t\tITS#10183\n-\t\tITS#10186\n-\t\tITS#10188\n-\t\tITS#10193\n-\t\tITS#10209\n-\n-OpenLDAP 2.6.7 Release (2024/01/29)\n-\tAdded slapo-dynlist option to disable filter support (ITS#10025)\n-\tFixed liblber missing newline on long msg (ITS#10105)\n-\tFixed libldap exit handling with OpenSSL3 (ITS#9952)\n-\tFixed libldap with TLS and multiple ldap URIs (ITS#10101)\n-\tFixed libldap OpenSSL cipher suite handling (ITS#10094)\n-\tFixed libldap OpenSSL 3.0 and Diffie-Hellman param files (ITS#10124)\n-\tFixed libldap timestamps on Windows (ITS#10100)\n-\tFixed lloadd to work when resolv.conf is missing (ITS#10070)\n-\tFixed lloadd handling of closing connection (ITS#10083)\n-\tFixed lloadd tiers to be correctly linked on startup (ITS#10142)\n-\tFixed slapd to honour disclose in matchedDN handling (ITS#10139)\n-\tFixed slapd handling of regex testing in ACLs (ITS#10089)\n-\tFixed slapd sync replication with glued database (ITS#10080)\n-\tFixed slapd local logging on Windows (ITS#10092)\n-\tFixed slapd-asyncmeta when remote suffix is empty (ITS#10076)\n-\tFixed slapo-dynlist so it can't be global (ITS#10091)\n-\tBuild\n-\t\tFixed lloadd type mismatches (ITS#10074)\n-\t\tFixed builds for Windows (ITS#10117)\n-\t\tFixed build with clang16 (ITS#10123)\n+\t\tFixed slappw-sha2 pointer aliasing (ITS#10611)\n+\t\tFixed denyop rejection handling (ITS#10635)\n+\tMinor Cleanup\n+\t\tITS#8617\n+\t\tITS#8884\n+\t\tITS#10455\n+\t\tITS#10581\n+\t\tITS#10573\n+\t\tITS#10586\n+\t\tITS#10587\n+\t\tITS#10588\n+\t\tITS#10589\n+\t\tITS#10592\n+\t\tITS#10593\n+\t\tITS#10594\n+\t\tITS#10595\n+\t\tITS#10596\n+\t\tITS#10599\n+\t\tITS#10600\n+\t\tITS#10602\n+\t\tITS#10603\n+\t\tITS#10606\n+\t\tITS#10607\n+\t\tITS#10608\n+\t\tITS#10609\n+\t\tITS#10610\n+\t\tITS#10612\n+\t\tITS#10620\n+\t\tITS#10621\n+\n+OpenLDAP 2.7.1 Release (2026/09/08)\n+\tFixed libldap BER leak on notice of disconnection (ITS#10584)\n+\tFixed libldap request leak on malformed BER response (ITS#10577)\n+\tFixed libldap error stack handling with OpenSSL < 4.0 (ITS#10578)\n+\tFixed lload non-blocking BIO handling in SSL renegotiations (ITS#10579)\n+\tFixed slapo-ppolicy handling of old passwords (ITS#10565)\n \tDocumentation\n-\t\tFixed slapo-homedir(5) attribute name for olcHomedirArchivePath (ITS#10057)\n+\t\tslapo-pcache added note about referral chasing (ITS#10560)\n \tMinor Cleanup\n-\t\tITS#10059\n-\t\tITS#10068\n-\t\tITS#10098\n-\t\tITS#10109\n-\t\tITS#10110\n-\t\tITS#10129\n-\t\tITS#10130\n-\t\tITS#10135\n-\t\tITS#10143\n-\t\tITS#10144\n-\t\tITS#10145\n-\t\tITS#10153\n-\n-OpenLDAP 2.6.6 Release (2023/07/31)\n-\tFixed slapd cn=config incorrect handling of paused (ITS#10045)\n-\tFixed slapd-meta to account for MOD ops being optional (ITS#10067)\n-\tFixed slapd-asyncmeta to account for MOD ops being optional (ITS#10067)\n-\n-OpenLDAP 2.6.5 Release (2023/07/10)\n-\tFixed libldap handling of TCP KEEPALIVE options (ITS#10015)\n-\tFixed libldap with async connections (ITS#10023)\n-\tFixed libldap openssl TLSv1.3 cipher suite handling (ITS#10035)\n-\tFixed slapd callback handling with overlays that do extended operations (ITS#9990)\n-\tFixed slapd conversion of pcache configurations (ITS#10031)\n-\tFixed slapd cn=config modification handling with abandon (ITS#10045)\n-\tFixed slapd-mdb online indexer termination and cleanup (ITS#9993)\n-\tFixed slapd-mdb online indexer when interrupted (ITS#10047)\n-\tFixed slapd-monitor connection cleanup (ITS#10042)\n-\tFixed slapo-constraint handling of push replication (ITS#9953)\n-\tFixed slapo-dynlist filter evaluation efficiency (ITS#10041)\n-\tFixed slapo-pcache handling of invalid schema (ITS#10032)\n-\tFixed slapo-ppolicy handling of push replication (ITS#9953)\n-\tFixed slapo-ppolicy handling of pwdMinDelay (ITS#10028)\n-\tFixed slapo-syncprov abandon handling (ITS#10016)\n-\tFixed slapo-translucent handling of invalid schema (ITS#10032)\n-\tFixed slapo-unique handling of push replication (ITS#9953)\n-\tFixed slapo-variant to improve regex handling (ITS#10048)\n-\tBuild Environment\n-\t\tFixed compatibility with stricter C99 compilers (ITS#10011)\n-\t\tKeep .pc files during make clean (ITS#9989)\n-\tContrib\n-\t\tFixed slapo-variant handling of push replication (ITS#9953)\n-\tMinor Cleanup\n-\t\tITS#9855\n-\t\tITS#9995\n-\t\tITS#9996\n-\t\tITS#9997\n-\t\tITS#9998\n-\t\tITS#9999\n-\t\tITS#10000\n-\t\tITS#10003\n-\t\tITS#10004\n-\t\tITS#10033\n-\t\tITS#10037\n-\t\tITS#10039\n-\t\tITS#10046\n-\t\tITS#10063\n-\n-OpenLDAP 2.6.4 Release (2023/02/08)\n-\tFixed client tools to remove 'h' and 'p' options (ITS#9917,ITS#8618)\n-\tFixed ldapsearch memory leak with paged results (ITS#9860)\n-\tFixed libldap ldif_open_urlto check for failure (ITS#9904)\n-\tFixed libldap ldap_url_parsehosts check for failure (ITS#9904)\n-\tFixed liblunicode UTF8bvnormalize buffer size (ITS#9955)\n-\tFixed lloadd memory leaks (ITS#9907)\n-\tFixed lloadd shutdown code to protect memory correctly (ITS#9913)\n-\tFixed lloadd race in epoch.c (ITS#9947)\n-\tFixed lloadd potential deadlock with cn=monitor (ITS#9951)\n-\tFixed lloadd to keep listener base around when not active (ITS#9984)\n-\tFixed lloadd object reclamation sequencing (ITS#9983)\n-\tFixed slapd memory leak with olcAuthIDRewrite (ITS#6035)\n-\tFixed slapd free of redundant cmdline option (ITS#9912)\n-\tFixed slapd transactions extended operations cleanup after write (ITS#9892)\n-\tFixed slapd deadlock with replicated cn=config (ITS#9930,ITS#8102)\n-\tFixed slapd connection close logic (ITS#9991)\n-\tFixed slapd bconfig locking of cn=config entries (ITS#9045)\n-\tFixed slapd-mdb max number of index databases to 256 (ITS#9895)\n-\tFixed slapd-mdb to always release entries from ADD operations (ITS#9942)\n-\tFixed slapd-mdb to fully init empty DN in tool_entry_get (ITS#9940)\n-\tFixed slapd-monitor memory leaks with lloadd (ITS#9906)\n-\tFixed slapd-monitor to free remembered cookies (ITS#9339)\n-\tFixed slapo-accesslog reqStart ordering matching rule (ITS#9880)\n-\tFixed slapo-deref memory leak (ITS#9924)\n-\tFixed slapo-dynlist to ignore irrelevant objectClasses (ITS#9897)\n-\tFixed slapo-dynlist to avoid unnecessary searches (ITS#9929)\n-\tFixed slapo-dynlist to mark internal searches as such (ITS#9960)\n-\tFixed slapo-pcache crash in consistency_check (ITS#9966)\n-\tFixed slapo-remoteauth memory leaks (ITS#9438)\n-\tFixed slapo-rwm memory leaks (ITS#9817)\n-\tBuild Environment\n-\t\tFixed ancient DOS related ifdef checks (ITS#9925)\n-\t\tFixed build process to not use gmake specific features (ITS#9894)\n-\t\tFixed source tree to remove symlinks (ITS#9926)\n-\t\tFixed slapo-otp testdir creation (ITS#9437)\n-\t\tFixed slapd-tester memory leak (ITS#9908)\n-\t\tFixed usage of non-standard C syntax (ITS#9898, ITS#9899, ITS#9901)\n-\t\tFixed usage of bashism (ITS#9900)\n-\t\tFixed test suite portability (ITS#9931)\n-\tDocumentation\n-\t\tFixed ldap_bind(3) to document ber_bvfree in ldap_sasl_bind (ITS#9976)\n-\t\tFixed slapo-asyncmeta(5) to clarify scheduling for target connections (ITS#9941)\n-\t\tFixed slapo-dynlist(5) to clarify configuration settings (ITS#9957)\n-\t\tFixed slapo-unique(5) to clarify when quoting should be used (ITS#9915)\n-\tMinor cleanup\n-\t\tITS#9935\n-\t\tITS#9336\n-\t\tITS#9337\n-\t\tITS#9985\n-\n-OpenLDAP 2.6.3 Release (2022/07/14)\n-\tFixed libldap to check for NULL ld (ITS#9157)\n-\tFixed libldap memory leaks (ITS#9876)\n-\tFixed lloadd to correctly tag Notice of Disconnection (ITS#9856)\n-\tFixed slapd kqueue support (ITS#9847)\n-\tFixed slapd delta-sync DN leak on ADD ops (ITS#9866)\n-\tFixed slapd replication with back-glue (ITS#9868)\n-\tFixed slapd lastbind replication with chaining (ITS#9863)\n-\tFixed slapd-ldap to correctly set authzid (ITS#9863)\n-\tFixed slapd-mdb to check for stale readers on MDB_READERS_FULL (ITS#7165)\n-\tFixed slapd-mdb indexer task with replicated config (ITS#9858)\n-\tFixed slapo-accesslog onetime memory leak (ITS#9864)\n-\tFixed slapo-ppolicy interaction with slapo-rwm (ITS#9871)\n-\tFixed slapo-rwm to handle escaping special characters (ITS#9817)\n-\tFixed slapo-syncprov memory leaks (ITS#9867)\n-\tFixed slapo-syncprov fallback in delta-sync mode (ITS#9823)\n-\tFixed slapo-unique to not release NULL entry (ITS#8245)\n-\tBuild Environment\n-\t\tAdded slapd-watcher -c contextDN option (ITS#9865)\n-\t\tFixed tests to use SCRAM-SHA-256 instead of DIGEST-MD5 (ITS#10208)\n-\t\tFixed librewrite declaration of calloc (ITS#9841)\n-\t\tFixed parallel builds (ITS#9840)\n-\t\tFixed test020 to skip back-wt (ITS#9859)\n-\t\tFixed slapd-watcher SID handling with single URI (ITS#9850)\n-\t\tFixed test043 with workaround for ITS#9878\n-\tContrib\n-\t\tAdded slapo-emptyds contrib module (ITS#8882)\n-\t\tAdded slapo-ciboolean contrib module (ITS#9855)\n-\t\tFixed slapo-autogroup backwards compat (ITS#9020)\n-\t\tUpdate ppm module to the 2.2 release (ITS#9846)\n-\tDocumentation\n-\t\tFixed ldap_get_option(3) to clarify ldap_get/set_option restrictions (ITS#9824)\n-\t\tFixed slapd-ldap(5),slapd-meta(5) missing bold tag on authz parameter (ITS#9872)\n-\n-OpenLDAP 2.6.2 Release (2022/05/04)\n-\tAdded libldap support for OpenSSL 3.0 (ITS#9436)\n-\tAdded slapd support for OpenSSL 3.0 (ITS#9436)\n-\tFixed ldapdelete to prune LDAP subentries (ITS#9737)\n-\tFixed libldap to drop connection when non-LDAP data is received (ITS#9803)\n-\tFixed libldap to allow newlines at end of included file (ITS#9811)\n-\tFixed slapd slaptest conversion of olcLastBind (ITS#9808)\n-\tFixed slapd to correctly init global_host earlier (ITS#9787)\n-\tFixed slapd bconfig locking for cn=config replication (ITS#9584)\n-\tFixed slapd usage of thread local counters (ITS#9789)\n-\tFixed slapd to clear runqueue task correctly (ITS#9785)\n-\tFixed slapd idletimeout handling (ITS#9820)\n-\tFixed slapd syncrepl handling of new sessions (ITS#9584)\n-\tFixed slapd to clear connections on bind (ITS#9799)\n-\tFixed slapd to correctly advance connections index (ITS#9831)\n-\tFixed slapd syncrepl ODSEE replication of unknown attr (ITS#9801)\n-\tFixed slapd-asyncmeta memory leak in keepalive setting (ITS#9802)\n-\tFixed slapd-ldap memory leak in keepalive setting (ITS#9802)\n-\tFixed slapd-meta SEGV on config rewrite (ITS#9802)\n-\tFixed slapd-meta ordering on config rewrite (ITS#9802)\n-\tFixed slapd-meta memory leak in keepalive setting (ITS#9802)\n-\tFixed slapd-monitor SEGV on shutdown (ITS#9809)\n-\tFixed slapd-monitor crash when hitting sizelimit (ITS#9832)\n-\tFixed slapd-sql to properly escape filter value (ITS#9815)\n-\tAdded slapo-autoca support for OpenSSL 3.0 (ITS#9436)\n-\tAdded slapo-otp support for OpenSSL 3.0 (ITS#9436)\n-\tFixed slapo-dynlist dynamic group regression (ITS#9825)\n-\tFixed slapo-pcache SEGV on shutdown (ITS#9809)\n-\tFixed slapo-ppolicy operation handling to be consistent (ITS#9794)\n-\tFixed slapo-translucent to correctly duplicate substring filters (ITS#9818)\n-\tBuild Environment\n-\t\tAdd ability to override default compile time paths (ITS#9675)\n-\t\tFix compilation with certain versions of gcc (ITS#9790)\n-\t\tFix compilation with openssl exclusions (ITS#9791)\n-\t\tFix warnings from make jobserver (ITS#9788)\n-\tContrib\n-\t\tUpdate ppm module to the 2.1 release (ITS#9814)\n-\tDocumentation\n-\t\tadmin26 Document new lloadd features (ITS#9780)\n-\t\tFixed slapd.conf(5)/slapd-config(5) syncrepl sizelimit/timelimit documentation (ITS#9804)\n-\t\tFixed slapd-sock(5) to clarify \"sockresps result\" behavior (ITS#8255)\n-\n-OpenLDAP 2.6.1 Release (2022/01/20)\n-\tFixed libldap to init client socket port (ITS#9743)\n-\tFixed libldap with referrals (ITS#9781)\n-\tAdded slapd config keyword for logfile format (ITS#9745)\n-\tFixed slapd to allow objectClass edits with no net change (ITS#9772)\n-\tFixed slapd configtable population (ITS#9576)\n-\tFixed slapd to only set loglevel in server mode (ITS#9715)\n-\tFixed slapd logfile-rotate use of uninitialized variable (ITS#9730)\n-\tFixed slapd passwd scheme handling with slapd.conf (ITS#9750)\n-\tFixed slapd postread support for modrdn (ITS#7080)\n-\tFixed slapd syncrepl recreation of deleted entries (ITS#9282)\n-\tFixed slapd syncrepl replication with ODSEE (ITS#9707)\n-\tFixed slapd syncrepl to properly replicate glue entries (ITS#9647)\n-\tFixed slapd syncrepl to reject REFRESH for precise resync (ITS#9742)\n-\tFixed slapd syncrepl to avoid busy loop during refresh (ITS#9584)\n-\tFixed slapd syncrepl when X-ORDERED is specified (ITS#9761)\n-\tFixed slapd syncrepl to better handle out of order delete ops (ITS#9751)\n-\tFixed slapd syncrepl to correctly close connections when config is deleted (ITS#9776)\n-\tFixed slapd-mdb to update indices correctly on replace ops (ITS#9753)\n-\tFixed slapd-wt to set correct flags (ITS#9760)\n-\tFixed slapo-accesslog to fix assertion due to deprecated code (ITS#9738)\n-\tFixed slapo-accesslog to fix inconsistently normalized minCSN (ITS#9752)\n-\tFixed slapo-accesslog delete handling of multi-valued config attrs (ITS#9493)\n-\tFixed slapo-autogroup to maintain values in insertion order (ITS#9766)\n-\tFixed slapo-constraint to maintain values in insertion order (ITS#9770)\n-\tFixed slapo-dyngroup to maintain values in insertion order (ITS#9762)\n-\tFixed slapo-dynlist compare operation for static groups (ITS#9747)\n-\tFixed slapo-dynlist static group filter with multiple members (ITS#9779)\n-\tFixed slapo-ppolicy when not built modularly (ITS#9733)\n-\tFixed slapo-refint to maintain values in insertion order (ITS#9763)\n-\tFixed slapo-retcode to honor requested insert position (ITS#9759)\n-\tFixed slapo-sock cn=config support (ITS#9758)\n-\tFixed slapo-syncprov memory leak (ITS#8039)\n-\tFixed slapo-syncprov to generate a more accurate accesslog query (ITS#9756)\n-\tFixed slapo-syncprov to allow empty DB to host persistent syncrepl connections (ITS#9691)\n-\tFixed slapo-syncprov to consider all deletes for sycnInfo messages (ITS#5972)\n-\tFixed slapo-translucent to warn on invalid config (ITS#9768)\n-\tFixed slapo-unique to warn on invalid config (ITS#9767)\n-\tFixed slapo-valsort to maintain values in insertion order (ITS#9764)\n-\tBuild Environment\n-\t\tFix test022 to preserve DELAY search output (ITS#9718)\n-\t\tFix slapd-watcher to allow startup when servers are down (ITS#9727)\n-\tContrib\n-\t\tFixed slapo-lastbind to work with 2.6 lastbind-precision configuration (ITS#9725)\n-\tDocumentation\n-\t\tFixed slapd.conf(5)/slapd-config(5) documentation on lastbind-precision (ITS#9728)\n-\t\tFixed slapo-accesslog(5) to clarify logoldattr usage (ITS#9749)\n+\t\tITS#10561\n+\t\tITS#10564\n+\t\tITS#10566\n+\t\tITS#10568\n+\t\tITS#10574\n+\t\tITS#10576\n+\t\tITS#10582\n \n-OpenLDAP 2.6.0 Release (2021/10/25)\n+OpenLDAP 2.7.0 Release (2026/08/06)\n \tInitial release for \"general use\".\ndiff --git a/README b/README\nindex f7ffbb9..4cd0bee 100644\n--- a/README\n+++ b/README\n@@ -1,80 +1,29 @@\n-OpenLDAP 2.6 README\n-    For a description of what this distribution contains, see the\n-    ANNOUNCEMENT file in this directory.  For a description of\n-    changes from previous releases, see the CHANGES file in this\n-    directory.\n-\n-    This is 2.6 release, it includes significant changes from prior\n-    releases.\n-\n-REQUIRED SOFTWARE\n-    Building OpenLDAP Software requires a number of software packages\n-    to be preinstalled.  Additional information regarding prerequisite\n-    software can be found in the OpenLDAP Administrator's Guide.\n-\n-    Base system (libraries and tools):\n-        Standard C compiler (required)\n-        Cyrus SASL 2.1.27+ (recommended)\n-        OpenSSL 1.1.1+ (recommended)\n-        libevent 2.1.8+ (recommended)\n-        libargon2 or libsodium (recommended)\n-        Reentrant POSIX REGEX software (required)\n-\n-    SLAPD:\n-        The ARGON2 password hashing module requires either libargon2\n-        or libsodium\n-    LLOADD:\n-        The LLOADD daemon or integrated slapd module requires\n-        libevent 2.1.8 or later.\n-\n-    CLIENTS/CONTRIB ware:\n-        Depends on package.  See per package README.\n-\n-\n-MAKING AND INSTALLING THE DISTRIBUTION\n-    Please see the INSTALL file for basic instructions.  More\n-    detailed instructions can be found in the OpenLDAP Administrator's\n-    Guide (see DOCUMENTATION section).\n-\n-\n-DOCUMENTATION\n-    The OpenLDAP Administrator's Guide is available in the\n-    guide.html file in the doc/guide/admin directory.  The\n-    guide and a number of other documents are available at\n-    <http://www.openldap.org/doc/admin/guide.html>.\n-\n-    The distribution also includes manual pages for most programs\n-    and library APIs.  See ldap(3) for details.\n-\n-    The OpenLDAP website is available and contains the latest LDAP\n-    news, releases announcements, pointers to other LDAP resources,\n-    etc..  It is located at <http://www.OpenLDAP.org/>.\n-\n-\n-SUPPORT / FEEDBACK / PROBLEM REPORTS / DISCUSSIONS\n-    OpenLDAP Software is user supported.  If you have problems, please\n-    review the OpenLDAP FAQ <http://www.openldap.org/faq/> and\n-    archives of the OpenLDAP-software and OpenLDAP-bugs mailing lists\n-    <http://www.openldap.org/lists/>.  If you cannot find the answer,\n-    please enquire on the OpenLDAP-software list.\n-\n-    Issues, such as bug reports, should be reported using our\n-    Issue Tracking System <http://www.OpenLDAP.org/its/>.  Do not\n-    use this system for software enquiries.  Please direct these\n-    to an appropriate mailing list.\n-\n-\n-CONTRIBUTING\n-    See <http://www.openldap.org/devel/contributing.html> for\n-    information regarding how to contribute code or documentation\n-    to the OpenLDAP Project for inclusion in OpenLDAP Software.\n-    While you are encouraged to coordinate and discuss the development\n-    activities on the <openldap-devel@openldap.org> mailing list\n-    prior to submission, it is noted that contributions must be\n-    submitted using the Issue Tracking System\n-    <http://www.openldap.org/its/> to be considered.\n+OpenLDAP Devel README\n+\tThis software was obtained from a development branch of the\n+\tOpenLDAP Software Repository.  This copy is likely already\n+\tnot current, the development branch changes frequently.  These\n+\tchanges include code implementing experimental features and\n+\tunproven bug fixes.  Please do NOT redistribute copies of the\n+\tdevelopment branch.\n+\n+\tThe OpenLDAP Developer's FAQ is available at:\n+\t\t<http://www.openldap.org/faq/index.cgi?file=4>\n+\n+\tClient developers seeking a suitable development platform\n+\tshould use \"release\" or \"stable\" versions.\n+\t\t<http://www.openldap.org/software/>\n+\n+Contributing\n+\tSee <http://www.openldap.org/devel/contributing.html> for how to\n+\tcontribute code or documentation to OpenLDAP.  Use the Issue Tracking\n+\tSystem <http://www.openldap.org/its/> to submit contributions.\n+\tWhile you are encouraged to coordinate and discuss the development\n+\tactivities on the openldap-devel@openldap.org mailing list prior\n+\tto submission, it is noted that contributions must be submitted\n+\tusing the Issue Tracking System to be considered.\n \n ---\n+$OpenLDAP$\n \n This work is part of OpenLDAP Software <http://www.openldap.org/>.\n \ndiff --git a/build/lib-shared.mk b/build/lib-shared.mk\nindex c8bbe2c..7292389 100644\n--- a/build/lib-shared.mk\n+++ b/build/lib-shared.mk\n@@ -23,7 +23,7 @@ MKDEPFLAG = -l\n .c.lo:\n \t$(LTCOMPILE_LIB) $<\n \n-$(LIBRARY): version.lo\n+$(LIBRARY): version.lo $(SYMBOL_VERSION_SCRIPT)\n \t$(LTLINK_LIB) -o $@ $(OBJS) version.lo $(LINK_LIBS)\n \n Makefile: $(top_srcdir)/build/lib-shared.mk\ndiff --git a/build/lib.mk b/build/lib.mk\nindex c0f9414..418fa3a 100644\n--- a/build/lib.mk\n+++ b/build/lib.mk\n@@ -40,7 +40,7 @@ lint5: lint5-local FORCE\n clean-common: \tFORCE\n \t$(RM) $(LIBRARY) ../$(LIBRARY) $(XLIBRARY) \\\n \t\t$(PROGRAMS) $(XPROGRAMS) $(XSRCS) $(XXSRCS) \\\n-\t\t*.o *.lo a.out *.exe core version.c .libs/*\n+\t\t*.o *.lo a.out *.exe core version.c .libs/* *.map\n \n depend-common: FORCE\n \t$(MKDEP) $(DEFS) $(DEFINES) $(SRCS) $(XXSRCS)\ndiff --git a/build/mkversion b/build/mkversion\nindex 8d3e977..7a1a208 100755\n--- a/build/mkversion\n+++ b/build/mkversion\n@@ -72,11 +72,13 @@ cat << __EOF__\n  * <http://www.OpenLDAP.org/license.html>.\n  */\n \n-static const char copyright[] =\n+#include <ldap_cdefs.h>\n+\n+static const char copyright[] LDAP_GCCATTR((unused)) =\n \"Copyright 1998-2026 The OpenLDAP Foundation.  All rights reserved.\\n\"\n \"COPYING RESTRICTIONS APPLY\\n\";\n \n-$static $const char $SYMBOL[] =\n+$static $const char $SYMBOL[] LDAP_GCCATTR((unused)) =\n \"@(#) \\$$PACKAGE: $APPLICATION $VERSION (\" __DATE__ \" \" __TIME__ \") \\$\\n\"\n \"\\t$WHOWHERE\\n\";\n \ndiff --git a/build/openldap.m4 b/build/openldap.m4\nindex f993971..34ecf26 100644\n--- a/build/openldap.m4\n+++ b/build/openldap.m4\n@@ -40,6 +40,21 @@ dnl AC_MSG_RESULT([OpenLDAP -enable-$1 $ol_enable_$1])\n \tpopdef([ol_DefVal])\n # end --enable-$1\n ])dnl\n+AC_DEFUN([OL_ARG_ENABLE_BK], [\n+\tBackends=\"$Backends $1\"\n+\tBk_help_$1=\"$2\"\n+\tOL_ARG_ENABLE($1, [AS_HELP_STRING([--enable-$1], [enable $2])], $3, $4, $5)\n+])dnl\n+AC_DEFUN([OL_ARG_ENABLE_OV], [\n+\tOverlays=\"$Overlays $1\"\n+\tOv_help_$1=\"$2\"\n+\tOL_ARG_ENABLE($1, [AS_HELP_STRING([--enable-$1], [$2])], $3, $4, $5)\n+])dnl\n+AC_DEFUN([OL_ARG_ENABLE_PW], [\n+\tPwmods=\"$Pwmods $1\"\n+\tPw_help_$1=\"$2\"\n+\tOL_ARG_ENABLE($1, [AS_HELP_STRING([--enable-$1], [$2])], $3, $4, $5)\n+])dnl\n dnl\n dnl --------------------------------------------------------------------\n dnl Restricted form of AC_ARG_WITH that limits user options\ndiff --git a/build/top.mk b/build/top.mk\nindex 2dacf61..58cfc41 100644\n--- a/build/top.mk\n+++ b/build/top.mk\n@@ -200,13 +200,8 @@ SECURITY_LIBS = $(SASL_LIBS) $(TLS_LIBS) $(AUTH_LIBS)\n MODULES_CPPFLAGS = @SLAPD_MODULES_CPPFLAGS@\n MODULES_LDFLAGS = @SLAPD_MODULES_LDFLAGS@\n MODULES_LIBS = @MODULES_LIBS@\n-SLAPD_PERL_LDFLAGS = @SLAPD_PERL_LDFLAGS@\n \n-SLAPD_SQL_LDFLAGS = @SLAPD_SQL_LDFLAGS@\n-SLAPD_SQL_INCLUDES = @SLAPD_SQL_INCLUDES@\n-SLAPD_SQL_LIBS = @SLAPD_SQL_LIBS@\n-\n-SLAPD_LIBS = @SLAPD_LIBS@ @SLAPD_PERL_LDFLAGS@ @SLAPD_SQL_LDFLAGS@ @SLAPD_SQL_LIBS@ @SLAPD_SLP_LIBS@ @SLAPD_GMP_LIBS@\n+SLAPD_LIBS = @SLAPD_LIBS@ @SLAPD_SLP_LIBS@ @SLAPD_GMP_LIBS@\n LLOADD_LIBS = @BALANCER_LIBS@ $(LEVENT_LIBS)\n \n # Our Defaults\ndiff --git a/build/version.var b/build/version.var\nindex 7532e12..fc9f0c8 100644\n--- a/build/version.var\n+++ b/build/version.var\n@@ -14,10 +14,10 @@\n ## <http://www.OpenLDAP.org/license.html>.\n ol_package=OpenLDAP\n ol_major=2\n-ol_minor=6\n-ol_patch=14\n-ol_api_inc=20614\n+ol_minor=7\n+ol_patch=2\n+ol_api_inc=20702\n ol_api_current=2\n-ol_api_revision=200\n+ol_api_revision=201\n ol_api_age=0\n-ol_release_date=\"2026/08/06\"\n+ol_release_date=\"2026/10/21\"\ndiff --git a/clients/tools/common.c b/clients/tools/common.c\nindex 5717862..e52b512 100644\n--- a/clients/tools/common.c\n+++ b/clients/tools/common.c\n@@ -70,7 +70,7 @@ ber_len_t\tldif_wrap = 0;\n char\t\t*prog = NULL;\n \n /* connection */\n-char\t\t*ldapuri = NULL;\n+char\t\t*ldapuri = NULL, *texturi;\n int\t\tuse_tls = 0;\n int\t\tprotocol = -1;\n int\t\tversion = 0;\n@@ -218,17 +218,31 @@ st_value( LDAP *ld, struct berval *value )\n \tchar\t\t*ip = NULL, *name = NULL;\n \tstruct berval\tid = { 0 };\n \tchar\t\tnamebuf[ MAXHOSTNAMELEN ];\n+#ifdef LDAP_PF_INET6\n+\tchar\t\tip6buf[ INET6_ADDRSTRLEN ];\n+#endif\n \n \tif ( gethostname( namebuf, sizeof( namebuf ) ) == 0 ) {\n-\t\tstruct hostent\t*h;\n-\t\tstruct in_addr\taddr;\n-\n \t\tname = namebuf;\n+\t}\n \n-\t\th = gethostbyname( name );\n-\t\tif ( h != NULL ) {\n-\t\t\tAC_MEMCPY( &addr, h->h_addr, sizeof( addr ) );\n-\t\t\tip = inet_ntoa( addr );\n+\t{\n+\t\tint sd;\n+\t\tif ( ldap_get_option( ld, LDAP_OPT_DESC, &sd ) == LDAP_SUCCESS ) {\n+\t\t\tstruct sockaddr_storage sa;\n+\t\t\tsocklen_t sl = sizeof(sa);\n+\t\t\tif ( getsockname( sd, (struct sockaddr *)&sa, &sl ) == 0 ) {\n+\t\t\t\tif ( sa.ss_family == AF_INET ) {\n+\t\t\t\t\tstruct sockaddr_in *sai = (struct sockaddr_in *)&sa;\n+\t\t\t\t\tip = inet_ntoa( sai->sin_addr );\n+\t\t\t\t}\n+#ifdef LDAP_PF_INET6\n+\t\t\t\telse if ( sa.ss_family == AF_INET6 ) {\n+\t\t\t\t\tstruct sockaddr_in6 *sai = (struct sockaddr_in6 *)&sa;\n+\t\t\t\t\tip = (char *)inet_ntop( AF_INET6, &sai->sin6_addr, ip6buf, sizeof( ip6buf ));\n+\t\t\t\t}\n+#endif\n+\t\t\t}\n \t\t}\n \t}\n \n@@ -1255,7 +1269,7 @@ tool_conn_setup( int dont, void (*private_setup)( LDAP * ) )\n \t\t\t\t\t\tgoto dnssrv_free;\n \t\t\t\t\t}\n \t\t\t\t\t\n-\t\t\t\t\trc = ldap_domain2hostlist( domain, &hostlist );\n+\t\t\t\t\trc = ldap_domain2hostlist_proto( domain, &hostlist, lud->lud_scheme );\n \t\t\t\t\tif ( rc ) {\n \t\t\t\t\t\tfprintf( stderr,\n \t\t\t\t\t\t\t\"DNS SRV: Could not turn \"\n@@ -1347,15 +1361,16 @@ dnssrv_free:;\n \t\t\tber_memvfree( (void **)urls );\n \t\t}\n \n+\t\ttexturi = ldapuri != NULL ? ldapuri : \"<DEFAULT>\";\n \t\tif ( verbose ) {\n \t\t\tfprintf( stderr, \"ldap_initialize( %s )\\n\",\n-\t\t\t\tldapuri != NULL ? ldapuri : \"<DEFAULT>\" );\n+\t\t\t\ttexturi );\n \t\t}\n \t\trc = ldap_initialize( &ld, ldapuri );\n \t\tif( rc != LDAP_SUCCESS ) {\n \t\t\tfprintf( stderr,\n \t\t\t\t\"Could not create LDAP session handle for URI=%s (%d): %s\\n\",\n-\t\t\t\tldapuri, rc, ldap_err2string(rc) );\n+\t\t\t\ttexturi, rc, ldap_err2string(rc) );\n \t\t\texit( EXIT_FAILURE );\n \t\t}\n \n@@ -1389,6 +1404,29 @@ dnssrv_free:;\n \t\t\ttool_exit( ld, EXIT_FAILURE );\n \t\t}\n \n+\t\tif ( nettimeout.tv_sec > 0 ) {\n+\t\t\tif ( ldap_set_option( ld, LDAP_OPT_NETWORK_TIMEOUT, (void *) &nettimeout )\n+\t\t\t\t!= LDAP_OPT_SUCCESS )\n+\t\t\t{\n+\t\t\t\tfprintf( stderr, \"Could not set LDAP_OPT_NETWORK_TIMEOUT %ld\\n\",\n+\t\t\t\t\t(long)nettimeout.tv_sec );\n+\t\t\t\ttool_exit( ld, EXIT_FAILURE );\n+\t\t\t}\n+\t\t}\n+\n+\t\trc = ldap_connect( ld );\n+\t\tif( rc != LDAP_SUCCESS ) {\n+\t\t\tstatic const char connectErr[] = \"Could not connect to URI\";\n+\t\t\tchar *msg = malloc( strlen( texturi ) + sizeof(connectErr) + 2 );\n+\t\t\tif ( msg )\n+\t\t\t\tsprintf(msg, \"%s=%s\", connectErr, texturi );\n+\t\t\telse\n+\t\t\t\tmsg = (char *)connectErr;\n+\t\t\ttool_perror2( ld, msg );\n+\t\t\tif ( msg != connectErr ) free( msg );\n+\t\t\ttool_exit( ld, EXIT_FAILURE );\n+\t\t}\n+\n \t\tif ( use_tls ) {\n \t\t\trc = ldap_start_tls_s( ld, NULL, NULL );\n \t\t\tif ( rc != LDAP_SUCCESS ) {\n@@ -1402,15 +1440,6 @@ dnssrv_free:;\n \t\t\t}\n \t\t}\n \n-\t\tif ( nettimeout.tv_sec > 0 ) {\n-\t \t\tif ( ldap_set_option( ld, LDAP_OPT_NETWORK_TIMEOUT, (void *) &nettimeout )\n-\t\t\t\t!= LDAP_OPT_SUCCESS )\n-\t\t\t{\n-\t\t \t\tfprintf( stderr, \"Could not set LDAP_OPT_NETWORK_TIMEOUT %ld\\n\",\n-\t\t\t\t\t(long)nettimeout.tv_sec );\n-\t \t\t\ttool_exit( ld, EXIT_FAILURE );\n-\t\t\t}\n-\t\t}\n \t}\n \n \treturn ld;\n@@ -2136,42 +2165,42 @@ print_psearch( LDAP *ld, LDAPControl *ctrl )\n \t\t&chgpres, &chgnum );\n \tif ( rc == LDAP_SUCCESS ) {\n \t\tchar buf[ BUFSIZ ];\n-\t\tchar *ptr = buf;\n-\t\tint blen = sizeof(buf), len;\n+\t\tchar *ptr = buf, *end = buf+sizeof(buf);\n+\t\tint blen, len;\n \t\t\n \t\tswitch( chgtype ) {\n \t\tcase LDAP_CONTROL_PERSIST_ENTRY_CHANGE_ADD:\n-\t\t\tlen = snprintf( ptr, blen, \"add\" );\n-\t\t\tptr += len;\n-\t\t\tblen -= len;\n+\t\t\tptr = lutil_strecopy( ptr, \"add\", end );\n \t\t\tbreak;\n \t\tcase LDAP_CONTROL_PERSIST_ENTRY_CHANGE_DELETE:\n-\t\t\tlen = snprintf( ptr, blen, \"delete\" );\n-\t\t\tptr += len;\n-\t\t\tblen -= len;\n+\t\t\tptr = lutil_strecopy( ptr, \"delete\", end );\n \t\t\tbreak;\n \t\tcase LDAP_CONTROL_PERSIST_ENTRY_CHANGE_MODIFY:\n-\t\t\tlen = snprintf( ptr, blen, \"modify\" );\n-\t\t\tptr += len;\n-\t\t\tblen -= len;\n+\t\t\tptr = lutil_strecopy( ptr, \"modify\", end );\n \t\t\tbreak;\n \t\tcase LDAP_CONTROL_PERSIST_ENTRY_CHANGE_RENAME:\n-\t\t\tlen = snprintf( ptr, blen, \"moddn\" );\n-\t\t\tptr += len;\n-\t\t\tblen -= len;\n+\t\t\tptr = lutil_strecopy( ptr, \"moddn\", end );\n \t\t\tif ( prevdn.bv_val != NULL ) {\n-\t\t\t\tlen = snprintf( ptr, blen, \" prevdn %s\", prevdn.bv_val );\n-\t\t\t\tptr += len;\n-\t\t\t\tblen -= len;\n+\t\t\t\tptr = lutil_strecopy( ptr, \" prevdn \", end );\n+\t\t\t\tlen = prevdn.bv_len;\n+\t\t\t\tblen = end - ptr;\n+\t\t\t\tif ( len > blen )\n+\t\t\t\t\tlen = blen;\n+\t\t\t\tptr = lutil_strncopy( ptr, prevdn.bv_val, len );\n+\t\t\t\tif ( ptr == end )\n+\t\t\t\t\tptr--;\n+\t\t\t\t*ptr = '\\0';\n \t\t\t}\n \t\t\tbreak;\n \t\t}\n \t\tif ( chgpres ) {\n-\t\t\tlen = snprintf( ptr, blen, \" changeNumber %ld\", chgnum) ;\n-\t\t\tptr += len;\n-\t\t\tblen -= len;\n+\t\t\tchar ibuf[sizeof(\"-2147483648\")];\t/* chgnum is just a ber_int_t */\n+\t\t\tsnprintf( ibuf, sizeof(ibuf), \"%ld\", chgnum );\n+\t\t\tptr = lutil_strecopy( ptr, \" changeNumber \", end );\n+\t\t\tptr = lutil_strecopy( ptr, ibuf, end );\n \t\t}\n \n+\t\tlen = ptr - buf;\n \t\ttool_write_ldif( ldif ? LDIF_PUT_COMMENT : LDIF_PUT_VALUE,\n \t\t\tldif ? \"persistentSearch: \" : \"persistentSearch\", buf, len );\n \t}\n@@ -2188,9 +2217,15 @@ print_sss( LDAP *ld, LDAPControl *ctrl )\n \n \trc = ldap_parse_sortresponse_control( ld, ctrl, &err, &attr );\n \tif ( rc == LDAP_SUCCESS ) {\n-\t\tchar buf[ BUFSIZ ];\n-\t\trc = snprintf( buf, sizeof(buf), \"(%d) %s%s%s\",\n-\t\t\terr, ldap_err2string(err), attr ? \" \" : \"\", attr ? attr : \"\" );\n+\t\tchar buf[ BUFSIZ ], *end=buf+sizeof(buf), *ptr;\n+\n+\t\trc = sprintf( buf, \"(%d) \", err );\n+\t\tptr = lutil_strecopy( buf+rc, ldap_err2string( err ), end );\n+\t\tif ( attr ) {\n+\t\t\tptr = lutil_strecopy( ptr, \" \", end );\n+\t\t\tptr = lutil_strecopy( ptr, attr, end );\n+\t\t}\n+\t\trc = ptr - buf;\n \n \t\ttool_write_ldif( ldif ? LDIF_PUT_COMMENT : LDIF_PUT_VALUE,\n \t\t\tldif ? \"sortResult: \" : \"sortResult\", buf, rc );\n@@ -2209,7 +2244,8 @@ print_vlv( LDAP *ld, LDAPControl *ctrl )\n \trc = ldap_parse_vlvresponse_control( ld, ctrl, &vlvPos, &vlvCount,\n \t\t&vlvContext, &err );\n \tif ( rc == LDAP_SUCCESS ) {\n-\t\tchar buf[ BUFSIZ ];\n+\t\tchar buf[ BUFSIZ ], *end = buf+sizeof(buf);\n+\t\tchar errmsg[ BUFSIZ ], *ptr;\n \n \t\tif ( vlvContext && vlvContext->bv_len > 0 ) {\n \t\t\tbv.bv_len = LUTIL_BASE64_ENCODE_LEN(\n@@ -2225,9 +2261,11 @@ print_vlv( LDAP *ld, LDAPControl *ctrl )\n \t\t\tbv.bv_len = 0;\n \t\t}\n \n-\t\trc = snprintf( buf, sizeof(buf), \"pos=%d count=%d context=%s (%d) %s\",\n-\t\t\tvlvPos, vlvCount, bv.bv_val,\n-\t\t\terr, ldap_err2string(err));\n+\t\tsprintf( errmsg, \" (%d) %s\", err, ldap_err2string(err));\n+\t\trc = sprintf( buf, \"pos=%d count=%d context=\", vlvPos, vlvCount );\n+\t\tptr = lutil_strecopy( buf+rc, bv.bv_val, end );\n+\t\tptr = lutil_strecopy( ptr, errmsg, end );\n+\t\trc = ptr - buf;\n \n \t\tif ( bv.bv_len )\n \t\t\tber_memfree( bv.bv_val );\ndiff --git a/clients/tools/ldapmodify.c b/clients/tools/ldapmodify.c\nindex 418d631..a5f6572 100644\n--- a/clients/tools/ldapmodify.c\n+++ b/clients/tools/ldapmodify.c\n@@ -94,6 +94,8 @@ static int process_response(\n \tint res,\n \tconst struct berval *dn );\n \n+static long interval;\n+static struct timeval interval_tv;\n static int txn = 0;\n static int txnabort = 0;\n struct berval *txn_id = NULL;\n@@ -114,6 +116,7 @@ usage( void )\n \tfprintf( stderr, _(\"  -E [!]ext=extparam\tmodify extensions\"\n \t\t\" (! indicate s criticality)\\n\"));\n \tfprintf( stderr, _(\"  -f file    read operations from `file'\\n\"));\n+\tfprintf( stderr, _(\"  -i time    wait `time' microseconds between operations\\n\"));\n \tfprintf( stderr, _(\"  -j lineno  jump to lineno before processing\\n\"));\n \tfprintf( stderr, _(\"  -M         enable Manage DSA IT control (-MM to make critical)\\n\"));\n \tfprintf( stderr, _(\"  -P version protocol version (default: 3)\\n\"));\n@@ -127,7 +130,7 @@ usage( void )\n \n \n const char options[] = \"aE:rS:\"\n-\t\"cd:D:e:f:H:Ij:MnNO:o:P:QR:U:vVw:WxX:y:Y:Z\";\n+\t\"cd:D:e:f:H:i:Ij:MnNO:o:P:QR:U:vVw:WxX:y:Y:Z\";\n \n int\n handle_private_option( int i )\n@@ -189,6 +192,19 @@ handle_private_option( int i )\n \t\tldapadd = 1;\n \t\tbreak;\n \n+\tcase 'i':\t/* interval */\n+\t\t{\n+\t\t\tchar *next;\n+\t\t\tinterval = strtol( optarg, &next, 10 );\n+\t\t\tif ( !next || *next ) {\n+\t\t\t\tfprintf( stderr, \"%s: unable to parse interval \\\"%s\\\"\\n\", prog, optarg);\n+                exit(EXIT_FAILURE);\n+\t\t\t}\n+\t\t\tinterval_tv.tv_usec = interval % 1000000;\n+\t\t\tinterval_tv.tv_sec = interval / 1000000;\n+\t\t}\n+\t\tbreak;\n+\n \tcase 'j':\t/* jump */\n \t\t{\n \t\t\tchar *next;\n@@ -263,7 +279,9 @@ main( int argc, char **argv )\n \t\tldiffp = &ldifdummy;\n \t}\n \n-\tif ( debug ) ldif_debug = debug;\n+\tif ( !debug )\n+\t\tdebug = 32768; /* needs to be non-zero */\n+\tldif_debug = debug;\n \n \tld = tool_conn_setup( dont, 0 );\n \n@@ -312,6 +330,10 @@ main( int argc, char **argv )\n \t\t\tmemcpy( rejbuf, rbuf, len+1 );\n \t\t}\n \n+\t\tif ( interval ) {\n+\t\t\tselect( 0, NULL, NULL, NULL, &interval_tv );\n+\t\t}\n+\n \t\trc = process_ldif_rec( rbuf, lineno );\n \n \t\tif ( rc ) retval = rc;\ndiff --git a/clients/tools/ldapsearch.c b/clients/tools/ldapsearch.c\nindex 7bb16d4..104ce50 100644\n--- a/clients/tools/ldapsearch.c\n+++ b/clients/tools/ldapsearch.c\n@@ -2279,6 +2279,7 @@ static void print_syncinfo(\n \t\t\t} break;\n \t\tcase LBER_DEFAULT:\n \t\t\tprintf(_(\"empty SyncInfoValue\\n\"));\n+\t\t\tbreak;\n \t\tdefault:\n \t\t\tprintf(_(\"SyncInfoValue unknown\\n\"));\n \t\t\tbreak;\ndiff --git a/configure b/configure\nindex 7f97e31..f847c7c 100755\n--- a/configure\n+++ b/configure\n@@ -1,5 +1,5 @@\n #! /bin/sh\n-# From configure.ac Id: 542be6e5b6825d0cd20b4e8c48998a5bb613164e .\n+# From configure.ac Id: ea3dc024a32feef7e8343a6ee78be5247510c2a6 .\n # Guess values for system-dependent variables and create Makefiles.\n # Generated by GNU Autoconf 2.71.\n #\n@@ -664,9 +664,6 @@ ac_includes_default=\"\\\n ac_header_c_list=\n ac_func_c_list=\n ac_subst_vars='LTLIBOBJS\n-SLAPD_SQL_INCLUDES\n-SLAPD_SQL_LIBS\n-SLAPD_SQL_LDFLAGS\n SLAPD_GMP_LIBS\n SLAPD_SLP_LIBS\n ARGON2_LIBS\n@@ -677,9 +674,6 @@ MODULES_LIBS\n WITH_TLS_TYPE\n TLS_LIBS\n SASL_LIBS\n-MOD_PERL_LDFLAGS\n-SLAPD_PERL_LDFLAGS\n-PERL_CPPFLAGS\n SLAPD_DYNAMIC_PWMODS\n SLAPD_DYNAMIC_OVERLAYS\n SLAPD_STATIC_OVERLAYS\n@@ -698,49 +692,8 @@ BALANCER_LIBS\n SLAPD_LIBS\n CLIENT_LIBS\n LDAP_LIBS\n-BUILD_PW_ARGON2\n+BUILD_HARNESS\n BUILD_BALANCER\n-BUILD_VALSORT\n-BUILD_UNIQUE\n-BUILD_TRANSLUCENT\n-BUILD_SYNCPROV\n-BUILD_SSSVLV\n-BUILD_SEQMOD\n-BUILD_RWM\n-BUILD_RETCODE\n-BUILD_REMOTEAUTH\n-BUILD_REFINT\n-BUILD_PROXYCACHE\n-BUILD_PPOLICY\n-BUILD_OTP\n-BUILD_NESTGROUP\n-BUILD_MEMBEROF\n-BUILD_HOMEDIR\n-BUILD_LASTMOD\n-BUILD_DYNLIST\n-BUILD_DYNGROUP\n-BUILD_DEREF\n-BUILD_DENYOP\n-BUILD_DDS\n-BUILD_CONSTRAINT\n-BUILD_COLLECT\n-BUILD_AUTOCA\n-BUILD_AUDITLOG\n-BUILD_ACCESSLOG\n-BUILD_WT\n-BUILD_SQL\n-BUILD_SOCK\n-BUILD_SHELL\n-BUILD_PERL\n-BUILD_RELAY\n-BUILD_PASSWD\n-BUILD_NULL\n-BUILD_NDB\n-BUILD_ASYNCMETA\n-BUILD_META\n-BUILD_MDB\n-BUILD_LDAP\n-BUILD_DNSSRV\n SLAPD_SLAPI_DEPEND\n BUILD_SLAPI\n BUILD_SLAPD\n@@ -765,8 +718,8 @@ LTSTATIC\n OL_MKDEP_FLAGS\n OL_MKDEP\n RC\n+OS_WINDOWS\n CPP\n-PERLBIN\n LT_SYS_LIBRARY_PATH\n OTOOL64\n OTOOL\n@@ -894,10 +847,8 @@ enable_meta\n enable_asyncmeta\n enable_null\n enable_passwd\n-enable_perl\n enable_relay\n enable_sock\n-enable_sql\n enable_wt\n enable_xxslapoverlays\n enable_overlays\n@@ -931,6 +882,8 @@ enable_argon2\n with_argon2\n enable_balanceroptions\n enable_balancer\n+enable_testoptions\n+enable_harness\n enable_xxliboptions\n enable_static\n enable_shared\n@@ -1608,10 +1561,8 @@ SLAPD Backend Options:\n   --enable-asyncmeta      enable asynchronous metadirectory backend no|yes|mod [no]\n   --enable-null           enable null backend no|yes|mod [no]\n   --enable-passwd         enable passwd backend no|yes|mod [no]\n-  --enable-perl           enable perl backend no|yes|mod [no]\n   --enable-relay          enable relay backend no|yes|mod [yes]\n   --enable-sock           enable sock backend no|yes|mod [no]\n-  --enable-sql            enable sql backend no|yes|mod [no]\n   --enable-wt             enable WiredTiger backend no|yes|mod [no]\n \n SLAPD Overlay Options:\n@@ -1619,7 +1570,7 @@ SLAPD Overlay Options:\n   --enable-accesslog      In-Directory Access Logging overlay no|yes|mod [no]\n   --enable-auditlog       Audit Logging overlay no|yes|mod [no]\n   --enable-autoca         Automatic Certificate Authority overlay no|yes|mod [no]\n-  --enable-collect        Collect overlay no|yes|mod [no]\n+  --enable-collect        Collectve attributes overlay no|yes|mod [no]\n   --enable-constraint     Attribute Constraint overlay no|yes|mod [no]\n   --enable-dds            Dynamic Directory Services overlay no|yes|mod [no]\n   --enable-deref          Dereference overlay no|yes|mod [no]\n@@ -1648,6 +1599,9 @@ SLAPD Password Module Options:\n LLOADD (Load Balancer Daemon) Options:\n   --enable-balancer       enable load balancer no|yes|mod [no]\n \n+Test suite Options:\n+  --enable-harness        enable mod_harness no|yes [no]\n+\n Library Generation & Linking Options\n   --enable-static[=PKGS]  build static libraries [default=yes]\n   --enable-shared[=PKGS]  build shared libraries [default=yes]\n@@ -1664,7 +1618,7 @@ Optional Packages:\n   --with-systemd          with systemd service notification support [auto]\n   --with-fetch            with fetch(3) URL support [auto]\n   --with-threads          with threads library auto|nt|posix|pth|lwp|manual [auto]\n-  --with-tls              with TLS/SSL support auto|openssl|gnutls [auto]\n+  --with-tls              with TLS/SSL support auto|openssl|gnutls|mbedtls [auto]\n   --with-yielding-select  with implicitly yielding select [auto]\n   --with-mp               with multiple precision statistics\n                           auto|longlong|long|bignum|gmp [auto]\n@@ -3317,12 +3271,16 @@ OPENLDAP_RELEASE_DATE=\"$OL_RELEASE_DATE\"\n \n \n \n-ac_config_headers=\"$ac_config_headers include/portable.h:include/portable.hin\"\n+ac_config_headers=\"$ac_config_headers include/portable.h:include/portable.hin:include/slapd-modules.hin\"\n \n ac_config_headers=\"$ac_config_headers include/ldap_features.h:include/ldap_features.hin\"\n \n ac_config_headers=\"$ac_config_headers include/lber_types.h:include/lber_types.hin\"\n \n+ac_config_headers=\"$ac_config_headers include/liblber-config.h:include/liblber-config.hin\"\n+\n+ac_config_headers=\"$ac_config_headers include/libldap-config.h:include/libldap-config.hin\"\n+\n \n { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking configure arguments\" >&5\n printf %s \"checking configure arguments... \" >&6; }\n@@ -3559,7 +3517,7 @@ if test ${with_tls+y}\n then :\n   withval=$with_tls;\n \tol_arg=invalid\n-\tfor ol_val in auto openssl gnutls yes no  ; do\n+\tfor ol_val in auto openssl gnutls mbedtls yes no  ; do\n \t\tif test \"$withval\" = \"$ol_val\" ; then\n \t\t\tol_arg=\"$ol_val\"\n \t\tfi\n@@ -3903,18 +3861,7 @@ fi\n \n # end --enable-wrappers\n \n-Backends=\"dnssrv \\\n-\tldap \\\n-\tmdb \\\n-\tmeta \\\n-\tasyncmeta \\\n-\tnull \\\n-\tpasswd \\\n-\tperl \\\n-\trelay \\\n-\tsock \\\n-\tsql \\\n-\twt\"\n+Backends=\"\"\n \n # Check whether --enable-xxslapbackends was given.\n if test ${enable_xxslapbackends+y}\n@@ -3943,7 +3890,10 @@ then :\n fi\n \n # end --enable-backends\n-# OpenLDAP --enable-dnssrv\n+\n+\tBackends=\"$Backends dnssrv\"\n+\tBk_help_dnssrv=\"dnssrv backend\"\n+\t# OpenLDAP --enable-dnssrv\n \n \t# Check whether --enable-dnssrv was given.\n if test ${enable_dnssrv+y}\n@@ -3965,7 +3915,11 @@ else $as_nop\n fi\n \n # end --enable-dnssrv\n-# OpenLDAP --enable-ldap\n+\n+\n+\tBackends=\"$Backends ldap\"\n+\tBk_help_ldap=\"ldap backend\"\n+\t# OpenLDAP --enable-ldap\n \n \t# Check whether --enable-ldap was given.\n if test ${enable_ldap+y}\n@@ -3987,7 +3941,11 @@ else $as_nop\n fi\n \n # end --enable-ldap\n-# OpenLDAP --enable-mdb\n+\n+\n+\tBackends=\"$Backends mdb\"\n+\tBk_help_mdb=\"mdb database backend\"\n+\t# OpenLDAP --enable-mdb\n \n \t# Check whether --enable-mdb was given.\n if test ${enable_mdb+y}\n@@ -4009,7 +3967,11 @@ else $as_nop\n fi\n \n # end --enable-mdb\n-# OpenLDAP --enable-meta\n+\n+\n+\tBackends=\"$Backends meta\"\n+\tBk_help_meta=\"metadirectory backend\"\n+\t# OpenLDAP --enable-meta\n \n \t# Check whether --enable-meta was given.\n if test ${enable_meta+y}\n@@ -4031,7 +3993,11 @@ else $as_nop\n fi\n \n # end --enable-meta\n-# OpenLDAP --enable-asyncmeta\n+\n+\n+\tBackends=\"$Backends asyncmeta\"\n+\tBk_help_asyncmeta=\"asynchronous metadirectory backend\"\n+\t# OpenLDAP --enable-asyncmeta\n \n \t# Check whether --enable-asyncmeta was given.\n if test ${enable_asyncmeta+y}\n@@ -4053,7 +4019,11 @@ else $as_nop\n fi\n \n # end --enable-asyncmeta\n-# OpenLDAP --enable-null\n+\n+\n+\tBackends=\"$Backends null\"\n+\tBk_help_null=\"null backend\"\n+\t# OpenLDAP --enable-null\n \n \t# Check whether --enable-null was given.\n if test ${enable_null+y}\n@@ -4075,7 +4045,11 @@ else $as_nop\n fi\n \n # end --enable-null\n-# OpenLDAP --enable-passwd\n+\n+\n+\tBackends=\"$Backends passwd\"\n+\tBk_help_passwd=\"passwd backend\"\n+\t# OpenLDAP --enable-passwd\n \n \t# Check whether --enable-passwd was given.\n if test ${enable_passwd+y}\n@@ -4097,29 +4071,11 @@ else $as_nop\n fi\n \n # end --enable-passwd\n-# OpenLDAP --enable-perl\n \n-\t# Check whether --enable-perl was given.\n-if test ${enable_perl+y}\n-then :\n-  enableval=$enable_perl;\n-\tol_arg=invalid\n-\tfor ol_val in no yes mod ; do\n-\t\tif test \"$enableval\" = \"$ol_val\" ; then\n-\t\t\tol_arg=\"$ol_val\"\n-\t\tfi\n-\tdone\n-\tif test \"$ol_arg\" = \"invalid\" ; then\n-\t\tas_fn_error $? \"bad value $enableval for --enable-perl\" \"$LINENO\" 5\n-\tfi\n-\tol_enable_perl=\"$ol_arg\"\n-\n-else $as_nop\n-  \tol_enable_perl=${ol_enable_backends:-no}\n-fi\n \n-# end --enable-perl\n-# OpenLDAP --enable-relay\n+\tBackends=\"$Backends relay\"\n+\tBk_help_relay=\"relay backend\"\n+\t# OpenLDAP --enable-relay\n \n \t# Check whether --enable-relay was given.\n if test ${enable_relay+y}\n@@ -4141,7 +4097,11 @@ else $as_nop\n fi\n \n # end --enable-relay\n-# OpenLDAP --enable-sock\n+\n+\n+\tBackends=\"$Backends sock\"\n+\tBk_help_sock=\"sock backend\"\n+\t# OpenLDAP --enable-sock\n \n \t# Check whether --enable-sock was given.\n if test ${enable_sock+y}\n@@ -4163,29 +4123,11 @@ else $as_nop\n fi\n \n # end --enable-sock\n-# OpenLDAP --enable-sql\n-\n-\t# Check whether --enable-sql was given.\n-if test ${enable_sql+y}\n-then :\n-  enableval=$enable_sql;\n-\tol_arg=invalid\n-\tfor ol_val in no yes mod ; do\n-\t\tif test \"$enableval\" = \"$ol_val\" ; then\n-\t\t\tol_arg=\"$ol_val\"\n-\t\tfi\n-\tdone\n-\tif test \"$ol_arg\" = \"invalid\" ; then\n-\t\tas_fn_error $? \"bad value $enableval for --enable-sql\" \"$LINENO\" 5\n-\tfi\n-\tol_enable_sql=\"$ol_arg\"\n \n-else $as_nop\n-  \tol_enable_sql=${ol_enable_backends:-no}\n-fi\n \n-# end --enable-sql\n-# OpenLDAP --enable-wt\n+\tBackends=\"$Backends wt\"\n+\tBk_help_wt=\"WiredTiger backend\"\n+\t# OpenLDAP --enable-wt\n \n \t# Check whether --enable-wt was given.\n if test ${enable_wt+y}\n@@ -4208,33 +4150,8 @@ fi\n \n # end --enable-wt\n \n-Overlays=\"accesslog \\\n-\tauditlog \\\n-\tautoca \\\n-\tcollect \\\n-\tconstraint \\\n-\tdds \\\n-\tderef \\\n-\tdyngroup \\\n-\tdynlist \\\n-\thomedir \\\n-\tmemberof \\\n-\tnestgroup \\\n-\totp \\\n-\tppolicy \\\n-\tproxycache \\\n-\trefint \\\n-\tremoteauth \\\n-\tretcode \\\n-\trwm \\\n-\tseqmod \\\n-\tsssvlv \\\n-\tsyncprov \\\n-\ttranslucent \\\n-\tunique \\\n-\tvalsort\"\n-\n-Pwmods=\"argon2\"\n+\n+Overlays=\"\"\n \n # Check whether --enable-xxslapoverlays was given.\n if test ${enable_xxslapoverlays+y}\n@@ -4263,7 +4180,10 @@ then :\n fi\n \n # end --enable-overlays\n-# OpenLDAP --enable-accesslog\n+\n+\tOverlays=\"$Overlays accesslog\"\n+\tOv_help_accesslog=\"In-Directory Access Logging overlay\"\n+\t# OpenLDAP --enable-accesslog\n \n \t# Check whether --enable-accesslog was given.\n if test ${enable_accesslog+y}\n@@ -4286,7 +4206,11 @@ fi\n \n # end --enable-accesslog\n \n-# OpenLDAP --enable-auditlog\n+\n+\n+\tOverlays=\"$Overlays auditlog\"\n+\tOv_help_auditlog=\"Audit Logging overlay\"\n+\t# OpenLDAP --enable-auditlog\n \n \t# Check whether --enable-auditlog was given.\n if test ${enable_auditlog+y}\n@@ -4309,7 +4233,11 @@ fi\n \n # end --enable-auditlog\n \n-# OpenLDAP --enable-autoca\n+\n+\n+\tOverlays=\"$Overlays autoca\"\n+\tOv_help_autoca=\"Automatic Certificate Authority overlay\"\n+\t# OpenLDAP --enable-autoca\n \n \t# Check whether --enable-autoca was given.\n if test ${enable_autoca+y}\n@@ -4332,7 +4260,11 @@ fi\n \n # end --enable-autoca\n \n-# OpenLDAP --enable-collect\n+\n+\n+\tOverlays=\"$Overlays collect\"\n+\tOv_help_collect=\"Collectve attributes overlay\"\n+\t# OpenLDAP --enable-collect\n \n \t# Check whether --enable-collect was given.\n if test ${enable_collect+y}\n@@ -4355,7 +4287,11 @@ fi\n \n # end --enable-collect\n \n-# OpenLDAP --enable-constraint\n+\n+\n+\tOverlays=\"$Overlays constraint\"\n+\tOv_help_constraint=\"Attribute Constraint overlay\"\n+\t# OpenLDAP --enable-constraint\n \n \t# Check whether --enable-constraint was given.\n if test ${enable_constraint+y}\n@@ -4378,7 +4314,11 @@ fi\n \n # end --enable-constraint\n \n-# OpenLDAP --enable-dds\n+\n+\n+\tOverlays=\"$Overlays dds\"\n+\tOv_help_dds=\"Dynamic Directory Services overlay\"\n+\t# OpenLDAP --enable-dds\n \n \t# Check whether --enable-dds was given.\n if test ${enable_dds+y}\n@@ -4401,7 +4341,11 @@ fi\n \n # end --enable-dds\n \n-# OpenLDAP --enable-deref\n+\n+\n+\tOverlays=\"$Overlays deref\"\n+\tOv_help_deref=\"Dereference overlay\"\n+\t# OpenLDAP --enable-deref\n \n \t# Check whether --enable-deref was given.\n if test ${enable_deref+y}\n@@ -4424,7 +4368,11 @@ fi\n \n # end --enable-deref\n \n-# OpenLDAP --enable-dyngroup\n+\n+\n+\tOverlays=\"$Overlays dyngroup\"\n+\tOv_help_dyngroup=\"Dynamic Group overlay\"\n+\t# OpenLDAP --enable-dyngroup\n \n \t# Check whether --enable-dyngroup was given.\n if test ${enable_dyngroup+y}\n@@ -4447,7 +4395,11 @@ fi\n \n # end --enable-dyngroup\n \n-# OpenLDAP --enable-dynlist\n+\n+\n+\tOverlays=\"$Overlays dynlist\"\n+\tOv_help_dynlist=\"Dynamic List overlay\"\n+\t# OpenLDAP --enable-dynlist\n \n \t# Check whether --enable-dynlist was given.\n if test ${enable_dynlist+y}\n@@ -4470,7 +4422,11 @@ fi\n \n # end --enable-dynlist\n \n-# OpenLDAP --enable-homedir\n+\n+\n+\tOverlays=\"$Overlays homedir\"\n+\tOv_help_homedir=\"Home Directory Management overlay\"\n+\t# OpenLDAP --enable-homedir\n \n \t# Check whether --enable-homedir was given.\n if test ${enable_homedir+y}\n@@ -4493,7 +4449,11 @@ fi\n \n # end --enable-homedir\n \n-# OpenLDAP --enable-memberof\n+\n+\n+\tOverlays=\"$Overlays memberof\"\n+\tOv_help_memberof=\"Reverse Group Membership overlay\"\n+\t# OpenLDAP --enable-memberof\n \n \t# Check whether --enable-memberof was given.\n if test ${enable_memberof+y}\n@@ -4516,7 +4476,11 @@ fi\n \n # end --enable-memberof\n \n-# OpenLDAP --enable-nestgroup\n+\n+\n+\tOverlays=\"$Overlays nestgroup\"\n+\tOv_help_nestgroup=\"Nested Group overlay\"\n+\t# OpenLDAP --enable-nestgroup\n \n \t# Check whether --enable-nestgroup was given.\n if test ${enable_nestgroup+y}\n@@ -4539,7 +4503,11 @@ fi\n \n # end --enable-nestgroup\n \n-# OpenLDAP --enable-otp\n+\n+\n+\tOverlays=\"$Overlays otp\"\n+\tOv_help_otp=\"OTP 2-factor authentication overlay\"\n+\t# OpenLDAP --enable-otp\n \n \t# Check whether --enable-otp was given.\n if test ${enable_otp+y}\n@@ -4562,7 +4530,11 @@ fi\n \n # end --enable-otp\n \n-# OpenLDAP --enable-ppolicy\n+\n+\n+\tOverlays=\"$Overlays ppolicy\"\n+\tOv_help_ppolicy=\"Password Policy overlay\"\n+\t# OpenLDAP --enable-ppolicy\n \n \t# Check whether --enable-ppolicy was given.\n if test ${enable_ppolicy+y}\n@@ -4585,7 +4557,11 @@ fi\n \n # end --enable-ppolicy\n \n-# OpenLDAP --enable-proxycache\n+\n+\n+\tOverlays=\"$Overlays proxycache\"\n+\tOv_help_proxycache=\"Proxy Cache overlay\"\n+\t# OpenLDAP --enable-proxycache\n \n \t# Check whether --enable-proxycache was given.\n if test ${enable_proxycache+y}\n@@ -4608,7 +4584,11 @@ fi\n \n # end --enable-proxycache\n \n-# OpenLDAP --enable-refint\n+\n+\n+\tOverlays=\"$Overlays refint\"\n+\tOv_help_refint=\"Referential Integrity overlay\"\n+\t# OpenLDAP --enable-refint\n \n \t# Check whether --enable-refint was given.\n if test ${enable_refint+y}\n@@ -4631,7 +4611,11 @@ fi\n \n # end --enable-refint\n \n-# OpenLDAP --enable-remoteauth\n+\n+\n+\tOverlays=\"$Overlays remoteauth\"\n+\tOv_help_remoteauth=\"Deferred Authentication overlay\"\n+\t# OpenLDAP --enable-remoteauth\n \n \t# Check whether --enable-remoteauth was given.\n if test ${enable_remoteauth+y}\n@@ -4654,7 +4638,11 @@ fi\n \n # end --enable-remoteauth\n \n-# OpenLDAP --enable-retcode\n+\n+\n+\tOverlays=\"$Overlays retcode\"\n+\tOv_help_retcode=\"Return Code testing overlay\"\n+\t# OpenLDAP --enable-retcode\n \n \t# Check whether --enable-retcode was given.\n if test ${enable_retcode+y}\n@@ -4677,7 +4665,11 @@ fi\n \n # end --enable-retcode\n \n-# OpenLDAP --enable-rwm\n+\n+\n+\tOverlays=\"$Overlays rwm\"\n+\tOv_help_rwm=\"Rewrite/Remap overlay\"\n+\t# OpenLDAP --enable-rwm\n \n \t# Check whether --enable-rwm was given.\n if test ${enable_rwm+y}\n@@ -4700,7 +4692,11 @@ fi\n \n # end --enable-rwm\n \n-# OpenLDAP --enable-seqmod\n+\n+\n+\tOverlays=\"$Overlays seqmod\"\n+\tOv_help_seqmod=\"Sequential Modify overlay\"\n+\t# OpenLDAP --enable-seqmod\n \n \t# Check whether --enable-seqmod was given.\n if test ${enable_seqmod+y}\n@@ -4723,7 +4719,11 @@ fi\n \n # end --enable-seqmod\n \n-# OpenLDAP --enable-sssvlv\n+\n+\n+\tOverlays=\"$Overlays sssvlv\"\n+\tOv_help_sssvlv=\"ServerSideSort/VLV overlay\"\n+\t# OpenLDAP --enable-sssvlv\n \n \t# Check whether --enable-sssvlv was given.\n if test ${enable_sssvlv+y}\n@@ -4746,7 +4746,11 @@ fi\n \n # end --enable-sssvlv\n \n-# OpenLDAP --enable-syncprov\n+\n+\n+\tOverlays=\"$Overlays syncprov\"\n+\tOv_help_syncprov=\"Syncrepl Provider overlay\"\n+\t# OpenLDAP --enable-syncprov\n \n \t# Check whether --enable-syncprov was given.\n if test ${enable_syncprov+y}\n@@ -4769,7 +4773,11 @@ fi\n \n # end --enable-syncprov\n \n-# OpenLDAP --enable-translucent\n+\n+\n+\tOverlays=\"$Overlays translucent\"\n+\tOv_help_translucent=\"Translucent Proxy overlay\"\n+\t# OpenLDAP --enable-translucent\n \n \t# Check whether --enable-translucent was given.\n if test ${enable_translucent+y}\n@@ -4792,7 +4800,11 @@ fi\n \n # end --enable-translucent\n \n-# OpenLDAP --enable-unique\n+\n+\n+\tOverlays=\"$Overlays unique\"\n+\tOv_help_unique=\"Attribute Uniqueness overlay\"\n+\t# OpenLDAP --enable-unique\n \n \t# Check whether --enable-unique was given.\n if test ${enable_unique+y}\n@@ -4815,7 +4827,11 @@ fi\n \n # end --enable-unique\n \n-# OpenLDAP --enable-valsort\n+\n+\n+\tOverlays=\"$Overlays valsort\"\n+\tOv_help_valsort=\"Value Sorting overlay\"\n+\t# OpenLDAP --enable-valsort\n \n \t# Check whether --enable-valsort was given.\n if test ${enable_valsort+y}\n@@ -4839,13 +4855,19 @@ fi\n # end --enable-valsort\n \n \n+\n+Pwmods=\"\"\n+\n # Check whether --enable-pwmodoptions was given.\n if test ${enable_pwmodoptions+y}\n then :\n   enableval=$enable_pwmodoptions;\n fi\n \n-# OpenLDAP --enable-argon2\n+\n+\tPwmods=\"$Pwmods argon2\"\n+\tPw_help_argon2=\"Argon2 password hashing module\"\n+\t# OpenLDAP --enable-argon2\n \n \t# Check whether --enable-argon2 was given.\n if test ${enable_argon2+y}\n@@ -4868,6 +4890,7 @@ fi\n \n # end --enable-argon2\n \n+\n # OpenLDAP --with-argon2\n \n # Check whether --with-argon2 was given.\n@@ -4921,6 +4944,36 @@ fi\n # end --enable-balancer\n \n \n+# Check whether --enable-testoptions was given.\n+if test ${enable_testoptions+y}\n+then :\n+  enableval=$enable_testoptions;\n+fi\n+\n+# OpenLDAP --enable-harness\n+\n+\t# Check whether --enable-harness was given.\n+if test ${enable_harness+y}\n+then :\n+  enableval=$enable_harness;\n+\tol_arg=invalid\n+\tfor ol_val in no yes ; do\n+\t\tif test \"$enableval\" = \"$ol_val\" ; then\n+\t\t\tol_arg=\"$ol_val\"\n+\t\tfi\n+\tdone\n+\tif test \"$ol_arg\" = \"invalid\" ; then\n+\t\tas_fn_error $? \"bad value $enableval for --enable-harness\" \"$LINENO\" 5\n+\tfi\n+\tol_enable_harness=\"$ol_arg\"\n+\n+else $as_nop\n+  \tol_enable_harness=no\n+fi\n+\n+# end --enable-harness\n+\n+\n # Check whether --enable-xxliboptions was given.\n if test ${enable_xxliboptions+y}\n then :\n@@ -5040,6 +5093,12 @@ printf \"%s\\n\" \"$as_me: WARNING: slapd disabled, ignoring --enable-$i argument\" >\n printf \"%s\\n\" \"$as_me: WARNING: slapd disabled, ignoring --enable-balancer=mod argument\" >&2;}\n \t\tol_enable_balancer=no\n \tfi\n+\n+\tif test $ol_enable_harness != no ; then\n+\t\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: WARNING: slapd disabled, ignoring --enable-harness=$ol_enable_harness argument\" >&5\n+printf \"%s\\n\" \"$as_me: WARNING: slapd disabled, ignoring --enable-harness=$ol_enable_harness argument\" >&2;}\n+\t\tol_enable_harness=no\n+\tfi\n else\n \n \tif test $ol_enable_modules = no; then\n@@ -5051,7 +5110,7 @@ else\n \t\t\tfi\n \t\tdone\n \n-\t\tfor i in $Pwmods; do\n+\t\tfor i in harness $Pwmods; do\n \t\t\teval \"ol_tmp=\\$ol_enable_$i\"\n \t\t\tif test -n \"$ol_tmp\" && test \"$ol_tmp\" = yes ; then\n \t\t\t\tas_fn_error $? \"--enable-$i=yes requires --enable-modules\" \"$LINENO\" 5\n@@ -5131,49 +5190,7 @@ BUILD_THREAD=no\n BUILD_SLAPI=no\n SLAPD_SLAPI_DEPEND=\n \n-BUILD_DNSSRV=no\n-BUILD_LDAP=no\n-BUILD_MDB=no\n-BUILD_META=no\n-BUILD_ASYNCMETA=no\n-BUILD_NDB=no\n-BUILD_NULL=no\n-BUILD_PASSWD=no\n-BUILD_PERL=no\n-BUILD_RELAY=no\n-BUILD_SHELL=no\n-BUILD_SOCK=no\n-BUILD_SQL=no\n-BUILD_WT=no\n-\n-BUILD_ACCESSLOG=no\n-BUILD_AUDITLOG=no\n-BUILD_AUTOCA=no\n-BUILD_CONSTRAINT=no\n-BUILD_DDS=no\n-BUILD_DENYOP=no\n-BUILD_DEREF=no\n-BUILD_DYNGROUP=no\n-BUILD_DYNLIST=no\n-BUILD_LASTMOD=no\n-BUILD_HOMEDIR=no\n-BUILD_MEMBEROF=no\n-BUILD_NESTGROUP=no\n-BUILD_OTP=no\n-BUILD_PPOLICY=no\n-BUILD_PROXYCACHE=no\n-BUILD_REFINT=no\n-BUILD_REMOTEAUTH=no\n-BUILD_RETCODE=no\n-BUILD_RWM=no\n-BUILD_SEQMOD=no\n-BUILD_SSSVLV=no\n-BUILD_SYNCPROV=no\n-BUILD_TRANSLUCENT=no\n-BUILD_UNIQUE=no\n-BUILD_VALSORT=no\n-\n-BUILD_PW_ARGON2=no\n+BUILD_HARNESS=no\n \n SLAPD_STATIC_OVERLAYS=\n SLAPD_DYNAMIC_OVERLAYS=\n@@ -5186,14 +5203,6 @@ SLAPD_MODULES_CPPFLAGS=\n SLAPD_STATIC_BACKENDS=\"back-ldif back-monitor\"\n SLAPD_DYNAMIC_BACKENDS=\n \n-SLAPD_PERL_LDFLAGS=\n-MOD_PERL_LDFLAGS=\n-PERL_CPPFLAGS=\n-\n-SLAPD_SQL_LDFLAGS=\n-SLAPD_SQL_LIBS=\n-SLAPD_SQL_INCLUDES=\n-\n SASL_LIBS=\n TLS_LIBS=\n WITH_TLS_TYPE=no\n@@ -14427,87 +14436,6 @@ CC=$lt_save_CC\n \n \n \n-ol_link_perl=no\n-if test $ol_enable_perl != no ; then\n-\t# Extract the first word of \"perl\", so it can be a program name with args.\n-set dummy perl; ac_word=$2\n-{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for $ac_word\" >&5\n-printf %s \"checking for $ac_word... \" >&6; }\n-if test ${ac_cv_path_PERLBIN+y}\n-then :\n-  printf %s \"(cached) \" >&6\n-else $as_nop\n-  case $PERLBIN in\n-  [\\\\/]* | ?:[\\\\/]*)\n-  ac_cv_path_PERLBIN=\"$PERLBIN\" # Let the user override the test with a path.\n-  ;;\n-  *)\n-  as_save_IFS=$IFS; IFS=$PATH_SEPARATOR\n-for as_dir in $PATH\n-do\n-  IFS=$as_save_IFS\n-  case $as_dir in #(((\n-    '') as_dir=./ ;;\n-    */) ;;\n-    *) as_dir=$as_dir/ ;;\n-  esac\n-    for ac_exec_ext in '' $ac_executable_extensions; do\n-  if as_fn_executable_p \"$as_dir$ac_word$ac_exec_ext\"; then\n-    ac_cv_path_PERLBIN=\"$as_dir$ac_word$ac_exec_ext\"\n-    printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: found $as_dir$ac_word$ac_exec_ext\" >&5\n-    break 2\n-  fi\n-done\n-  done\n-IFS=$as_save_IFS\n-\n-  test -z \"$ac_cv_path_PERLBIN\" && ac_cv_path_PERLBIN=\"/usr/bin/perl\"\n-  ;;\n-esac\n-fi\n-PERLBIN=$ac_cv_path_PERLBIN\n-if test -n \"$PERLBIN\"; then\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $PERLBIN\" >&5\n-printf \"%s\\n\" \"$PERLBIN\" >&6; }\n-else\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: no\" >&5\n-printf \"%s\\n\" \"no\" >&6; }\n-fi\n-\n-\n-\n-\tif test \"no$PERLBIN\" = \"no\" ; then\n-\t\tif test $ol_enable_perl = yes ; then\n-\t\t\tas_fn_error $? \"could not locate perl\" \"$LINENO\" 5\n-\t\tfi\n-\n-\telse\n-\t\tPERL_CPPFLAGS=\"\"\n-\t\tfor opt in `$PERLBIN -MExtUtils::Embed -e ccopts`; do\n-\t\t\tcase \"$opt\" in\n-\t\t\t\"-flto=auto\" | \"-Wall\" )\n-\t\t\t\tcontinue;;\n-\t\t\tesac\n-\t\t\tPERL_CPPFLAGS=\"$PERL_CPPFLAGS $opt\"\n-\t\tdone\n-\t\tPERL_LDFLAGS=\"\"\n-\t\tfor opt in `$PERLBIN -MExtUtils::Embed -e ldopts`; do\n-\t\t\tcase \"$opt\" in\n-\t\t\t\"-lc\" )\n-\t\t\t\tcontinue;;\n-\t\t\tesac\n-\t\t\tPERL_LDFLAGS=\"$PERL_LDFLAGS $opt\"\n-\t\tdone\n-\n-\t\tif test x\"$ol_enable_perl\" = \"xyes\" ; then\n-\t\t\tSLAPD_PERL_LDFLAGS=\"$PERL_LDFLAGS\"\n-\t\telse\n-\t\t\tMOD_PERL_LDFLAGS=\"$PERL_LDFLAGS\"\n-\t\tfi\n-\t\t\t\tol_link_perl=yes\n-\tfi\n-fi\n-\n ac_ext=c\n ac_cpp='$CPP $CPPFLAGS'\n ac_compile='$CC -c $CFLAGS $CPPFLAGS conftest.$ac_ext >&5'\n@@ -14667,11 +14595,24 @@ fi\n printf \"%s\\n\" \"$ol_cv_msvc\" >&6; }\n \n case $host_os in\n-  *mingw32* ) ac_cv_mingw32=yes ;;\n-  *cygwin* ) ac_cv_cygwin=yes ;;\n-  *interix* ) ac_cv_interix=yes ;;\n+  *mingw32* )\n+    ac_cv_mingw32=yes\n+    OS_WINDOWS=yes\n+    ;;\n+  *cygwin* )\n+    ac_cv_cygwin=yes\n+    OS_WINDOWS=yes\n+    ;;\n+  *interix* )\n+    ac_cv_interix=yes\n+    OS_WINDOWS=yes\n+    ;;\n+  * )\n+    OS_WINDOWS=no\n+    ;;\n esac\n \n+\n if test -n \"$ac_tool_prefix\"; then\n   # Extract the first word of \"${ac_tool_prefix}windres\", so it can be a program name with args.\n set dummy ${ac_tool_prefix}windres; ac_word=$2\n@@ -16262,12 +16203,6 @@ then :\n   printf \"%s\\n\" \"#define HAVE_MEMORY_H 1\" >>confdefs.h\n \n fi\n-ac_fn_c_check_header_compile \"$LINENO\" \"psap.h\" \"ac_cv_header_psap_h\" \"$ac_includes_default\"\n-if test \"x$ac_cv_header_psap_h\" = xyes\n-then :\n-  printf \"%s\\n\" \"#define HAVE_PSAP_H 1\" >>confdefs.h\n-\n-fi\n ac_fn_c_check_header_compile \"$LINENO\" \"pwd.h\" \"ac_cv_header_pwd_h\" \"$ac_includes_default\"\n if test \"x$ac_cv_header_pwd_h\" = xyes\n then :\n@@ -16995,10 +16930,14 @@ fi\n if test \"${ac_cv_header_sys_epoll_h}\" = yes; then\n \t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for epoll system call\" >&5\n printf %s \"checking for epoll system call... \" >&6; }\n+if test ${ol_cv_have_epoll+y}\n+then :\n+  printf %s \"(cached) \" >&6\n+else $as_nop\n+\n \tif test \"$cross_compiling\" = yes\n then :\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: no\" >&5\n-printf \"%s\\n\" \"no\" >&6; }\n+  ol_cv_have_epoll=no\n else $as_nop\n   cat confdefs.h - <<_ACEOF >conftest.$ac_ext\n /* end confdefs.h.  */\n@@ -17014,20 +16953,23 @@ int main(int argc, char **argv)\n _ACEOF\n if ac_fn_c_try_run \"$LINENO\"\n then :\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: yes\" >&5\n-printf \"%s\\n\" \"yes\" >&6; }\n-\n-printf \"%s\\n\" \"#define HAVE_EPOLL 1\" >>confdefs.h\n-\n+  ol_cv_have_epoll=yes\n else $as_nop\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: no\" >&5\n-printf \"%s\\n\" \"no\" >&6; }\n+  ol_cv_have_epoll=no\n fi\n rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \\\n   conftest.$ac_objext conftest.beam conftest.$ac_ext\n fi\n \n fi\n+{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $ol_cv_have_epoll\" >&5\n+printf \"%s\\n\" \"$ol_cv_have_epoll\" >&6; }\n+\tif test $ol_cv_have_epoll = yes ; then\n+\n+printf \"%s\\n\" \"#define HAVE_EPOLL 1\" >>confdefs.h\n+\n+\tfi\n+fi\n \n ac_fn_c_check_header_compile \"$LINENO\" \"sys/event.h\" \"ac_cv_header_sys_event_h\" \"$ac_includes_default\"\n if test \"x$ac_cv_header_sys_event_h\" = xyes\n@@ -17037,12 +16979,16 @@ then :\n fi\n \n if test \"${ac_cv_header_sys_event_h}\" = yes; then\n-{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for kqueue system call\" >&5\n+\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for kqueue system call\" >&5\n printf %s \"checking for kqueue system call... \" >&6; }\n+if test ${ol_cv_have_kqueue+y}\n+then :\n+  printf %s \"(cached) \" >&6\n+else $as_nop\n+\n if test \"$cross_compiling\" = yes\n then :\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: no\" >&5\n-printf \"%s\\n\" \"no\" >&6; }\n+  ol_cv_have_kqueue=no\n else $as_nop\n   cat confdefs.h - <<_ACEOF >conftest.$ac_ext\n /* end confdefs.h.  */\n@@ -17061,20 +17007,23 @@ int main(int argc, char **argv)\n _ACEOF\n if ac_fn_c_try_run \"$LINENO\"\n then :\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: yes\" >&5\n-printf \"%s\\n\" \"yes\" >&6; }\n-\n-printf \"%s\\n\" \"#define HAVE_KQUEUE 1\" >>confdefs.h\n-\n+  ol_cv_have_kqueue=yes\n else $as_nop\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: no\" >&5\n-printf \"%s\\n\" \"no\" >&6; }\n+  ol_cv_have_kqueue=no\n fi\n rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \\\n   conftest.$ac_objext conftest.beam conftest.$ac_ext\n fi\n \n fi\n+{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $ol_cv_have_kqueue\" >&5\n+printf \"%s\\n\" \"$ol_cv_have_kqueue\" >&6; }\n+\tif test $ol_cv_have_kqueue = yes ; then\n+\n+printf \"%s\\n\" \"#define HAVE_KQUEUE 1\" >>confdefs.h\n+\n+\tfi\n+fi\n \n ac_fn_c_check_header_compile \"$LINENO\" \"sys/devpoll.h\" \"ac_cv_header_sys_devpoll_h\" \"$ac_includes_default\"\n if test \"x$ac_cv_header_sys_devpoll_h\" = xyes\n@@ -17088,10 +17037,14 @@ if test \"${ac_cv_header_sys_devpoll_h}\" = yes \\\n then\n \t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for /dev/poll\" >&5\n printf %s \"checking for /dev/poll... \" >&6; }\n+if test ${ol_cv_have_devpoll+y}\n+then :\n+  printf %s \"(cached) \" >&6\n+else $as_nop\n+\n \tif test \"$cross_compiling\" = yes\n then :\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: no\" >&5\n-printf \"%s\\n\" \"no\" >&6; }\n+  ol_cv_have_devpoll=no\n else $as_nop\n   cat confdefs.h - <<_ACEOF >conftest.$ac_ext\n /* end confdefs.h.  */\n@@ -17103,20 +17056,23 @@ int main(int argc, char **argv)\n _ACEOF\n if ac_fn_c_try_run \"$LINENO\"\n then :\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: yes\" >&5\n-printf \"%s\\n\" \"yes\" >&6; }\n-\n-printf \"%s\\n\" \"#define HAVE_DEVPOLL 1\" >>confdefs.h\n-\n+  ol_cv_have_devpoll=yes\n else $as_nop\n-  { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: no\" >&5\n-printf \"%s\\n\" \"no\" >&6; }\n+  ol_cv_have_devpoll=no\n fi\n rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \\\n   conftest.$ac_objext conftest.beam conftest.$ac_ext\n fi\n \n fi\n+{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $ol_cv_have_devpoll\" >&5\n+printf \"%s\\n\" \"$ol_cv_have_devpoll\" >&6; }\n+\tif test $ol_cv_have_devpoll = yes ; then\n+\n+printf \"%s\\n\" \"#define HAVE_DEVPOLL 1\" >>confdefs.h\n+\n+\tfi\n+fi\n \n ac_fn_c_check_func \"$LINENO\" \"strerror\" \"ac_cv_func_strerror\"\n if test \"x$ac_cv_func_strerror\" = xyes\n@@ -18111,8 +18067,12 @@ else $as_nop\n \t\tcat confdefs.h - <<_ACEOF >conftest.$ac_ext\n /* end confdefs.h.  */\n \n+#ifdef HAVE_WINSOCK2_H\n+#include <winsock2.h>\n+#else\n #include <sys/types.h>\n #include <sys/socket.h>\n+#endif\n \n int\n main (void)\n@@ -18135,15 +18095,11 @@ fi\n { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $ol_cv_struct_sockaddr_storage\" >&5\n printf \"%s\\n\" \"$ol_cv_struct_sockaddr_storage\" >&6; }\n \n-\tif test $ol_cv_inet6_addrstrlen = yes &&\n-\t   test $ol_cv_struct_sockaddr_storage = yes ; then\n-\t\tol_link_ipv6=yes\n-\telif test $ol_enable_ipv6 = yes &&\n-\t     test $ol_cv_inet6_addrstrlen = no ; then\n-\t\tas_fn_error $? \"IPv6 support requires INET6_ADDRSTRLEN\" \"$LINENO\" 5\n-\telif test $ol_enable_ipv6 = yes &&\n+\tif test $ol_enable_ipv6 = yes &&\n \t     test $ol_cv_struct_sockaddr_storage = no ; then\n \t\tas_fn_error $? \"IPv6 support requires struct sockaddr_storage\" \"$LINENO\" 5\n+\telse\n+\t\tol_link_ipv6=yes\n \tfi\n fi\n \n@@ -18341,31 +18297,118 @@ printf \"%s\\n\" \"#define HAVE_GNUTLS 1\" >>confdefs.h\n \tfi\n fi\n \n-WITH_TLS=no\n-if test $ol_link_tls = yes ; then\n-\n-printf \"%s\\n\" \"#define HAVE_TLS 1\" >>confdefs.h\n+if test $ol_link_tls = no ; then\n+\tif test $ol_with_tls = mbedtls || test $ol_with_tls = auto ; then\n+\t\tac_fn_c_check_header_compile \"$LINENO\" \"mbedtls/ssl.h\" \"ac_cv_header_mbedtls_ssl_h\" \"$ac_includes_default\"\n+if test \"x$ac_cv_header_mbedtls_ssl_h\" = xyes\n+then :\n+  printf \"%s\\n\" \"#define HAVE_MBEDTLS_SSL_H 1\" >>confdefs.h\n \n-\tWITH_TLS=yes\n-elif test $ol_with_tls = auto ; then\n-\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: WARNING: Could not locate TLS/SSL package\" >&5\n-printf \"%s\\n\" \"$as_me: WARNING: Could not locate TLS/SSL package\" >&2;}\n-\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: WARNING: TLS data protection not supported!\" >&5\n-printf \"%s\\n\" \"$as_me: WARNING: TLS data protection not supported!\" >&2;}\n-elif test $ol_with_tls != no ; then\n-\tas_fn_error $? \"Could not locate TLS/SSL package\" \"$LINENO\" 5\n-else\n-\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: WARNING: TLS data protection not supported!\" >&5\n-printf \"%s\\n\" \"$as_me: WARNING: TLS data protection not supported!\" >&2;}\n fi\n \n \n-ol_link_threads=no\n-\n-case $ol_with_threads in auto | yes | nt)\n-\n-\n-\tac_fn_c_check_func \"$LINENO\" \"_beginthread\" \"ac_cv_func__beginthread\"\n+\t\tif test $ac_cv_header_mbedtls_ssl_h = yes ; then\n+\t\t\tcat confdefs.h - <<_ACEOF >conftest.$ac_ext\n+/* end confdefs.h.  */\n+#include <mbedtls/version.h>\n+#if MBEDTLS_VERSION_NUMBER < 0x02120000\n+#error \"mbedtls is too old\"\n+#endif\n+_ACEOF\n+if ac_fn_c_try_cpp \"$LINENO\"\n+then :\n+\n+else $as_nop\n+  { { printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: error: in \\`$ac_pwd':\" >&5\n+printf \"%s\\n\" \"$as_me: error: in \\`$ac_pwd':\" >&2;}\n+as_fn_error $? \"mbedtls 2.18.0 or newer required\n+See \\`config.log' for more details\" \"$LINENO\" 5; }\n+fi\n+rm -f conftest.err conftest.i conftest.$ac_ext\n+\n+\t\t\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for mbedtls_ssl_init in -lmbedtls\" >&5\n+printf %s \"checking for mbedtls_ssl_init in -lmbedtls... \" >&6; }\n+if test ${ac_cv_lib_mbedtls_mbedtls_ssl_init+y}\n+then :\n+  printf %s \"(cached) \" >&6\n+else $as_nop\n+  ac_check_lib_save_LIBS=$LIBS\n+LIBS=\"-lmbedtls -lmbedx509 -lmbedcrypto $LIBS\"\n+cat confdefs.h - <<_ACEOF >conftest.$ac_ext\n+/* end confdefs.h.  */\n+\n+/* Override any GCC internal prototype to avoid an error.\n+   Use char because int might match the return type of a GCC\n+   builtin and then its argument prototype would still apply.  */\n+char mbedtls_ssl_init ();\n+int\n+main (void)\n+{\n+return mbedtls_ssl_init ();\n+  ;\n+  return 0;\n+}\n+_ACEOF\n+if ac_fn_c_try_link \"$LINENO\"\n+then :\n+  ac_cv_lib_mbedtls_mbedtls_ssl_init=yes\n+else $as_nop\n+  ac_cv_lib_mbedtls_mbedtls_ssl_init=no\n+fi\n+rm -f core conftest.err conftest.$ac_objext conftest.beam \\\n+    conftest$ac_exeext conftest.$ac_ext\n+LIBS=$ac_check_lib_save_LIBS\n+fi\n+{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $ac_cv_lib_mbedtls_mbedtls_ssl_init\" >&5\n+printf \"%s\\n\" \"$ac_cv_lib_mbedtls_mbedtls_ssl_init\" >&6; }\n+if test \"x$ac_cv_lib_mbedtls_mbedtls_ssl_init\" = xyes\n+then :\n+  have_mbedtls=yes\n+else $as_nop\n+  have_mbedtls=no\n+fi\n+\n+\n+\t\t\tif test $have_mbedtls = yes ; then\n+\t\t\t\tol_with_tls=mbedtls\n+\t\t\t\tol_link_tls=yes\n+\t\t\t\tWITH_TLS_TYPE=mbedtls\n+\n+\t\t\t\tTLS_LIBS=\"-lmbedtls -lmbedx509 -lmbedcrypto\"\n+\n+\n+printf \"%s\\n\" \"#define HAVE_MBEDTLS 1\" >>confdefs.h\n+\n+\t\t\tfi\n+\t\tfi\n+\tfi\n+fi\n+\n+WITH_TLS=no\n+if test $ol_link_tls = yes ; then\n+\n+printf \"%s\\n\" \"#define HAVE_TLS 1\" >>confdefs.h\n+\n+\tWITH_TLS=yes\n+elif test $ol_with_tls = auto ; then\n+\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: WARNING: Could not locate TLS/SSL package\" >&5\n+printf \"%s\\n\" \"$as_me: WARNING: Could not locate TLS/SSL package\" >&2;}\n+\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: WARNING: TLS data protection not supported!\" >&5\n+printf \"%s\\n\" \"$as_me: WARNING: TLS data protection not supported!\" >&2;}\n+elif test $ol_with_tls != no ; then\n+\tas_fn_error $? \"Could not locate TLS/SSL package\" \"$LINENO\" 5\n+else\n+\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: WARNING: TLS data protection not supported!\" >&5\n+printf \"%s\\n\" \"$as_me: WARNING: TLS data protection not supported!\" >&2;}\n+fi\n+\n+\n+ol_link_threads=no\n+\n+case $ol_with_threads in auto | yes | nt)\n+\n+\n+\tac_fn_c_check_func \"$LINENO\" \"_beginthread\" \"ac_cv_func__beginthread\"\n if test \"x$ac_cv_func__beginthread\" = xyes\n then :\n \n@@ -23293,231 +23336,6 @@ fi\n \tol_enable_syslog=$ac_cv_func_openlog\n fi\n \n-ol_link_sql=no\n-if test $ol_enable_sql != no ; then\n-\t       for ac_header in sql.h sqlext.h\n-do :\n-  as_ac_Header=`printf \"%s\\n\" \"ac_cv_header_$ac_header\" | $as_tr_sh`\n-ac_fn_c_check_header_compile \"$LINENO\" \"$ac_header\" \"$as_ac_Header\" \"$ac_includes_default\"\n-if eval test \\\"x\\$\"$as_ac_Header\"\\\" = x\"yes\"\n-then :\n-  cat >>confdefs.h <<_ACEOF\n-#define `printf \"%s\\n\" \"HAVE_$ac_header\" | $as_tr_cpp` 1\n-_ACEOF\n-\n-else $as_nop\n-\n-\t\tas_fn_error $? \"could not locate SQL headers\" \"$LINENO\" 5\n-\n-fi\n-\n-done\n-\n-\tsql_LIBS=\"$LIBS\"\n-\tLIBS=\"$LTHREAD_LIBS $LIBS\"\n-\n-\tif test $ol_with_odbc = auto ; then\n-\t\tol_with_odbc=\"iodbc unixodbc odbc32\"\n-\tfi\n-\n-\tfor odbc in $ol_with_odbc ; do\n-\t\tif test $ol_link_sql = no ; then\n-\t\t\tcase $odbc in\n-\t\t\tiodbc)\n-\t\t\t\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for SQLDriverConnect in -liodbc\" >&5\n-printf %s \"checking for SQLDriverConnect in -liodbc... \" >&6; }\n-if test ${ac_cv_lib_iodbc_SQLDriverConnect+y}\n-then :\n-  printf %s \"(cached) \" >&6\n-else $as_nop\n-  ac_check_lib_save_LIBS=$LIBS\n-LIBS=\"-liodbc  $LIBS\"\n-cat confdefs.h - <<_ACEOF >conftest.$ac_ext\n-/* end confdefs.h.  */\n-\n-/* Override any GCC internal prototype to avoid an error.\n-   Use char because int might match the return type of a GCC\n-   builtin and then its argument prototype would still apply.  */\n-char SQLDriverConnect ();\n-int\n-main (void)\n-{\n-return SQLDriverConnect ();\n-  ;\n-  return 0;\n-}\n-_ACEOF\n-if ac_fn_c_try_link \"$LINENO\"\n-then :\n-  ac_cv_lib_iodbc_SQLDriverConnect=yes\n-else $as_nop\n-  ac_cv_lib_iodbc_SQLDriverConnect=no\n-fi\n-rm -f core conftest.err conftest.$ac_objext conftest.beam \\\n-    conftest$ac_exeext conftest.$ac_ext\n-LIBS=$ac_check_lib_save_LIBS\n-fi\n-{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $ac_cv_lib_iodbc_SQLDriverConnect\" >&5\n-printf \"%s\\n\" \"$ac_cv_lib_iodbc_SQLDriverConnect\" >&6; }\n-if test \"x$ac_cv_lib_iodbc_SQLDriverConnect\" = xyes\n-then :\n-  have_iodbc=yes\n-else $as_nop\n-  have_iodbc=no\n-fi\n-\n-\t\t\t\tif test $have_iodbc = yes ; then\n-\t\t\t\t\tol_link_sql=\"-liodbc\"\n-\t\t\t\tfi\n-\t\t\t\t;;\n-\n-\t\t\tunixodbc)\n-\t\t\t\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for SQLDriverConnect in -lodbc\" >&5\n-printf %s \"checking for SQLDriverConnect in -lodbc... \" >&6; }\n-if test ${ac_cv_lib_odbc_SQLDriverConnect+y}\n-then :\n-  printf %s \"(cached) \" >&6\n-else $as_nop\n-  ac_check_lib_save_LIBS=$LIBS\n-LIBS=\"-lodbc  $LIBS\"\n-cat confdefs.h - <<_ACEOF >conftest.$ac_ext\n-/* end confdefs.h.  */\n-\n-/* Override any GCC internal prototype to avoid an error.\n-   Use char because int might match the return type of a GCC\n-   builtin and then its argument prototype would still apply.  */\n-char SQLDriverConnect ();\n-int\n-main (void)\n-{\n-return SQLDriverConnect ();\n-  ;\n-  return 0;\n-}\n-_ACEOF\n-if ac_fn_c_try_link \"$LINENO\"\n-then :\n-  ac_cv_lib_odbc_SQLDriverConnect=yes\n-else $as_nop\n-  ac_cv_lib_odbc_SQLDriverConnect=no\n-fi\n-rm -f core conftest.err conftest.$ac_objext conftest.beam \\\n-    conftest$ac_exeext conftest.$ac_ext\n-LIBS=$ac_check_lib_save_LIBS\n-fi\n-{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $ac_cv_lib_odbc_SQLDriverConnect\" >&5\n-printf \"%s\\n\" \"$ac_cv_lib_odbc_SQLDriverConnect\" >&6; }\n-if test \"x$ac_cv_lib_odbc_SQLDriverConnect\" = xyes\n-then :\n-  have_odbc=yes\n-else $as_nop\n-  have_odbc=no\n-fi\n-\n-\t\t\t\tif test $have_odbc = yes ; then\n-\t\t\t\t\tol_link_sql=\"-lodbc\"\n-\t\t\t\tfi\n-\t\t\t\t;;\n-\n-\t\t\todbc32)\n-\t\t\t\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for SQLDriverConnect in -lodbc32\" >&5\n-printf %s \"checking for SQLDriverConnect in -lodbc32... \" >&6; }\n-if test ${ac_cv_lib_odbc32_SQLDriverConnect+y}\n-then :\n-  printf %s \"(cached) \" >&6\n-else $as_nop\n-  ac_check_lib_save_LIBS=$LIBS\n-LIBS=\"-lodbc32  $LIBS\"\n-cat confdefs.h - <<_ACEOF >conftest.$ac_ext\n-/* end confdefs.h.  */\n-\n-/* Override any GCC internal prototype to avoid an error.\n-   Use char because int might match the return type of a GCC\n-   builtin and then its argument prototype would still apply.  */\n-char SQLDriverConnect ();\n-int\n-main (void)\n-{\n-return SQLDriverConnect ();\n-  ;\n-  return 0;\n-}\n-_ACEOF\n-if ac_fn_c_try_link \"$LINENO\"\n-then :\n-  ac_cv_lib_odbc32_SQLDriverConnect=yes\n-else $as_nop\n-  ac_cv_lib_odbc32_SQLDriverConnect=no\n-fi\n-rm -f core conftest.err conftest.$ac_objext conftest.beam \\\n-    conftest$ac_exeext conftest.$ac_ext\n-LIBS=$ac_check_lib_save_LIBS\n-fi\n-{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $ac_cv_lib_odbc32_SQLDriverConnect\" >&5\n-printf \"%s\\n\" \"$ac_cv_lib_odbc32_SQLDriverConnect\" >&6; }\n-if test \"x$ac_cv_lib_odbc32_SQLDriverConnect\" = xyes\n-then :\n-  have_odbc32=yes\n-else $as_nop\n-  have_odbc32=no\n-fi\n-\n-\n-\t\t\t\t\t\t\t\tif test $have_odbc32 = no ; then\n-\t\t\t\t\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: checking for SQLDriverConnect in -lodbc32 with windows.h\" >&5\n-printf %s \"checking for SQLDriverConnect in -lodbc32 with windows.h... \" >&6; }\n-\t\t\t\t\tsave_LIBS=\"$LIBS\"\n-\t\t\t\t\tLIBS=\"$LIBS -lodbc32\"\n-\t\t\t\t\tcat confdefs.h - <<_ACEOF >conftest.$ac_ext\n-/* end confdefs.h.  */\n-#include <windows.h>\n-\t\t\t\t\t#include <sqlext.h>\n-\n-int\n-main (void)\n-{\n-\n-\t\t\t\t\t\tSQLDriverConnect(NULL,NULL,NULL,0,NULL,0,NULL,0);\n-\n-  ;\n-  return 0;\n-}\n-_ACEOF\n-if ac_fn_c_try_link \"$LINENO\"\n-then :\n-  have_odbc32=yes\n-else $as_nop\n-  have_odbc32=no\n-fi\n-rm -f core conftest.err conftest.$ac_objext conftest.beam \\\n-    conftest$ac_exeext conftest.$ac_ext\n-\t\t\t\t\tLIBS=\"$save_LIBS\"\n-\t\t\t\t\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: result: $have_odbc32\" >&5\n-printf \"%s\\n\" \"$have_odbc32\" >&6; }\n-\t\t\t\tfi\n-\n-\t\t\t\tif test $have_odbc32 = yes ; then\n-\t\t\t\t\tol_link_sql=\"-lodbc32\"\n-\t\t\t\tfi\n-\t\t\t\t;;\n-\n-\t\t\t*)\n-\t\t\t\tas_fn_error $? \"unknown ODBC library\" \"$LINENO\" 5\n-\t\t\t\t;;\n-\t\t\tesac\n-\t\tfi\n-\tdone\n-\n-\tLIBS=\"$sql_LIBS\"\n-\n-\tif test $ol_link_sql != no ; then\n-\t\tSLAPD_SQL_LIBS=\"$ol_link_sql\"\n-\n-\telif test $ol_enable_sql != auto ; then\n-\t\tas_fn_error $? \"could not locate suitable ODBC library\" \"$LINENO\" 5\n-\tfi\n-fi\n-\n ol_link_wt=no\n if test $ol_enable_wt != no ; then\n \n@@ -23939,7 +23757,6 @@ printf \"%s\\n\" \"$as_me: WARNING: Strong authentication not supported!\" >&2;}\n \tfi\n fi\n \n-systemdsystemunitdir=\n if test $ol_enable_slapd = no && test $ol_enable_balancer != yes ; then\n \tif test $ol_with_systemd != no ; then\n \t\t{ printf \"%s\\n\" \"$as_me:${as_lineno-$LINENO}: WARNING: servers disabled, ignoring --with-systemd=$ol_with_systemd argument\" >&5\n@@ -23996,6 +23813,8 @@ fi\n \t\t\tsystemdsystemunitdir=/lib/systemd/system\n \t\tfi\n \tfi\n+else\n+\tsystemdsystemunitdir=\n fi\n \n \n@@ -26311,558 +26130,40 @@ printf \"%s\\n\" \"#define SLAPD_MODULES 1\" >>confdefs.h\n \tSLAPD_MODULES_LDFLAGS=\"-dlopen self\"\n fi\n \n+if test \"$ol_link_wt\" = no ; then\n+\tol_enable_wt=no\n+fi\n \n-printf \"%s\\n\" \"#define SLAPD_MOD_STATIC 1\" >>confdefs.h\n-\n-\n-printf \"%s\\n\" \"#define SLAPD_MOD_DYNAMIC 2\" >>confdefs.h\n-\n-\n-if test \"$ol_enable_dnssrv\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_DNSSRV=$ol_enable_dnssrv\n-\tif test \"$ol_enable_dnssrv\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-dnssrv\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-dnssrv\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n+for i in $Backends; do\n+\teval \"ol_tmp=\\$ol_enable_$i\"\n+\tif test \"$ol_tmp\" != no ; then\n+\t\tBUILD_SLAPD=yes\n \tfi\n+done\n \n-printf \"%s\\n\" \"#define SLAPD_DNSSRV $MFLAG\" >>confdefs.h\n-\n+if test \"$ol_enable_autoca\" != no ; then\n+\tif test $ol_with_tls != openssl ; then\n+\t\tas_fn_error $? \"--enable-autoca=$ol_enable_autoca requires --with-tls=openssl\" \"$LINENO\" 5\n+\tfi\n fi\n \n-if test \"$ol_enable_ldap\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_LDAP=$ol_enable_ldap\n-\tif test \"$ol_enable_ldap\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-ldap\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-ldap\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n+if test \"$ol_enable_otp\" != no ; then\n+\tif test $ol_with_tls = no ; then\n+\t\tas_fn_error $? \"--enable-otp=$ol_enable_otp requires --with-tls\" \"$LINENO\" 5\n \tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_LDAP $MFLAG\" >>confdefs.h\n-\n fi\n \n-if test \"$ol_enable_mdb\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_MDB=$ol_enable_mdb\n-\tif test \"$ol_enable_mdb\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-mdb\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-mdb\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n+ol_enable_pcache=$ol_enable_proxycache\n+Ov_help_pcache=$Ov_help_proxycache\n+Overlays=\"`echo $Overlays | sed -e s,proxycache,pcache,`\"\n \n-printf \"%s\\n\" \"#define SLAPD_MDB $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_meta\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_META=$ol_enable_meta\n-\tif test \"$ol_enable_meta\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-meta\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-meta\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_META $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_asyncmeta\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_ASYNCMETA=$ol_enable_asyncmeta\n-\tif test \"$ol_enable_asyncmeta\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-asyncmeta\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-asyncmeta\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_ASYNCMETA $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_null\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_NULL=$ol_enable_null\n-\tif test \"$ol_enable_null\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-null\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-null\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_NULL $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_passwd\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_PASSWD=$ol_enable_passwd\n-\tif test \"$ol_enable_passwd\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-passwd\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-passwd\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_PASSWD $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_link_perl\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_PERL=$ol_enable_perl\n-\tif test \"$ol_enable_perl\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-perl\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-perl\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_PERL $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_relay\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_RELAY=$ol_enable_relay\n-\tif test \"$ol_enable_relay\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-relay\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-relay\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_RELAY $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_sock\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_SOCK=$ol_enable_sock\n-\tif test \"$ol_enable_sock\" = mod ; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-sock\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-sock\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_SOCK $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_link_sql\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_SQL=$ol_enable_sql\n-\tif test \"$ol_enable_sql\" = mod; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-sql\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-sql\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_SQL $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_link_wt\" != no ; then\n-\tBUILD_SLAPD=yes\n-\tBUILD_WT=$ol_enable_wt\n-\tif test \"$ol_enable_wt\" = mod; then\n-\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-wt\"\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\telse\n-\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-wt\"\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_WT $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_accesslog\" != no ; then\n-\tBUILD_ACCESSLOG=$ol_enable_accesslog\n-\tif test \"$ol_enable_accesslog\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS accesslog.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS accesslog.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_ACCESSLOG $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_auditlog\" != no ; then\n-\tBUILD_AUDITLOG=$ol_enable_auditlog\n-\tif test \"$ol_enable_auditlog\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS auditlog.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS auditlog.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_AUDITLOG $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_autoca\" != no ; then\n-\tif test $ol_with_tls != openssl ; then\n-\t\tas_fn_error $? \"--enable-autoca=$ol_enable_autoca requires --with-tls=openssl\" \"$LINENO\" 5\n-\tfi\n-\n-\tBUILD_AUTOCA=$ol_enable_autoca\n-\tif test \"$ol_enable_autoca\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS autoca.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS autoca.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_AUTOCA $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_collect\" != no ; then\n-        BUILD_COLLECT=$ol_enable_collect\n-        if test \"$ol_enable_collect\" = mod ; then\n-                MFLAG=SLAPD_MOD_DYNAMIC\n-                SLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS collect.la\"\n-        else\n-                MFLAG=SLAPD_MOD_STATIC\n-                SLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS collect.o\"\n-        fi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_COLLECT $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_constraint\" != no ; then\n-\tBUILD_CONSTRAINT=$ol_enable_constraint\n-\tif test \"$ol_enable_constraint\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS constraint.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS constraint.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_CONSTRAINT $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_dds\" != no ; then\n-\tBUILD_DDS=$ol_enable_dds\n-\tif test \"$ol_enable_dds\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS dds.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS dds.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_DDS $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_deref\" != no ; then\n-\tBUILD_DEREF=$ol_enable_deref\n-\tif test \"$ol_enable_deref\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS deref.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS deref.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_DEREF $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_dyngroup\" != no ; then\n-\tBUILD_DYNGROUP=$ol_enable_dyngroup\n-\tif test \"$ol_enable_dyngroup\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS dyngroup.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS dyngroup.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_DYNGROUP $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_dynlist\" != no ; then\n-\tBUILD_DYNLIST=$ol_enable_dynlist\n-\tif test \"$ol_enable_dynlist\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS dynlist.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS dynlist.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_DYNLIST $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_homedir\" != no ; then\n-\tBUILD_HOMEDIR=$ol_enable_homedir\n-\tif test \"$ol_enable_homedir\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS homedir.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS homedir.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_HOMEDIR $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_memberof\" != no ; then\n-\tBUILD_MEMBEROF=$ol_enable_memberof\n-\tif test \"$ol_enable_memberof\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS memberof.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS memberof.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_MEMBEROF $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_nestgroup\" != no ; then\n-\tBUILD_NESTGROUP=$ol_enable_nestgroup\n-\tif test \"$ol_enable_nestgroup\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS nestgroup.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS nestgroup.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_NESTGROUP $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_otp\" != no ; then\n-\tif test $ol_with_tls = no ; then\n-\t\tas_fn_error $? \"--enable-otp=$ol_enable_otp requires --with-tls\" \"$LINENO\" 5\n-\tfi\n-\n-\tBUILD_OTP=$ol_enable_otp\n-\tif test \"$ol_enable_otp\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS otp.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS otp.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_OTP $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_ppolicy\" != no ; then\n-\tBUILD_PPOLICY=$ol_enable_ppolicy\n-\tif test \"$ol_enable_ppolicy\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS ppolicy.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS ppolicy.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_PPOLICY $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_proxycache\" != no ; then\n-\tBUILD_PROXYCACHE=$ol_enable_proxycache\n-\tif test \"$ol_enable_proxycache\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS pcache.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS pcache.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_PROXYCACHE $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_refint\" != no ; then\n-\tBUILD_REFINT=$ol_enable_refint\n-\tif test \"$ol_enable_refint\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS refint.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS refint.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_REFINT $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_remoteauth\" != no ; then\n-\tBUILD_REMOTEAUTH=$ol_enable_remoteauth\n-\tif test \"$ol_enable_remoteauth\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS remoteauth.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS remoteauth.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_REMOTEAUTH $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_retcode\" != no ; then\n-\tBUILD_RETCODE=$ol_enable_retcode\n-\tif test \"$ol_enable_retcode\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS retcode.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS retcode.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_RETCODE $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_rwm\" != no ; then\n-\tBUILD_RWM=$ol_enable_rwm\n-\tif test \"$ol_enable_rwm\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS rwm.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS rwm_x.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_RWM $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_seqmod\" != no ; then\n-\tBUILD_SEQMOD=$ol_enable_seqmod\n-\tif test \"$ol_enable_seqmod\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS seqmod.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS seqmod.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_SEQMOD $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_sssvlv\" != no ; then\n-\tBUILD_SSSVLV=$ol_enable_sssvlv\n-\tif test \"$ol_enable_sssvlv\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS sssvlv.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS sssvlv.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_SSSVLV $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_syncprov\" != no ; then\n-\tBUILD_SYNCPROV=$ol_enable_syncprov\n-\tif test \"$ol_enable_syncprov\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS syncprov.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS syncprov.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_SYNCPROV $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_translucent\" != no ; then\n-\tBUILD_TRANSLUCENT=$ol_enable_translucent\n-\tif test \"$ol_enable_translucent\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS translucent.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS translucent.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_TRANSLUCENT $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_unique\" != no ; then\n-\tBUILD_UNIQUE=$ol_enable_unique\n-\tif test \"$ol_enable_unique\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS unique.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS unique.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_UNIQUE $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-if test \"$ol_enable_valsort\" != no ; then\n-\tBUILD_VALSORT=$ol_enable_valsort\n-\tif test \"$ol_enable_valsort\" = mod ; then\n-\t\tMFLAG=SLAPD_MOD_DYNAMIC\n-\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS valsort.la\"\n-\telse\n-\t\tMFLAG=SLAPD_MOD_STATIC\n-\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS valsort.o\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_OVER_VALSORT $MFLAG\" >>confdefs.h\n-\n-fi\n-\n-ol_link_argon2=no\n-if test \"$ol_enable_argon2\" = \"yes\" ; then\n-\tif test $ol_with_argon2 = libargon2 || test $ol_with_argon2 = auto; then\n-\t\tac_fn_c_check_header_compile \"$LINENO\" \"argon2.h\" \"ac_cv_header_argon2_h\" \"$ac_includes_default\"\n-if test \"x$ac_cv_header_argon2_h\" = xyes\n-then :\n-  printf \"%s\\n\" \"#define HAVE_ARGON2_H 1\" >>confdefs.h\n+ol_link_argon2=no\n+if test \"$ol_enable_argon2\" = \"yes\" ; then\n+\tif test $ol_with_argon2 = libargon2 || test $ol_with_argon2 = auto; then\n+\t\tac_fn_c_check_header_compile \"$LINENO\" \"argon2.h\" \"ac_cv_header_argon2_h\" \"$ac_includes_default\"\n+if test \"x$ac_cv_header_argon2_h\" = xyes\n+then :\n+  printf \"%s\\n\" \"#define HAVE_ARGON2_H 1\" >>confdefs.h\n \n fi\n \n@@ -26984,14 +26285,6 @@ printf \"%s\\n\" \"#define HAVE_LIBSODIUM 1\" >>confdefs.h\n \tif test \"$ol_link_argon2\" = no ; then\n \t\tas_fn_error $? \"--enable_argon2=$ol_enable_argon2 requires --with-argon2\" \"$LINENO\" 5\n \tfi\n-\n-\tBUILD_PW_ARGON2=$ol_enable_argon2\n-\tif test \"$ol_enable_argon2\" = \"yes\" ; then\n-\t\tSLAPD_DYNAMIC_PWMODS=\"$SLAPD_DYNAMIC_PWMODS argon2.la\"\n-\tfi\n-\n-printf \"%s\\n\" \"#define SLAPD_PWMOD_PW_ARGON2 $SLAPD_MOD_DYNAMIC\" >>confdefs.h\n-\n fi\n \n if test \"$ol_enable_balancer\" != no \\\n@@ -27036,6 +26329,11 @@ if test $ol_enable_versioning != no; then\n fi\n \n \n+if test $ol_enable_harness != no; then\n+    BUILD_HARNESS=mod\n+fi\n+\n+\n \n if test \"$ac_cv_mingw32\" = yes -o $ol_cv_msvc = yes ; then\n \tPLAT=NT\n@@ -27044,54 +26342,85 @@ else\n \tPLAT=UNIX\n fi\n \n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n+echo \"Making module configs...\"\n+SL_MOD_H=include/slapd-modules.hin\n+SL_MOD_MK=servers/slapd/modules.mk\n+mkdir include\n+mkdir -p servers/slapd\n+echo \"# Backends\" > $SL_MOD_MK\n+echo \"/* slapd module configuration */\" > $SL_MOD_H\n+echo \"\" >> $SL_MOD_H\n+echo \"#define SLAPD_MOD_STATIC\t1\t/* statically linked module */\" >> $SL_MOD_H\n+echo \"#define SLAPD_MOD_DYNAMIC\t2\t/* dynamically linked module */\" >> $SL_MOD_H\n+echo \"\" >> $SL_MOD_H\n+echo \"/* Backends */\" >> $SL_MOD_H\n+BACKEND_ENABLES=\n+for i in $Backends; do\n+\teval \"ol_tmp=\\$ol_enable_$i\"\n+\tBACKEND_ENABLES=\"$BACKEND_ENABLES AC\"\"_${i}=${i}${ol_tmp}\"\n+\teval \"ol_BK=`echo $i | tr a-z A-Z`\"\n+\teval \"ol_help=\\$Bk_help_$i\"\n+\techo \"BUILD_$ol_BK = $ol_tmp\" >> $SL_MOD_MK\n+\techo \"\" >> $SL_MOD_H\n+\techo \"/* define to support $ol_help */\" >> $SL_MOD_H\n+\tif test $ol_tmp != no ; then\n+\t\tif test $ol_tmp = mod ; then\n+\t\t\tSLAPD_DYNAMIC_BACKENDS=\"$SLAPD_DYNAMIC_BACKENDS back-$i\"\n+\t\t\tMFLAG=SLAPD_MOD_DYNAMIC\n+\t\telse\n+\t\t\tSLAPD_STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS back-$i\"\n+\t\t\tMFLAG=SLAPD_MOD_STATIC\n+\t\tfi\n+\t\techo \"#define SLAPD_$ol_BK $MFLAG\" >> $SL_MOD_H\n+\telse\n+\t\techo \"/* #undef SLAPD_$ol_BK */\" >> $SL_MOD_H\n+\tfi\n+done\n+echo \"# Overlays\" >> $SL_MOD_MK\n+echo \"\" >> $SL_MOD_H\n+echo \"/* Overlays */\" >> $SL_MOD_H\n+OVERLAY_ENABLES=\n+for i in $Overlays; do\n+\teval \"ol_tmp=\\$ol_enable_$i\"\n+\tOVERLAY_ENABLES=\"$OVERLAY_ENABLES AC\"\"_${i}=${i}${ol_tmp}\"\n+\teval \"ol_OV=`echo $i | tr a-z A-Z`\"\n+\teval \"ol_help=\\$Ov_help_$i\"\n+\techo \"BUILD_$ol_OV = $ol_tmp\" >> $SL_MOD_MK\n+\techo \"\" >> $SL_MOD_H\n+\techo \"/* define to support $ol_help */\" >> $SL_MOD_H\n+\tif test $ol_tmp != no ; then\n+\t\tif test $ol_tmp = mod ; then\n+\t\t\tSLAPD_DYNAMIC_OVERLAYS=\"$SLAPD_DYNAMIC_OVERLAYS ${i}.la\"\n+\t\t\tMFLAG=SLAPD_MOD_DYNAMIC\n+\t\telse\n+\t\t\tSLAPD_STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS ${i}.o\"\n+\t\t\tMFLAG=SLAPD_MOD_STATIC\n+\t\tfi\n+\t\techo \"#define SLAPD_OVER_$ol_OV $MFLAG\" >> $SL_MOD_H\n+\telse\n+\t\techo \"/* #undef SLAPD_OVER_$ol_OV */\" >> $SL_MOD_H\n+\tfi\n+done\n+echo \"# Password modules\" >> $SL_MOD_MK\n+echo \"\" >> $SL_MOD_H\n+echo \"/* Password modules */\" >> $SL_MOD_H\n+PWMOD_ENABLES=\n+for i in $Pwmods; do\n+\teval \"ol_tmp=\\$ol_enable_$i\"\n+\tPWMOD_ENABLES=\"$PWMOD_ENABLES AC\"\"_${i}=${i}${ol_tmp}\"\n+\teval \"ol_PW=`echo $i | tr a-z A-Z`\"\n+\teval \"ol_help=\\$Pw_help_$i\"\n+\techo \"BUILD_$ol_PW = $ol_tmp\" >> $SL_MOD_MK\n+\techo \"\" >> $SL_MOD_H\n+\techo \"/* define to support $ol_help */\" >> $SL_MOD_H\n+\tif test $ol_tmp != no ; then\n+\t\tSLAPD_DYNAMIC_PWMODS=\"$SLAPD_DYNAMIC_PWMODS ${i}.la\"\n+\t\tMFLAG=SLAPD_MOD_DYNAMIC\n+\t\techo \"#define SLAPD_PWMOD_PW_$ol_PW $MFLAG\" >> $SL_MOD_H\n+\telse\n+\t\techo \"/* #undef SLAPD_PWMOD_PW_$ol_PW */\" >> $SL_MOD_H\n+\tfi\n+done\n \n \n \n@@ -27155,7 +26484,7 @@ fi\n \n \n \n-ac_config_files=\"$ac_config_files Makefile:build/top.mk:Makefile.in:build/dir.mk doc/Makefile:build/top.mk:doc/Makefile.in:build/dir.mk doc/man/Makefile:build/top.mk:doc/man/Makefile.in:build/dir.mk doc/man/man1/Makefile:build/top.mk:doc/man/man1/Makefile.in:build/man.mk doc/man/man3/Makefile:build/top.mk:doc/man/man3/Makefile.in:build/man.mk doc/man/man5/Makefile:build/top.mk:doc/man/man5/Makefile.in:build/man.mk doc/man/man8/Makefile:build/top.mk:doc/man/man8/Makefile.in:build/man.mk clients/Makefile:build/top.mk:clients/Makefile.in:build/dir.mk clients/tools/Makefile:build/top.mk:clients/tools/Makefile.in:build/rules.mk include/Makefile:build/top.mk:include/Makefile.in libraries/Makefile:build/top.mk:libraries/Makefile.in:build/dir.mk libraries/liblber/Makefile:build/top.mk:libraries/liblber/Makefile.in:build/lib.mk:build/lib-shared.mk libraries/liblber/lber.pc libraries/libldap/Makefile:build/top.mk:libraries/libldap/Makefile.in:build/lib.mk:build/lib-shared.mk libraries/libldap/ldap.pc libraries/liblunicode/Makefile:build/top.mk:libraries/liblunicode/Makefile.in:build/lib.mk:build/lib-static.mk libraries/liblutil/Makefile:build/top.mk:libraries/liblutil/Makefile.in:build/lib.mk:build/lib-static.mk libraries/librewrite/Makefile:build/top.mk:libraries/librewrite/Makefile.in:build/lib.mk:build/lib-static.mk servers/Makefile:build/top.mk:servers/Makefile.in:build/dir.mk servers/slapd/Makefile:build/top.mk:servers/slapd/Makefile.in:build/srv.mk servers/slapd/back-dnssrv/Makefile:build/top.mk:servers/slapd/back-dnssrv/Makefile.in:build/mod.mk servers/slapd/back-ldap/Makefile:build/top.mk:servers/slapd/back-ldap/Makefile.in:build/mod.mk servers/slapd/back-ldif/Makefile:build/top.mk:servers/slapd/back-ldif/Makefile.in:build/mod.mk servers/slapd/back-mdb/Makefile:build/top.mk:servers/slapd/back-mdb/Makefile.in:build/mod.mk servers/slapd/back-meta/Makefile:build/top.mk:servers/slapd/back-meta/Makefile.in:build/mod.mk servers/slapd/back-asyncmeta/Makefile:build/top.mk:servers/slapd/back-asyncmeta/Makefile.in:build/mod.mk servers/slapd/back-monitor/Makefile:build/top.mk:servers/slapd/back-monitor/Makefile.in:build/mod.mk servers/slapd/back-null/Makefile:build/top.mk:servers/slapd/back-null/Makefile.in:build/mod.mk servers/slapd/back-passwd/Makefile:build/top.mk:servers/slapd/back-passwd/Makefile.in:build/mod.mk servers/slapd/back-perl/Makefile:build/top.mk:servers/slapd/back-perl/Makefile.in:build/mod.mk servers/slapd/back-relay/Makefile:build/top.mk:servers/slapd/back-relay/Makefile.in:build/mod.mk servers/slapd/back-sock/Makefile:build/top.mk:servers/slapd/back-sock/Makefile.in:build/mod.mk servers/slapd/back-sql/Makefile:build/top.mk:servers/slapd/back-sql/Makefile.in:build/mod.mk servers/slapd/back-wt/Makefile:build/top.mk:servers/slapd/back-wt/Makefile.in:build/mod.mk servers/slapd/slapi/Makefile:build/top.mk:servers/slapd/slapi/Makefile.in:build/lib.mk:build/lib-shared.mk servers/slapd/overlays/Makefile:build/top.mk:servers/slapd/overlays/Makefile.in:build/lib.mk servers/slapd/pwmods/Makefile:build/top.mk:servers/slapd/pwmods/Makefile.in:build/lib.mk servers/lloadd/Makefile:build/top.mk:servers/lloadd/Makefile.in:$BALANCER_MAKE tests/Makefile:build/top.mk:tests/Makefile.in:build/dir.mk tests/run tests/progs/Makefile:build/top.mk:tests/progs/Makefile.in:build/rules.mk\"\n+ac_config_files=\"$ac_config_files Makefile:build/top.mk:Makefile.in:build/dir.mk doc/Makefile:build/top.mk:doc/Makefile.in:build/dir.mk doc/man/Makefile:build/top.mk:doc/man/Makefile.in:build/dir.mk doc/man/man1/Makefile:build/top.mk:doc/man/man1/Makefile.in:build/man.mk doc/man/man3/Makefile:build/top.mk:doc/man/man3/Makefile.in:build/man.mk doc/man/man5/Makefile:build/top.mk:doc/man/man5/Makefile.in:build/man.mk doc/man/man8/Makefile:build/top.mk:doc/man/man8/Makefile.in:build/man.mk clients/Makefile:build/top.mk:clients/Makefile.in:build/dir.mk clients/tools/Makefile:build/top.mk:clients/tools/Makefile.in:build/rules.mk include/Makefile:build/top.mk:include/Makefile.in libraries/Makefile:build/top.mk:libraries/Makefile.in:build/dir.mk libraries/liblber/Makefile:build/top.mk:libraries/liblber/Makefile.in:build/lib.mk:build/lib-shared.mk libraries/liblber/lber.pc libraries/libldap/Makefile:build/top.mk:libraries/libldap/Makefile.in:build/lib.mk:build/lib-shared.mk libraries/libldap/ldap.pc libraries/liblunicode/Makefile:build/top.mk:libraries/liblunicode/Makefile.in:build/lib.mk:build/lib-static.mk libraries/liblutil/Makefile:build/top.mk:libraries/liblutil/Makefile.in:build/lib.mk:build/lib-static.mk libraries/librewrite/Makefile:build/top.mk:libraries/librewrite/Makefile.in:build/lib.mk:build/lib-static.mk servers/Makefile:build/top.mk:servers/Makefile.in:build/dir.mk servers/slapd/Makefile:build/top.mk:servers/slapd/Makefile.in:build/srv.mk servers/slapd/back-dnssrv/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-dnssrv/Makefile.in:build/mod.mk servers/slapd/back-ldap/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-ldap/Makefile.in:build/mod.mk servers/slapd/back-ldif/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-ldif/Makefile.in:build/mod.mk servers/slapd/back-mdb/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-mdb/Makefile.in:build/mod.mk servers/slapd/back-meta/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-meta/Makefile.in:build/mod.mk servers/slapd/back-asyncmeta/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-asyncmeta/Makefile.in:build/mod.mk servers/slapd/back-monitor/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-monitor/Makefile.in:build/mod.mk servers/slapd/back-null/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-null/Makefile.in:build/mod.mk servers/slapd/back-passwd/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-passwd/Makefile.in:build/mod.mk servers/slapd/back-relay/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-relay/Makefile.in:build/mod.mk servers/slapd/back-sock/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-sock/Makefile.in:build/mod.mk servers/slapd/back-wt/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-wt/Makefile.in:build/mod.mk servers/slapd/slapi/Makefile:build/top.mk:servers/slapd/slapi/Makefile.in:build/lib.mk:build/lib-shared.mk servers/slapd/overlays/Makefile:build/top.mk:servers/slapd/overlays/Makefile.in:build/lib.mk servers/slapd/pwmods/Makefile:build/top.mk:servers/slapd/pwmods/Makefile.in:build/lib.mk servers/lloadd/Makefile:build/top.mk:servers/lloadd/Makefile.in:$BALANCER_MAKE tests/Makefile:build/top.mk:servers/slapd/modules.mk:tests/Makefile.in:build/dir.mk tests/run tests/modules/Makefile:build/top.mk:tests/modules/Makefile.in:build/dir.mk tests/modules/mod-harness/Makefile:build/top.mk:tests/modules/mod-harness/Makefile.in:build/mod.mk tests/progs/Makefile:build/top.mk:tests/progs/Makefile.in:build/rules.mk\"\n \n \n ac_config_commands=\"$ac_config_commands default\"\n@@ -28047,6 +27376,9 @@ fi\n \n STATIC_BACKENDS=\"$SLAPD_STATIC_BACKENDS\"\n STATIC_OVERLAYS=\"$SLAPD_STATIC_OVERLAYS\"\n+BACKEND_ENABLES=\"$BACKEND_ENABLES\"\n+OVERLAY_ENABLES=\"$OVERLAY_ENABLES\"\n+PWMOD_ENABLES=\"$PWMOD_ENABLES\"\n \n \n _ACEOF\n@@ -28057,9 +27389,11 @@ cat >>$CONFIG_STATUS <<\\_ACEOF || ac_write_fail=1\n for ac_config_target in $ac_config_targets\n do\n   case $ac_config_target in\n-    \"include/portable.h\") CONFIG_HEADERS=\"$CONFIG_HEADERS include/portable.h:include/portable.hin\" ;;\n+    \"include/portable.h\") CONFIG_HEADERS=\"$CONFIG_HEADERS include/portable.h:include/portable.hin:include/slapd-modules.hin\" ;;\n     \"include/ldap_features.h\") CONFIG_HEADERS=\"$CONFIG_HEADERS include/ldap_features.h:include/ldap_features.hin\" ;;\n     \"include/lber_types.h\") CONFIG_HEADERS=\"$CONFIG_HEADERS include/lber_types.h:include/lber_types.hin\" ;;\n+    \"include/liblber-config.h\") CONFIG_HEADERS=\"$CONFIG_HEADERS include/liblber-config.h:include/liblber-config.hin\" ;;\n+    \"include/libldap-config.h\") CONFIG_HEADERS=\"$CONFIG_HEADERS include/libldap-config.h:include/libldap-config.hin\" ;;\n     \"libtool\") CONFIG_COMMANDS=\"$CONFIG_COMMANDS libtool\" ;;\n     \"Makefile\") CONFIG_FILES=\"$CONFIG_FILES Makefile:build/top.mk:Makefile.in:build/dir.mk\" ;;\n     \"doc/Makefile\") CONFIG_FILES=\"$CONFIG_FILES doc/Makefile:build/top.mk:doc/Makefile.in:build/dir.mk\" ;;\n@@ -28081,26 +27415,26 @@ do\n     \"libraries/librewrite/Makefile\") CONFIG_FILES=\"$CONFIG_FILES libraries/librewrite/Makefile:build/top.mk:libraries/librewrite/Makefile.in:build/lib.mk:build/lib-static.mk\" ;;\n     \"servers/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/Makefile:build/top.mk:servers/Makefile.in:build/dir.mk\" ;;\n     \"servers/slapd/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/Makefile:build/top.mk:servers/slapd/Makefile.in:build/srv.mk\" ;;\n-    \"servers/slapd/back-dnssrv/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-dnssrv/Makefile:build/top.mk:servers/slapd/back-dnssrv/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-ldap/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-ldap/Makefile:build/top.mk:servers/slapd/back-ldap/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-ldif/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-ldif/Makefile:build/top.mk:servers/slapd/back-ldif/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-mdb/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-mdb/Makefile:build/top.mk:servers/slapd/back-mdb/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-meta/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-meta/Makefile:build/top.mk:servers/slapd/back-meta/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-asyncmeta/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-asyncmeta/Makefile:build/top.mk:servers/slapd/back-asyncmeta/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-monitor/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-monitor/Makefile:build/top.mk:servers/slapd/back-monitor/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-null/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-null/Makefile:build/top.mk:servers/slapd/back-null/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-passwd/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-passwd/Makefile:build/top.mk:servers/slapd/back-passwd/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-perl/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-perl/Makefile:build/top.mk:servers/slapd/back-perl/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-relay/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-relay/Makefile:build/top.mk:servers/slapd/back-relay/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-sock/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-sock/Makefile:build/top.mk:servers/slapd/back-sock/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-sql/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-sql/Makefile:build/top.mk:servers/slapd/back-sql/Makefile.in:build/mod.mk\" ;;\n-    \"servers/slapd/back-wt/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-wt/Makefile:build/top.mk:servers/slapd/back-wt/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-dnssrv/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-dnssrv/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-dnssrv/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-ldap/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-ldap/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-ldap/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-ldif/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-ldif/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-ldif/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-mdb/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-mdb/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-mdb/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-meta/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-meta/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-meta/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-asyncmeta/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-asyncmeta/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-asyncmeta/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-monitor/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-monitor/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-monitor/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-null/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-null/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-null/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-passwd/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-passwd/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-passwd/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-relay/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-relay/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-relay/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-sock/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-sock/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-sock/Makefile.in:build/mod.mk\" ;;\n+    \"servers/slapd/back-wt/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/back-wt/Makefile:build/top.mk:servers/slapd/modules.mk:servers/slapd/back-wt/Makefile.in:build/mod.mk\" ;;\n     \"servers/slapd/slapi/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/slapi/Makefile:build/top.mk:servers/slapd/slapi/Makefile.in:build/lib.mk:build/lib-shared.mk\" ;;\n     \"servers/slapd/overlays/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/overlays/Makefile:build/top.mk:servers/slapd/overlays/Makefile.in:build/lib.mk\" ;;\n     \"servers/slapd/pwmods/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/slapd/pwmods/Makefile:build/top.mk:servers/slapd/pwmods/Makefile.in:build/lib.mk\" ;;\n     \"servers/lloadd/Makefile\") CONFIG_FILES=\"$CONFIG_FILES servers/lloadd/Makefile:build/top.mk:servers/lloadd/Makefile.in:$BALANCER_MAKE\" ;;\n-    \"tests/Makefile\") CONFIG_FILES=\"$CONFIG_FILES tests/Makefile:build/top.mk:tests/Makefile.in:build/dir.mk\" ;;\n+    \"tests/Makefile\") CONFIG_FILES=\"$CONFIG_FILES tests/Makefile:build/top.mk:servers/slapd/modules.mk:tests/Makefile.in:build/dir.mk\" ;;\n     \"tests/run\") CONFIG_FILES=\"$CONFIG_FILES tests/run\" ;;\n+    \"tests/modules/Makefile\") CONFIG_FILES=\"$CONFIG_FILES tests/modules/Makefile:build/top.mk:tests/modules/Makefile.in:build/dir.mk\" ;;\n+    \"tests/modules/mod-harness/Makefile\") CONFIG_FILES=\"$CONFIG_FILES tests/modules/mod-harness/Makefile:build/top.mk:tests/modules/mod-harness/Makefile.in:build/mod.mk\" ;;\n     \"tests/progs/Makefile\") CONFIG_FILES=\"$CONFIG_FILES tests/progs/Makefile:build/top.mk:tests/progs/Makefile.in:build/rules.mk\" ;;\n     \"default\") CONFIG_COMMANDS=\"$CONFIG_COMMANDS default\" ;;\n \n@@ -29305,6 +28639,25 @@ fi\n /* end of generated file */\n ENDX\n \n+TESTSMODULES=\"tests/AC\"\"_defs.sh\"\n+echo \"Making $TESTSMODULES\"\n+rm -f $TESTSMODULES\n+echo \"# This file is automatically generated by configure; please do not edit.\" > $TESTSMODULES\n+echo \"# Backends\" >> $TESTSMODULES\n+for i in $BACKEND_ENABLES; do\n+\techo $i >> $TESTSMODULES\n+done\n+echo \"\" >> $TESTSMODULES\n+echo \"# Overlays\" >> $TESTSMODULES\n+for i in $OVERLAY_ENABLES; do\n+\techo $i >> $TESTSMODULES\n+done\n+echo \"\" >> $TESTSMODULES\n+echo \"# Pwmods\" >> $TESTSMODULES\n+for i in $PWMOD_ENABLES; do\n+\techo $i >> $TESTSMODULES\n+done\n+\n if test \"${ol_cv_mkdep}\" = no; then\n \techo '(Do not \"make depend\"; we do not know how to build dependencies)'\n else\n",
+ "diff_truncated": true
+}
