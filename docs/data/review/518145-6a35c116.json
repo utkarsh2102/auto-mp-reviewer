@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~lvoytek/ubuntu/+source/rabbitmq-server/+git/rabbitmq-server/+merge/518145",
+ "id": "518145",
+ "title": "Fix this port taken install failure once and for all in jammy!",
+ "source_branch": "fix-install-port-check-jammy-final",
+ "target_branch": "ubuntu/jammy-devel",
+ "revision": "7d11e4d4ba9e22203dc9ef88361684c662923d39",
+ "base_revision": "b5c98aa2c8aa551e1d64642c85f98f32c6b4ad5f",
+ "description": "Fix this port taken install failure once and for all in jammy!",
+ "commit_message": null,
+ "diffstat": {
+  "debian/changelog": [
+   12,
+   0
+  ],
+  "debian/control": [
+   1,
+   0
+  ],
+  "debian/rabbitmq-server.postinst": [
+   7,
+   0
+  ],
+  "debian/rules": [
+   3,
+   0
+  ]
+ },
+ "files": 4,
+ "added_lines": 23,
+ "removed_lines": 0,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex dd6a5ea..d959da3 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,15 @@\n+rabbitmq-server (3.9.27-0ubuntu0.7) jammy; urgency=medium\n+\n+  * Avoid rabbitmq-server installation failure when port 5672 is taken by\n+    another package (LP: #2130487, #2146490, #2148342).\n+    - d/control: Add explicit dependency on iproute2.\n+    - d/rules: Allow rabbitmq service to fail without breaking the\n+      installation.\n+    - d/rabbitmq-server.postinst: Warn user when rabbitmq server port already\n+      taken.\n+\n+ -- Lena Voytek <lena.voytek@canonical.com>  Mon, 14 Dec 2026 13:34:33 -0500\n+\n rabbitmq-server (3.9.27-0ubuntu0.6) jammy-security; urgency=medium\n \n   * SECURITY UPDATE: CORS misconfiguration\ndiff --git a/debian/control b/debian/control\nindex bdd2c79..a77ca57 100644\n--- a/debian/control\n+++ b/debian/control\n@@ -59,6 +59,7 @@ Depends:\n  erlang-syntax-tools (>= 1:24.0),\n  erlang-tools (>= 1:24.0),\n  erlang-xmerl (>= 1:24.0),\n+ iproute2,\n  logrotate,\n  lsb-base,\n  openssl,\ndiff --git a/debian/rabbitmq-server.postinst b/debian/rabbitmq-server.postinst\nindex 53f8238..2d327ce 100644\n--- a/debian/rabbitmq-server.postinst\n+++ b/debian/rabbitmq-server.postinst\n@@ -31,6 +31,13 @@ if [ \"$1\" = \"configure\" ] || [ \"$1\" = \"reconfigure\" ] ; then\n \tchmod 750 /var/lib/rabbitmq/mnesia\n \tchmod -R o-rwx,g-w /var/lib/rabbitmq/mnesia\n \n+    # Check if MQ server port is already taken by another package.\n+    # If so, warn the user\n+    if ss -ltn | grep -q ':5672 ' && ! service rabbitmq-server status >/dev/null 2>&1; then\n+        echo \"WARNING: port 5672 is already in use by another application.\"\n+        echo \"RabbitMQ server will not be started automatically.\"\n+    fi\n+\n \t# We generate the erlang cookie by ourselves, just to make sure we don't\n \t# leave the job to erlang that doesn't do it with enough entropy.\n \tif ! [ -e /var/lib/rabbitmq/.erlang.cookie ] ; then\ndiff --git a/debian/rules b/debian/rules\nindex 537a526..62f0a9f 100755\n--- a/debian/rules\n+++ b/debian/rules\n@@ -67,3 +67,6 @@ override_dh_auto_clean:\n \n override_dh_python3:\n \tdh_python3 --shebang=/usr/bin/python3\n+\n+override_dh_installinit:\n+\tdh_installinit --error-handler=true\n",
+ "diff_truncated": false
+}
