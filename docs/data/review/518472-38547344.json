@@ -1,0 +1,31 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~ibhagat/ubuntu/+source/gcc-13-cross/+git/gcc-13-cross/+merge/518472",
+ "id": "518472",
+ "title": "LP: #2190886",
+ "source_branch": "sru-lp2190886-minimum-gcc-13-cross-noble",
+ "target_branch": "ubuntu/noble-devel",
+ "revision": "b3033a0fc14ea5d203014cce612b8517a0e6c3ab",
+ "base_revision": "02699e7209803ecbab19d3a5fd967aa8bf7d1dac",
+ "description": "LP: #2190886",
+ "commit_message": null,
+ "diffstat": {
+  "debian/changelog": [
+   9,
+   0
+  ],
+  "debian/control": [
+   2,
+   2
+  ],
+  "debian/rules": [
+   35,
+   2
+  ]
+ },
+ "files": 3,
+ "added_lines": 46,
+ "removed_lines": 4,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex 747e4aa..8dad4b2 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,12 @@\n+gcc-13-cross (14ubuntu4.6) noble; urgency=medium\n+\n+  * SRU: LP: #2190886: Backport GCC 13.5 to Ubuntu 24.04 LTS.\n+  * Build using gcc 13.5.0-5ubuntu1~24.04.\n+  * Work around an issue in dpkg-cross not handling shared libs dependencies\n+    in -dev packages.\n+\n+ -- Indu Bhagat <indu.bhagat@canonical.com>  Wed, 16 Dec 2026 00:52:00 -0700\n+\n gcc-13-cross (14ubuntu4.5) noble-security; urgency=medium\n \n   * No change rebuild due to gcc-13 update\ndiff --git a/debian/control b/debian/control\nindex b913267..dc39438 100644\n--- a/debian/control\n+++ b/debian/control\n@@ -5,8 +5,8 @@ Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>\n XSBC-Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>\n Uploaders: Matthias Klose <doko@debian.org>\n Standards-Version: 4.6.2\n-Build-Depends: gcc-13-source (>= 13.3.0-6~),\n-  gcc-13-base (>= 13.3.0-6~),\n+Build-Depends: gcc-13-source (>= 13.5.0-5~),\n+  gcc-13-base (>= 13.5.0-5~),\n   binutils-multiarch (>= 2.41-4),\n   autoconf2.69, bison (>= 1:2.3),\n   chrpath, debhelper (>= 9), dpkg-dev (>= 1.21.17), flex, gawk, gettext,\ndiff --git a/debian/rules b/debian/rules\nindex 3d23f2c..e93d44c 100755\n--- a/debian/rules\n+++ b/debian/rules\n@@ -15,8 +15,8 @@ distrelease := $(shell lsb_release -cs)\n GCC_VER := $(shell dpkg-parsechangelog |egrep ^Source:|cut -f2 -d' '|cut -f2 -d'-')\n \n ifeq ($(GCC_VER),13)\n-  MIN_VER_GCC      := 13.3.0-6~\n-  PPA_VER_GCC      := 13.3.0-6~\n+  MIN_VER_GCC      := 13.5.0-5~\n+  PPA_VER_GCC      := 13.5.0-5~\n endif\n \n ifndef MIN_VER_GCC\n@@ -522,6 +522,39 @@ $(stamp)repack-%:\n \t    esac; \\\n \t    ;; \\\n \tesac; \\\n+\tcase $$pkgname in \\\n+\t  lib*san*-cross) \\\n+\t    echo \"$$pkgname binary: custom-library-search-path\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  libstdc++-*-dev-amd64-cross) \\\n+\t    sed -i -e \"/^Depends:/s/libc6 /libc6-amd64-cross /g\" \\\n+\t      -e \"/^Depends:/s/libgcc-s1 /libgcc-s1-amd64-cross /g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  lib64stdc++-*-dev-i386-cross) \\\n+\t    sed -i -e \"/^Depends:/s/libc6 /libc6-amd64-i386-cross /g\" \\\n+\t      -e \"/^Depends:/s/libgcc-s1 /lib64gcc-s1-i386-cross /g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  lib64stdc++-*-dev-x32-cross) \\\n+\t    sed -i -e \"/^Depends:/s/libc6 /libc6-amd64-x32-cross /g\" \\\n+\t      -e \"/^Depends:/s/libgcc-s1 /lib64gcc-s1-x32-cross /g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  lib??*stdc++-*-dev-*-cross) \\\n+\t    sed -i -e \"/^Depends:/s/\\(libc6-[[a-z0-9]*\\):\\([a-z0-9]*\\)/\\1-\\2-cross/g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  libstdc++-*-dev-*-cross) \\\n+\t    sed -i -e \"/^Depends:/s/\\(libc6[.1]*\\):\\([a-z0-9]*\\)/\\1-\\2-cross/g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\tesac; \\\n \tif [ -e $$tmp/usr/share/doc/gcc-${GCC_VER}-$${t_gnu_type}-base/changelog.Debian.gz ]; then \\\n \t  mv $$tmp/usr/share/doc/gcc-${GCC_VER}-$${t_gnu_type}-base/changelog.Debian.gz \\\n \t     $$tmp/usr/share/doc/gcc-${GCC_VER}-$${t_gnu_type}-base/changelog.Debian.gcc-${GCC_VER}.gz; \\\n",
+ "diff_truncated": false
+}

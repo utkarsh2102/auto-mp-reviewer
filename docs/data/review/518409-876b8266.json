@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~hectorcao/ubuntu/+source/crmsh/+git/crmsh/+merge/518409",
+ "id": "518409",
+ "title": "lp2192792-resolute → ubuntu/resolute-devel",
+ "source_branch": "lp2192792-resolute",
+ "target_branch": "ubuntu/resolute-devel",
+ "revision": "f88e345e75c93e32ff0014a16a04d45859253165",
+ "base_revision": "f3b2906b8af2b4b4c72419008bb787b5817ba433",
+ "description": null,
+ "commit_message": null,
+ "diffstat": {
+  "debian/changelog": [
+   7,
+   0
+  ],
+  "debian/tests/utils.sh": [
+   3,
+   1
+  ]
+ },
+ "files": 2,
+ "added_lines": 10,
+ "removed_lines": 1,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex 4aa7a99..0f4a014 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,10 @@\n+crmsh (5.0.0-2ubuntu3.1) resolute; urgency=medium\n+\n+  * d/t/utils.sh: Use /tmp for the cleanup test because crm_clean.py\n+    refuses paths under /var (LP: #2192792).\n+\n+ -- Hector Cao <hector.cao@canonical.com>  Wed, 16 Dec 2026 10:06:43 +0100\n+\n crmsh (5.0.0-2ubuntu3) resolute; urgency=medium\n \n   * d/p/0029-python3.14-asyncio-fix.patch: cope with asyncio changes in\ndiff --git a/debian/tests/utils.sh b/debian/tests/utils.sh\nindex 6ff8480..1439862 100755\n--- a/debian/tests/utils.sh\n+++ b/debian/tests/utils.sh\n@@ -23,7 +23,9 @@ dpkg --status $PKG\n /usr/share/crmsh/utils/crm_rpmcheck.py $PKG | grep error\n \n # clean\n-cd $AUTOPKGTEST_TMP\n+workdir=$(mktemp -d /tmp/crmsh-utils.XXXXXX)\n+trap 'rm -rf -- \"$workdir\"' EXIT\n+cd \"$workdir\"\n mkdir dir\n touch dir/file\n cp /usr/share/crmsh/utils/crm_clean.py .\n",
+ "diff_truncated": false
+}

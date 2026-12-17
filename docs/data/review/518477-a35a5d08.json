@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~ibhagat/ubuntu/+source/gcc-14-cross/+git/gcc-14-cross/+merge/518477",
+ "id": "518477",
+ "title": "LP: #2190941",
+ "source_branch": "sru-lp2190941-gcc-14-cross-noble",
+ "target_branch": "ubuntu/noble-devel",
+ "revision": "42f9c59d941c518c1793e1c0511efb8246b78f1d",
+ "base_revision": "ff788b34526cbff3ea6efcb2b57bd799b7a73194",
+ "description": "LP: #2190941",
+ "commit_message": null,
+ "diffstat": {
+  "debian/changelog": [
+   14,
+   0
+  ],
+  "debian/control": [
+   3,
+   3
+  ],
+  "debian/control.source.in": [
+   2,
+   1
+  ],
+  "debian/new_cross_version.sh": [
+   2,
+   2
+  ],
+  "debian/rules": [
+   41,
+   3
+  ]
+ },
+ "files": 5,
+ "added_lines": 62,
+ "removed_lines": 9,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex ddbf894..2f55dcd 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,17 @@\n+gcc-14-cross (4ubuntu3.5) noble; urgency=medium\n+\n+  * SRU: LP: #2190941: Backport GCC 14.4 to Ubuntu 24.04 LTS.\n+  * Build using gcc 14.4.0-6ubuntu1~24.04.\n+  * Check that the cross version (CROSS_EXT) is set correctly, and\n+    always print it in new_cross_version.sh.\n+  * Remove the *-for-host packages after the build.\n+  * Work around an issue in dpkg-cross not handling shared libs dependencies\n+    in -dev packages; add lintian overrides.\n+  * Add ppc64el to PHOBOS_ARCHS, and update\n+    gdc-14-powerpc64le-linux-gnu to depend on libgphobos-14-dev-ppc64el-cross.\n+\n+ -- Indu Bhagat <indu.bhagat@canonical.com>  Sun, 13 Dec 2026 00:42:14 -0700\n+\n gcc-14-cross (4ubuntu3.4) noble-security; urgency=medium\n \n   * No change rebuild due to gcc-14 update\ndiff --git a/debian/control b/debian/control\nindex 6ebc548..84f1437 100644\n--- a/debian/control\n+++ b/debian/control\n@@ -5,8 +5,8 @@ Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>\n XSBC-Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>\n Uploaders: Matthias Klose <doko@debian.org>\n Standards-Version: 4.6.2\n-Build-Depends: gcc-14-source (>= 14.2.0-4~),\n-  gcc-14-base (>= 14.2.0-4~),\n+Build-Depends: gcc-14-source (>= 14.4.0-6~),\n+  gcc-14-base (>= 14.4.0-6~),\n   binutils-multiarch (>= 2.41-4),\n   autoconf2.69, bison (>= 1:2.3),\n   chrpath, debhelper (>= 11), dpkg-dev (>= 1.21.17), flex, gawk, gettext,\n@@ -3152,7 +3152,7 @@ Description: GNU Standard C++ Library v3 (debugging files)\n \n Package: gdc-14-powerpc64le-linux-gnu\n Architecture: amd64 arm64 i386 ppc64 s390x x32\n-Depends: gcc-14-powerpc64le-linux-gnu-base (= ${gcc:Version}), g++-14-powerpc64le-linux-gnu (= ${gcc:Version}),  ${dep:libcdev}, ${shlibs:Depends}, ${misc:Depends}\n+Depends: gcc-14-powerpc64le-linux-gnu-base (= ${gcc:Version}), g++-14-powerpc64le-linux-gnu (= ${gcc:Version}), libgphobos-14-dev-ppc64el-cross (= ${gcc:Version}), ${dep:libcdev}, ${shlibs:Depends}, ${misc:Depends}\n Provides: d-compiler, d-v2-compiler\n Suggests: ${gdc:multilib}, libgphobos-dbg-ppc64el-cross\n Description: GNU D compiler (version 2), based on the GCC backend\ndiff --git a/debian/control.source.in b/debian/control.source.in\nindex 62733c5..1b8d414 100644\n--- a/debian/control.source.in\n+++ b/debian/control.source.in\n@@ -1,7 +1,8 @@\n Source: gcc-GCC_VER-crossGCC_PORTS_BUILD\n Section: devel\n Priority: optional\n-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>\n+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>\n+XSBC-Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>\n Uploaders: Matthias Klose <doko@debian.org>\n Standards-Version: 4.6.2\n Build-Depends: gcc-GCC_VER-source (>= MIN_VER_GCC),\ndiff --git a/debian/new_cross_version.sh b/debian/new_cross_version.sh\nindex 6b8d418..b139e4a 100644\n--- a/debian/new_cross_version.sh\n+++ b/debian/new_cross_version.sh\n@@ -83,6 +83,6 @@ fi\n if [ -n \"$verbose\" ]; then\n     echo >&2 \"\"\n     echo >&2 \"new gcc version: ${v_deb_gcc}${cross}${v_gcc_new_c}\"\n-\n-    echo $v_gcc_new_c\n fi\n+\n+echo $v_gcc_new_c\ndiff --git a/debian/rules b/debian/rules\nindex 3cd4922..afd59c3 100755\n--- a/debian/rules\n+++ b/debian/rules\n@@ -15,8 +15,8 @@ distrelease := $(shell lsb_release -cs)\n GCC_VER := $(shell dpkg-parsechangelog |egrep ^Source:|cut -f2 -d' '|cut -f2 -d'-')\n \n ifeq ($(GCC_VER),14)\n-  MIN_VER_GCC      := 14.2.0-4~\n-  PPA_VER_GCC      := 14.2.0-4~\n+  MIN_VER_GCC      := 14.4.0-6~\n+  PPA_VER_GCC      := 14.4.0-6~\n endif\n \n ifndef MIN_VER_GCC\n@@ -33,6 +33,10 @@ else\n endif\n CROSS_EXT       := cross$(DEB_VER_ACT)\n \n+ifeq ($(CROSS_EXT),cross)\n+  $(error macros CROSS_EXT and DEB_VER_ACT are not correctly set ($(CROSS_EXT)/$(DEB_VER_ACT)))\n+endif\n+\n VER_GCC        := $(shell dpkg-parsechangelog -l/usr/src/gcc-${GCC_VER}/debian/changelog | awk '/^Version:/ {print $$2}' | sed 's/-[^-]*$$//')\n GCC_DIR        := /usr/src/gcc-${GCC_VER}\n GCC_TARBALL := $(wildcard $(GCC_DIR)/gcc-*.xz)\n@@ -356,7 +360,7 @@ ifneq (,$(filter mips64r6el, $(CROSS_ARCHS)))\n endif\n \n PHOBOS_ARCHS = amd64 armel armhf arm64 i386 x32 kfreebsd-amd64 kfreebsd-i386 \\\n-\thppa riscv64 s390x \\\n+\thppa ppc64el riscv64 s390x \\\n \tmips mips64 mipsel mips64el mipsn32 mipsn32el \\\n \tmipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el\n \n@@ -421,6 +425,7 @@ $(stamp)build-gcc.%: $(stamp)init-gcc\n \t    GCC_PORTS_BUILD=$(GCC_PORTS_BUILD) \\\n \t    dpkg-buildpackage $(if $(filter $(HOST_ARCH),$(CROSS_ARCH)),$(subst -b,-A,$(dbp_flag)),$(dbp_flag)) -uc -us -d; \\\n \tfi\n+\trm -vf *-for-host_*.deb\n \ttouch $@\n \n clean:\n@@ -538,6 +543,39 @@ $(stamp)repack-%:\n \t    esac; \\\n \t    ;; \\\n \tesac; \\\n+\tcase $$pkgname in \\\n+\t  lib*san*-cross) \\\n+\t    echo \"$$pkgname binary: custom-library-search-path\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  libstdc++-*-dev-amd64-cross) \\\n+\t    sed -i -e \"/^Depends:/s/libc6 /libc6-amd64-cross /g\" \\\n+\t      -e \"/^Depends:/s/libgcc-s1 /libgcc-s1-amd64-cross /g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  lib64stdc++-*-dev-i386-cross) \\\n+\t    sed -i -e \"/^Depends:/s/libc6 /libc6-amd64-i386-cross /g\" \\\n+\t      -e \"/^Depends:/s/libgcc-s1 /lib64gcc-s1-i386-cross /g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  lib64stdc++-*-dev-x32-cross) \\\n+\t    sed -i -e \"/^Depends:/s/libc6 /libc6-amd64-x32-cross /g\" \\\n+\t      -e \"/^Depends:/s/libgcc-s1 /lib64gcc-s1-x32-cross /g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  lib??*stdc++-*-dev-*-cross) \\\n+\t    sed -i -e \"/^Depends:/s/\\(libc6-[[a-z0-9]*\\):\\([a-z0-9]*\\)/\\1-\\2-cross/g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\t  libstdc++-*-dev-*-cross) \\\n+\t    sed -i -e \"/^Depends:/s/\\(libc6[.1]*\\):\\([a-z0-9]*\\)/\\1-\\2-cross/g\" \\\n+\t      $$tmp/DEBIAN/control; \\\n+\t    echo \"$$pkgname binary: missing-dependency-on-libc\" \\\n+\t      >> $$tmp/usr/share/lintian/overrides/$$pkgname;; \\\n+\tesac; \\\n \tif [ -e $$tmp/usr/share/doc/gcc-${GCC_VER}-$${t_gnu_type}-base/changelog.Debian.gz ]; then \\\n \t  mv $$tmp/usr/share/doc/gcc-${GCC_VER}-$${t_gnu_type}-base/changelog.Debian.gz \\\n \t     $$tmp/usr/share/doc/gcc-${GCC_VER}-$${t_gnu_type}-base/changelog.Debian.gcc-${GCC_VER}.gz; \\\n",
+ "diff_truncated": false
+}
