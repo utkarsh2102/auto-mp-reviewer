@@ -1,0 +1,23 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~aleasto/ubuntu-archive-tools/+git/ubuntu-archive-tools/+merge/518614",
+ "id": "518614",
+ "title": "sru-report: Update stale links",
+ "source_branch": "sru-report-links",
+ "target_branch": "main",
+ "revision": "be8a5115ad843f65a36765301be083416da59e02",
+ "base_revision": "5d1aa643385633b648d452544a8ea759fe4eafac",
+ "description": null,
+ "commit_message": "sru-report: Update stale links\n\nhttp://kernel.ubuntu.com/sru is dead.\nhttps://ubuntu-archive-team.ubuntu.com/phased-updates.html redirects.\n",
+ "diffstat": {
+  "sru-report": [
+   2,
+   2
+  ]
+ },
+ "files": 1,
+ "added_lines": 2,
+ "removed_lines": 2,
+ "diff": "diff --git a/sru-report b/sru-report\nindex 03b479a..95fbedc 100755\n--- a/sru-report\n+++ b/sru-report\n@@ -267,12 +267,12 @@ def print_report(srus):\n A <a href=\"https://ubuntu.com/project/docs/SRU/stable-release-updates/\">stable\n release update</a> is currently in progress for the following packages, i. e.\n they have a newer version in -proposed than in -updates. Note that there is a\n-separate <a href=\"http://kernel.ubuntu.com/sru/kernel-sru-workflow.html\">report\n+separate <a href=\"https://people.canonical.com/~kernel/reports/kernel-sru-workflow.html\">report\n for Kernel updates</a>. Once an update has been\n verified and released to -updates it then proceeds through the phased update\n process. The status of current updates undergoing phasing can be found in a\n separate <a\n-href=\"https://ubuntu-archive-team.ubuntu.com/phased-updates.html\">\n+href=\"https://phased-updates.ubuntu.com/\">\n report</a>.</p>\n \n <p>Bugs in <span style=\"color:green;\">green</span> are verified,\n",
+ "diff_truncated": false
+}
