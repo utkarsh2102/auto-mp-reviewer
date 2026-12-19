@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~zgrigoryan/ubuntu/+source/unattended-upgrades/+git/unattended-upgrades/+merge/518657",
+ "id": "518657",
+ "title": "SRU of LP: #2017401 to stonking: drop the Livepatch-specific reboot-required suppression from kernel/postinst.d/unattended-upgrades.",
+ "source_branch": "sru-livepatch-stonking",
+ "target_branch": "ubuntu/stonking-devel",
+ "revision": "6f3d16a9b29a24ce5e5d9ab2eb0f50d68405fd8b",
+ "base_revision": "e56d67441884b6b5b46912ecdca5e43b1f6137c2",
+ "description": "The hook is now identical to the one in the development release (dropped in 2.13ubuntu1). update-notifier in stonking already has the matching fix (3.212), so only this package is needed.\n\n",
+ "commit_message": "SRU of LP: #2017401 to stonking: drop the Livepatch-specific reboot-required suppression from kernel/postinst.d/unattended-upgrades.",
+ "diffstat": {
+  "debian/changelog": [
+   9,
+   0
+  ],
+  "kernel/postinst.d/unattended-upgrades": [
+   0,
+   23
+  ]
+ },
+ "files": 2,
+ "added_lines": 9,
+ "removed_lines": 23,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex 8a943fb..a4bd60d 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,12 @@\n+unattended-upgrades (2.12ubuntu9.26.10.2) stonking; urgency=medium\n+\n+  * kernel/postinst.d/unattended-upgrades: Drop the Livepatch-specific\n+    reboot-required suppression, so that kernel upgrades are flagged for\n+    reboot and Automatic-Reboot works again when Livepatch is enabled\n+    (LP: #2017401).\n+\n+ -- Zara Grigoryan <zara.grigoryan@canonical.com>  Fri, 18 Dec 2026 14:13:41 +0400\n+\n unattended-upgrades (2.12ubuntu9.26.10.1) stonking; urgency=medium\n \n   * Make the GLib idle-source callback arity-agnostic: python3-gi\ndiff --git a/kernel/postinst.d/unattended-upgrades b/kernel/postinst.d/unattended-upgrades\nindex dafc491..3f54dea 100755\n--- a/kernel/postinst.d/unattended-upgrades\n+++ b/kernel/postinst.d/unattended-upgrades\n@@ -5,29 +5,6 @@ case \"$DPKG_MAINTSCRIPT_PACKAGE::$DPKG_MAINTSCRIPT_NAME\" in\n       exit 0;;\n esac\n \n-KERNEL_UPGRADED=0\n-# Prefer showing the canonical-livepatch reboot message if one is required\n-if [ -f \"/snap/bin/canonical-livepatch\" ]; then\n-    # k-u-r returns 1 if livepatch isn't enabled or if a reboot isn't required\n-    kur_rc=$(/snap/bin/canonical-livepatch kernel-upgrade-required 2> /dev/null)\n-    if [ $? -eq 0 ]; then\n-        exit 0;\n-    elif [ $? -eq 1 ]; then\n-        # status returns 1 if livepatch isn't enabled\n-        status_rc=$(/snap/bin/canonical-livepatch status 2> /dev/null)\n-        if [ $? -eq 0 ]; then\n-            KERNEL_UPGRADED=1\n-        fi\n-    fi\n-fi\n-\n-# while a reboot isn't required for the new kernel it might be for another package\n-if [ $KERNEL_UPGRADED -eq 1 ]; then\n-    if [ \"$(echo $DPKG_MAINTSCRIPT_PACKAGE | cut -c1-5)\" = \"linux\" ]; then\n-        exit 0;\n-    fi\n-fi\n-\n if [ -d /var/run ]; then\n     touch /var/run/reboot-required\n     if ! grep -q \"^$DPKG_MAINTSCRIPT_PACKAGE$\" /var/run/reboot-required.pkgs 2> /dev/null ; then\n",
+ "diff_truncated": false
+}

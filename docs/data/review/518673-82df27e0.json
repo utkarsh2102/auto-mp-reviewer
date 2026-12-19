@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "url": "https://code.launchpad.net/~zgrigoryan/ubuntu/+source/unattended-upgrades/+git/unattended-upgrades/+merge/518673",
+ "id": "518673",
+ "title": "SRU of LP: #2017401 to jammy: drop the Livepatch-specific reboot-required suppression from kernel/postinst.d/unattended-upgrades.",
+ "source_branch": "sru-livepatch-jammy",
+ "target_branch": "ubuntu/jammy-devel",
+ "revision": "91fc8d7e2350398536ec3a6be0584131f513f5f7",
+ "base_revision": "dd988d8e4ba3dbd7e0939f72236b04513c4605a6",
+ "description": "\n\nSame change as for resolute/stonking, the hook is now identical to the development release (dropped in 2.13ubuntu1). It goes together with the update-notifier upload for jammy, which drops the same check from notify-reboot-required.\n\nSRU template and test plan: see the bug.\n",
+ "commit_message": "SRU of LP: #2017401 to jammy: drop the Livepatch-specific reboot-required suppression from kernel/postinst.d/unattended-upgrades.",
+ "diffstat": {
+  "debian/changelog": [
+   9,
+   0
+  ],
+  "kernel/postinst.d/unattended-upgrades": [
+   0,
+   23
+  ]
+ },
+ "files": 2,
+ "added_lines": 9,
+ "removed_lines": 23,
+ "diff": "diff --git a/debian/changelog b/debian/changelog\nindex 8044c12..ad41541 100644\n--- a/debian/changelog\n+++ b/debian/changelog\n@@ -1,3 +1,12 @@\n+unattended-upgrades (2.8ubuntu1.1) jammy; urgency=medium\n+\n+  * kernel/postinst.d/unattended-upgrades: Drop the Livepatch-specific\n+    reboot-required suppression, so that kernel upgrades are flagged for\n+    reboot and Automatic-Reboot works again when Livepatch is enabled\n+    (LP: #2017401).\n+\n+ -- Zara Grigoryan <zara.grigoryan@canonical.com>  Fri, 18 Dec 2026 15:28:26 +0400\n+\n unattended-upgrades (2.8ubuntu1) jammy; urgency=medium\n \n   * kernel/postinst.d/unattended-upgrades: check to see if canonical-livepatch\ndiff --git a/kernel/postinst.d/unattended-upgrades b/kernel/postinst.d/unattended-upgrades\nindex dafc491..3f54dea 100755\n--- a/kernel/postinst.d/unattended-upgrades\n+++ b/kernel/postinst.d/unattended-upgrades\n@@ -5,29 +5,6 @@ case \"$DPKG_MAINTSCRIPT_PACKAGE::$DPKG_MAINTSCRIPT_NAME\" in\n       exit 0;;\n esac\n \n-KERNEL_UPGRADED=0\n-# Prefer showing the canonical-livepatch reboot message if one is required\n-if [ -f \"/snap/bin/canonical-livepatch\" ]; then\n-    # k-u-r returns 1 if livepatch isn't enabled or if a reboot isn't required\n-    kur_rc=$(/snap/bin/canonical-livepatch kernel-upgrade-required 2> /dev/null)\n-    if [ $? -eq 0 ]; then\n-        exit 0;\n-    elif [ $? -eq 1 ]; then\n-        # status returns 1 if livepatch isn't enabled\n-        status_rc=$(/snap/bin/canonical-livepatch status 2> /dev/null)\n-        if [ $? -eq 0 ]; then\n-            KERNEL_UPGRADED=1\n-        fi\n-    fi\n-fi\n-\n-# while a reboot isn't required for the new kernel it might be for another package\n-if [ $KERNEL_UPGRADED -eq 1 ]; then\n-    if [ \"$(echo $DPKG_MAINTSCRIPT_PACKAGE | cut -c1-5)\" = \"linux\" ]; then\n-        exit 0;\n-    fi\n-fi\n-\n if [ -d /var/run ]; then\n     touch /var/run/reboot-required\n     if ! grep -q \"^$DPKG_MAINTSCRIPT_PACKAGE$\" /var/run/reboot-required.pkgs 2> /dev/null ; then\n",
+ "diff_truncated": false
+}
